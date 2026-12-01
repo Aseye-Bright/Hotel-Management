@@ -99,6 +99,8 @@ dev/
     │   │   │   │   └── AsyncConfig.java
     │   │   │   ├── cache
     │   │   │   │   └── CacheConfig.java
+    │   │   │   ├── seed
+    │   │   │   │   └── AdminSeeder.java
     │   │   │   └── swagger
     │   │   │       └── SwaggerConfig.java
     │   │   ├── constants
@@ -124,6 +126,19 @@ dev/
     │   │   └── utils
     │   │       ├── ClientInfoUtils.java
     │   │       └── TokenUtils.java
+    │   ├── staff
+    │   │   ├── controller
+    │   │   │   └── StaffController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   ├── ChangeRoleRequest.java
+    │   │   │   │   └── CreateStaffRequest.java
+    │   │   │   └── response
+    │   │   │       └── StaffResponse.java
+    │   │   ├── mapper
+    │   │   │   └── StaffMapper.java
+    │   │   └── service
+    │   │       └── StaffService.java
     │   └── user
     │       ├── controller
     │       │   └── UserController.java
@@ -131,6 +146,8 @@ dev/
     │       │   └── response
     │       │       ├── UserDetailedResponse.java
     │       │       └── UserResponse.java
+    │       ├── enums
+    │       │   └── Role.java
     │       ├── mapper
     │       │   └── UserMapper.java
     │       ├── model
