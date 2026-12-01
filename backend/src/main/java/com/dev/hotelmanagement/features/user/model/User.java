@@ -1,10 +1,12 @@
 package com.dev.hotelmanagement.features.user.model;
 
 import com.dev.hotelmanagement.features.shared.model.BaseEntity;
+import com.dev.hotelmanagement.features.user.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -31,7 +33,10 @@ public class User extends BaseEntity {
     private boolean isLocked = false;
     private int failedLoginAttempts = 0;
 
-    // Add roles here...
+    @Enumerated(EnumType.STRING)
+    @ColumnDefault("'RECEPTIONIST'")
+    @Column(nullable = false)
+    private Role role = Role.RECEPTIONIST;
 
 
     // Helpers...

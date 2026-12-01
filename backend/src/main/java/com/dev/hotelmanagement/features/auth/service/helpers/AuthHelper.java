@@ -108,14 +108,7 @@ public class AuthHelper {
         Optional<User> found = userRepo.findByEmail(payload.getEmail());
 
         if (found.isEmpty()) {
-            User newUser = authMapper.toEntityFromGooglePayload(payload);
-            resolveAuthProviders(newUser, "GOOGLE");
-            User saved = userRepo.save(newUser);
-
-            eventPublisher.publishEvent(AuditRequest.log(saved, REGISTER,
-                    "User created account with Google login"));
-
-            return saved;
+            throw new AuthenticationException("No staff account exists for this Google email. Ask an admin to create one.");
         }
 
         User user = found.get();

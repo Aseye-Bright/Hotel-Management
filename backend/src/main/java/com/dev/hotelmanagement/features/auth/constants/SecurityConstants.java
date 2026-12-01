@@ -12,7 +12,6 @@ public final class SecurityConstants {
     public static final String[] ACTUATOR_URLS = {"/actuator/health", "/actuator/health/**"};
 
     public static final String[] PUBLIC_URLS = {
-            "/api/v1/auth/register",
             "/api/v1/auth/login",
             "/api/v1/auth/google",
             "/api/v1/auth/refresh",

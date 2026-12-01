@@ -3,6 +3,7 @@ package com.dev.hotelmanagement.features.shared.dto;
 import com.dev.hotelmanagement.features.user.model.User;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
@@ -21,9 +22,9 @@ public record UserPrincipal( // Adjust to add more info into context holder
                 user.getId(),
                 user.getEmail(),
                 user.getPassword(),
-                List.of()
+                List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
 
-                // List.of(new SimpleGrantedAuthority("ROLE_" + user.getUserRole().name()))
+                // hasRole("X") looks for the ROLE_ prefix, so it has to stay
         );
     }
 

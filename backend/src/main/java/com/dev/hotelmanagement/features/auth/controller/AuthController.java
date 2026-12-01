@@ -35,17 +35,6 @@ public class AuthController {
      * MAJOR AUTHENTICATION APIS HERE
      */
 
-    @PostMapping("/register")
-    @Operation(summary = "Register a new user account.")
-    public ResponseEntity<ApiResponse<AuthResponse>> register(
-            @Valid @RequestBody RegisterRequest request
-    ) {
-        AuthResponse response = authService.register(request);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Register success", response));
-    }
-
     @PostMapping("/login")
     @Operation(summary = "Authenticate user.")
     public ResponseEntity<ApiResponse<AuthResponse>> login(

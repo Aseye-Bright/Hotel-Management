@@ -90,6 +90,14 @@ public class EmailService {
                 "confirmationUrl", frontendUrl + "/confirm-email?token=" + token));
     }
 
+    @Async(EMAIL_EXECUTOR)
+    public void sendStaffInviteEmail(User user, String token) {
+        send(user.getEmail(), "You've been added to the team", "staff-invite-email", Map.of(
+                "greetingName", greetingName(user),
+                "role", user.getRole().name().toLowerCase(),
+                "link", frontendUrl + "/reset-password?token=" + token));
+    }
+
     private String greetingName(User user) {
         return Objects.requireNonNullElse(user.displayName(), "there");
     }

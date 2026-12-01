@@ -1,5 +1,7 @@
 package com.dev.hotelmanagement.features.user.dto.response;
 
+import com.dev.hotelmanagement.features.user.enums.Role;
+
 import java.time.Instant;
 import java.util.UUID;
 
@@ -12,6 +14,7 @@ public record UserDetailedResponse(
         boolean emailVerified,
         String provider,
         boolean hasPassword,
-        Instant createdAt
+        Instant createdAt,
+        Role role
 ) {
 }
