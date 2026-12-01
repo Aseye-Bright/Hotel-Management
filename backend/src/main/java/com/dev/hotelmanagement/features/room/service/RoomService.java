@@ -4,14 +4,13 @@ import com.dev.hotelmanagement.features.audit.dto.AuditRequest;
 import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
 import com.dev.hotelmanagement.features.room.dto.request.ChangeRoomStatusRequest;
 import com.dev.hotelmanagement.features.room.dto.request.CreateRoomRequest;
-import com.dev.hotelmanagement.features.room.dto.request.RoomFilterRequest;
+import com.dev.hotelmanagement.features.room.filters.RoomFilter;
 import com.dev.hotelmanagement.features.room.dto.request.UpdateRoomRequest;
 import com.dev.hotelmanagement.features.room.dto.response.RoomResponse;
 import com.dev.hotelmanagement.features.room.enums.RoomStatus;
 import com.dev.hotelmanagement.features.room.mapper.RoomMapper;
 import com.dev.hotelmanagement.features.room.model.Room;
 import com.dev.hotelmanagement.features.room.repo.RoomRepo;
-import com.dev.hotelmanagement.features.room.spec.RoomSpecs;
 import com.dev.hotelmanagement.features.shared.dto.PageResponse;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.AlreadyExistException;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.NotFoundException;
@@ -30,6 +29,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static com.dev.hotelmanagement.features.audit.enums.AuditAction.*;
+import static com.dev.hotelmanagement.features.room.specification.RoomSpecification.withFilter;
 
 @Service
 @Transactional
@@ -65,13 +65,8 @@ public class RoomService {
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<RoomResponse> getAllRooms(RoomFilterRequest filter, Pageable pageable) {
-        if (filter.minPrice() != null && filter.maxPrice() != null
-                && filter.minPrice().compareTo(filter.maxPrice()) > 0) {
-            throw new ValidationException("minPrice cannot be greater than maxPrice");
-        }
-
-        Page<RoomResponse> rooms = roomRepo.findAll(RoomSpecs.from(filter), pageable)
+    public PageResponse<RoomResponse> getAllRooms(RoomFilter filter, Pageable pageable) {
+        Page<RoomResponse> rooms = roomRepo.findAll(withFilter(filter), pageable)
                 .map(roomMapper::toDto);
         return PageResponse.from(rooms);
     }

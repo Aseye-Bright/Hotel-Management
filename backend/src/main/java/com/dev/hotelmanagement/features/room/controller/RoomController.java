@@ -2,7 +2,7 @@ package com.dev.hotelmanagement.features.room.controller;
 
 import com.dev.hotelmanagement.features.room.dto.request.ChangeRoomStatusRequest;
 import com.dev.hotelmanagement.features.room.dto.request.CreateRoomRequest;
-import com.dev.hotelmanagement.features.room.dto.request.RoomFilterRequest;
+import com.dev.hotelmanagement.features.room.filters.RoomFilter;
 import com.dev.hotelmanagement.features.room.dto.request.UpdateRoomRequest;
 import com.dev.hotelmanagement.features.room.dto.response.RoomResponse;
 import com.dev.hotelmanagement.features.room.service.RoomService;
@@ -49,9 +49,8 @@ public class RoomController {
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST')")
     @Operation(summary = "Search rooms by type, status, price range, minimum capacity, room number or description.")
     public ResponseEntity<ApiResponse<PageResponse<RoomResponse>>> getAllRooms(
-            @ParameterObject RoomFilterRequest filter,
-            @ParameterObject
-            @PageableDefault(sort = "roomNumber") Pageable pageable
+            @ParameterObject @PageableDefault(sort = "roomNumber") Pageable pageable,
+            @ParameterObject RoomFilter filter
     ) {
         PageResponse<RoomResponse> response = roomService.getAllRooms(filter, pageable);
         return ResponseEntity.ok(ApiResponse.success("Room list", response));
