@@ -22,7 +22,7 @@ dev/
     │   │       └── AuditService.java
     │   ├── auth
     │   │   ├── config
-    │   │   │   ├── cors
+    │   │   │   ├── corsK
     │   │   │   │   └── CorsConfig.java
     │   │   │   ├── jwt
     │   │   │   │   ├── JwtFilter.java
