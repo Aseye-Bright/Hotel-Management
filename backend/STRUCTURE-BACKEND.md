@@ -22,7 +22,7 @@ dev/
     │   │       └── AuditService.java
     │   ├── auth
     │   │   ├── config
-    │   │   │   ├── corsK
+    │   │   │   ├── cors
     │   │   │   │   └── CorsConfig.java
     │   │   │   ├── jwt
     │   │   │   │   ├── JwtFilter.java
@@ -91,6 +91,31 @@ dev/
     │   │       ├── notification
     │   │       │   └── EmailService.java
     │   │       └── AuthService.java
+    │   ├── room
+    │   │   ├── controller
+    │   │   │   └── RoomController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   ├── ChangeRoomStatusRequest.java
+    │   │   │   │   ├── CreateRoomRequest.java
+    │   │   │   │   └── UpdateRoomRequest.java
+    │   │   │   └── response
+    │   │   │       └── RoomResponse.java
+    │   │   ├── enums
+    │   │   │   ├── RoomStatus.java
+    │   │   │   └── RoomType.java
+    │   │   ├── filters
+    │   │   │   └── RoomFilter.java
+    │   │   ├── mapper
+    │   │   │   └── RoomMapper.java
+    │   │   ├── model
+    │   │   │   └── Room.java
+    │   │   ├── repo
+    │   │   │   └── RoomRepo.java
+    │   │   ├── service
+    │   │   │   └── RoomService.java
+    │   │   └── specification
+    │   │       └── RoomSpecification.java
     │   ├── shared
     │   │   ├── config
     │   │   │   ├── app
