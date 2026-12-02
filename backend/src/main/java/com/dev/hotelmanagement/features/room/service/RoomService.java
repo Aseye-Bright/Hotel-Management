@@ -2,6 +2,8 @@ package com.dev.hotelmanagement.features.room.service;
 
 import com.dev.hotelmanagement.features.audit.dto.AuditRequest;
 import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
+import com.dev.hotelmanagement.features.reservation.enums.ReservationStatus;
+import com.dev.hotelmanagement.features.reservation.repo.ReservationRepo;
 import com.dev.hotelmanagement.features.room.dto.request.ChangeRoomStatusRequest;
 import com.dev.hotelmanagement.features.room.dto.request.CreateRoomRequest;
 import com.dev.hotelmanagement.features.room.filters.RoomFilter;
@@ -38,6 +40,7 @@ public class RoomService {
 
     private final RoomRepo roomRepo;
     private final RoomMapper roomMapper;
+    private final ReservationRepo reservationRepo;
     private final AuthHelper authHelper;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -133,6 +136,10 @@ public class RoomService {
 
         if (room.getStatus() == RoomStatus.OCCUPIED) {
             throw new ValidationException("An occupied room cannot be deleted");
+        }
+
+        if (reservationRepo.existsByRoomIdAndStatusIn(room.getId(), ReservationStatus.ACTIVE)) {
+            throw new ValidationException("This room has active or upcoming reservations, cancel them first");
         }
 
         room.setDeletedAt(Instant.now());
