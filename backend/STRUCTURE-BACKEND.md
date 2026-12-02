@@ -91,6 +91,29 @@ dev/
     │   │       ├── notification
     │   │       │   └── EmailService.java
     │   │       └── AuthService.java
+    │   ├── billing
+    │   │   ├── controller
+    │   │   │   └── InvoiceController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   └── PayInvoiceRequest.java
+    │   │   │   └── response
+    │   │   │       └── InvoiceResponse.java
+    │   │   ├── enums
+    │   │   │   ├── InvoiceStatus.java
+    │   │   │   └── PaymentMethod.java
+    │   │   ├── filters
+    │   │   │   └── InvoiceFilter.java
+    │   │   ├── mapper
+    │   │   │   └── InvoiceMapper.java
+    │   │   ├── model
+    │   │   │   └── Invoice.java
+    │   │   ├── repo
+    │   │   │   └── InvoiceRepo.java
+    │   │   ├── service
+    │   │   │   └── InvoiceService.java
+    │   │   └── specification
+    │   │       └── InvoiceSpecification.java
     │   ├── guest
     │   │   ├── controller
     │   │   │   └── GuestController.java
@@ -114,6 +137,25 @@ dev/
     │   │   │   └── GuestService.java
     │   │   └── specification
     │   │       └── GuestSpecification.java
+    │   ├── media
+    │   │   ├── constants
+    │   │   │   └── MediaConstants.java
+    │   │   ├── controller
+    │   │   │   └── MediaController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   └── ConfirmMediaRequest.java
+    │   │   │   └── response
+    │   │   │       └── MediaResponse.java
+    │   │   ├── enums
+    │   │   │   ├── MediaType.java
+    │   │   │   └── OwnerType.java
+    │   │   ├── model
+    │   │   │   └── Media.java
+    │   │   ├── repo
+    │   │   │   └── MediaRepo.java
+    │   │   └── service
+    │   │       └── MediaService.java
     │   ├── reservation
     │   │   ├── controller
     │   │   │   └── ReservationController.java
@@ -169,6 +211,8 @@ dev/
     │   │   │   │   └── AsyncConfig.java
     │   │   │   ├── cache
     │   │   │   │   └── CacheConfig.java
+    │   │   │   ├── cloudinary
+    │   │   │   │   └── CloudinaryConfig.java
     │   │   │   ├── seed
     │   │   │   │   └── AdminSeeder.java
     │   │   │   └── swagger
@@ -177,10 +221,14 @@ dev/
     │   │   │   ├── AsyncConstants.java
     │   │   │   ├── CacheConstants.java
     │   │   │   ├── ClientConstants.java
+    │   │   │   ├── CloudinaryConstants.java
     │   │   │   └── PageConstants.java
     │   │   ├── dto
     │   │   │   ├── ApiResponse.java
     │   │   │   ├── ClientInfo.java
+    │   │   │   ├── CloudinaryAsset.java
+    │   │   │   ├── CloudinaryRequest.java
+    │   │   │   ├── CloudinaryResponse.java
     │   │   │   ├── PageResponse.java
     │   │   │   └── UserPrincipal.java
     │   │   ├── exceptions
@@ -195,6 +243,7 @@ dev/
     │   │   │   └── BaseEntity.java
     │   │   └── utils
     │   │       ├── ClientInfoUtils.java
+    │   │       ├── CloudinaryUtils.java
     │   │       └── TokenUtils.java
     │   ├── staff
     │   │   ├── controller
