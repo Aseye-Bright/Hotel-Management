@@ -91,6 +91,51 @@ dev/
     │   │       ├── notification
     │   │       │   └── EmailService.java
     │   │       └── AuthService.java
+    │   ├── guest
+    │   │   ├── controller
+    │   │   │   └── GuestController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   ├── CreateGuestRequest.java
+    │   │   │   │   └── UpdateGuestRequest.java
+    │   │   │   └── response
+    │   │   │       └── GuestResponse.java
+    │   │   ├── enums
+    │   │   │   └── GuestIdType.java
+    │   │   ├── filters
+    │   │   │   └── GuestFilter.java
+    │   │   ├── mapper
+    │   │   │   └── GuestMapper.java
+    │   │   ├── model
+    │   │   │   └── Guest.java
+    │   │   ├── repo
+    │   │   │   └── GuestRepo.java
+    │   │   ├── service
+    │   │   │   └── GuestService.java
+    │   │   └── specification
+    │   │       └── GuestSpecification.java
+    │   ├── reservation
+    │   │   ├── controller
+    │   │   │   └── ReservationController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   └── CreateReservationRequest.java
+    │   │   │   └── response
+    │   │   │       └── ReservationResponse.java
+    │   │   ├── enums
+    │   │   │   └── ReservationStatus.java
+    │   │   ├── filters
+    │   │   │   └── ReservationFilter.java
+    │   │   ├── mapper
+    │   │   │   └── ReservationMapper.java
+    │   │   ├── model
+    │   │   │   └── Reservation.java
+    │   │   ├── repo
+    │   │   │   └── ReservationRepo.java
+    │   │   ├── service
+    │   │   │   └── ReservationService.java
+    │   │   └── specification
+    │   │       └── ReservationSpecification.java
     │   ├── room
     │   │   ├── controller
     │   │   │   └── RoomController.java
