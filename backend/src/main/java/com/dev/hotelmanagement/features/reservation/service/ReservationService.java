@@ -2,6 +2,7 @@ package com.dev.hotelmanagement.features.reservation.service;
 
 import com.dev.hotelmanagement.features.audit.dto.AuditRequest;
 import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
+import com.dev.hotelmanagement.features.billing.service.InvoiceService;
 import com.dev.hotelmanagement.features.guest.model.Guest;
 import com.dev.hotelmanagement.features.guest.repo.GuestRepo;
 import com.dev.hotelmanagement.features.reservation.dto.request.CreateReservationRequest;
@@ -46,6 +47,7 @@ public class ReservationService {
     private final GuestRepo guestRepo;
     private final RoomRepo roomRepo;
     private final RoomMapper roomMapper;
+    private final InvoiceService invoiceService;
     private final AuthHelper authHelper;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -184,6 +186,9 @@ public class ReservationService {
         reservation.setStatus(ReservationStatus.CHECKED_OUT);
         reservation.setCheckedOutAt(Instant.now());
         room.setStatus(RoomStatus.CLEANING);
+
+        // Bill the stay in the same transaction, so a checked-out reservation always has an invoice
+        invoiceService.createInvoice(actor, reservation);
 
         eventPublisher.publishEvent(AuditRequest.log(actor, RESERVATION_CHECKED_OUT,
                 "Staff checked a guest out", auditDetails(reservation)));
