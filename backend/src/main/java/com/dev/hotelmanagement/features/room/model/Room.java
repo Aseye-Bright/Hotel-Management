@@ -39,6 +39,9 @@ public class Room extends BaseEntity {
     private int capacity;
 
     private String description;
+
+    // Cover photo shown in lists; always the url of one of this room's media rows
+    private String thumbnailUrl;
     private Instant deletedAt;
 
 }

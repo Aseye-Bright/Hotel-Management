@@ -15,6 +15,7 @@ public record RoomResponse(
         BigDecimal pricePerNight,
         int capacity,
         String description,
+        String thumbnailUrl,
         Instant createdAt,
         Instant updatedAt
 ) {}
