@@ -90,4 +90,26 @@ public class ReservationController {
         ReservationResponse response = reservationService.cancelReservation(principal.id(), reservationId);
         return ResponseEntity.ok(ApiResponse.success("Reservation cancelled", response));
     }
+
+    @PatchMapping("/{reservationId}/check-in")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST')")
+    @Operation(summary = "Check a guest in (room must be AVAILABLE, it becomes OCCUPIED).")
+    public ResponseEntity<ApiResponse<ReservationResponse>> checkIn(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable UUID reservationId
+    ) {
+        ReservationResponse response = reservationService.checkIn(principal.id(), reservationId);
+        return ResponseEntity.ok(ApiResponse.success("Guest checked in", response));
+    }
+
+    @PatchMapping("/{reservationId}/check-out")
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST')")
+    @Operation(summary = "Check a guest out (the room becomes CLEANING).")
+    public ResponseEntity<ApiResponse<ReservationResponse>> checkOut(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @PathVariable UUID reservationId
+    ) {
+        ReservationResponse response = reservationService.checkOut(principal.id(), reservationId);
+        return ResponseEntity.ok(ApiResponse.success("Guest checked out", response));
+    }
 }

@@ -12,6 +12,7 @@ import com.dev.hotelmanagement.features.reservation.mapper.ReservationMapper;
 import com.dev.hotelmanagement.features.reservation.model.Reservation;
 import com.dev.hotelmanagement.features.reservation.repo.ReservationRepo;
 import com.dev.hotelmanagement.features.room.dto.response.RoomResponse;
+import com.dev.hotelmanagement.features.room.enums.RoomStatus;
 import com.dev.hotelmanagement.features.room.mapper.RoomMapper;
 import com.dev.hotelmanagement.features.room.model.Room;
 import com.dev.hotelmanagement.features.room.repo.RoomRepo;
@@ -27,6 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.UUID;
@@ -133,7 +135,68 @@ public class ReservationService {
         return reservationMapper.toDto(reservation);
     }
 
+    public ReservationResponse checkIn(UUID staffId, UUID reservationId) {
+        User actor = authHelper.getUser(staffId);
+        Reservation reservation = findForUpdate(reservationId);
+
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new ValidationException("Only a confirmed reservation can be checked in");
+        }
+
+        LocalDate today = LocalDate.now();
+        if (today.isBefore(reservation.getCheckInDate())) {
+            throw new ValidationException("Too early: check-in opens on " + reservation.getCheckInDate());
+        }
+        if (!today.isBefore(reservation.getCheckOutDate())) {
+            throw new ValidationException("The stay for this reservation has already ended, cancel it instead");
+        }
+
+        // Lock order is reservation, then room
+        Room room = roomRepo.findByIdForUpdate(reservation.getRoom().getId())
+                .orElseThrow(() -> new NotFoundException("Room not found"));
+
+        if (room.getStatus() != RoomStatus.AVAILABLE) {
+            throw new ValidationException("Room " + room.getRoomNumber() + " is " + room.getStatus()
+                    + ", it must be AVAILABLE to check in");
+        }
+
+        reservation.setStatus(ReservationStatus.CHECKED_IN);
+        reservation.setCheckedInAt(Instant.now());
+        room.setStatus(RoomStatus.OCCUPIED);
+
+        eventPublisher.publishEvent(AuditRequest.log(actor, RESERVATION_CHECKED_IN,
+                "Staff checked a guest in", auditDetails(reservation)));
+
+        return reservationMapper.toDto(reservation);
+    }
+
+    public ReservationResponse checkOut(UUID staffId, UUID reservationId) {
+        User actor = authHelper.getUser(staffId);
+        Reservation reservation = findForUpdate(reservationId);
+
+        if (reservation.getStatus() != ReservationStatus.CHECKED_IN) {
+            throw new ValidationException("Only a checked-in reservation can be checked out");
+        }
+
+        Room room = roomRepo.findByIdForUpdate(reservation.getRoom().getId())
+                .orElseThrow(() -> new NotFoundException("Room not found"));
+
+        reservation.setStatus(ReservationStatus.CHECKED_OUT);
+        reservation.setCheckedOutAt(Instant.now());
+        room.setStatus(RoomStatus.CLEANING);
+
+        eventPublisher.publishEvent(AuditRequest.log(actor, RESERVATION_CHECKED_OUT,
+                "Staff checked a guest out", auditDetails(reservation)));
+
+        return reservationMapper.toDto(reservation);
+    }
+
     // Helpers...
+
+    private Reservation findForUpdate(UUID reservationId) {
+        return reservationRepo.findByIdForUpdate(reservationId)
+                .orElseThrow(() -> new NotFoundException("Reservation not found"));
+    }
 
     private static void validateStay(LocalDate checkIn, LocalDate checkOut) {
         if (!checkOut.isAfter(checkIn)) {

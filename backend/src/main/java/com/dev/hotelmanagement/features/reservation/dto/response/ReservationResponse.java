@@ -21,6 +21,8 @@ public record ReservationResponse(
         BigDecimal pricePerNight,
         BigDecimal totalAmount,
         String notes,
+        Instant checkedInAt,
+        Instant checkedOutAt,
         Instant createdAt,
         Instant updatedAt
 ) {

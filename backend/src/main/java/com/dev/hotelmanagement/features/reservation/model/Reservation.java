@@ -11,6 +11,7 @@ import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
@@ -48,5 +49,9 @@ public class Reservation extends BaseEntity {
     private BigDecimal pricePerNight;
 
     private String notes;
+
+    // When the guest actually arrived and left (the booked dates stay in checkInDate and checkOutDate)
+    private Instant checkedInAt;
+    private Instant checkedOutAt;
 
 }
