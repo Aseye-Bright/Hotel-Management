@@ -12,6 +12,7 @@ public final class CloudinaryConstants {
     public static final String PUBLIC_ID = "public_id";
     public static final String TIME_STAMP = "timestamp";
     public static final String UPLOAD_PRESET = "upload_preset";
+    public static final String ASSET_FOLDER = "asset_folder";
 
     public static final String RESOURCE_TYPE = "resource_type";
     public static final String IMAGE = "image";

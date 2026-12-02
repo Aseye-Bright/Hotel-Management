@@ -46,6 +46,7 @@ public class CloudinaryUtils {
         params.put(PUBLIC_ID, publicId);
         params.put(TIME_STAMP, timeStamp);
         params.put(UPLOAD_PRESET, uploadPreset);
+        params.put(ASSET_FOLDER, folderName);
 
         String signature = cloudinary.apiSignRequest(params, cloudinary.config.apiSecret, 1);
 
@@ -55,13 +56,14 @@ public class CloudinaryUtils {
                 publicId,
                 cloudinary.config.apiKey,
                 cloudinary.config.cloudName,
-                uploadPreset
+                uploadPreset,
+                folderName
         );
     }
 
     public String folderFor(MediaType mediaType, UUID ownerId) {
         return switch (mediaType) {
-            case ROOM_PHOTO -> rootFolder + ROOM_PHOTOS_FOLDER + "/" + ownerId;
+            case ROOM_PHOTO -> rootFolder + ROOM_PHOTOS_FOLDER;
         };
     }
 
