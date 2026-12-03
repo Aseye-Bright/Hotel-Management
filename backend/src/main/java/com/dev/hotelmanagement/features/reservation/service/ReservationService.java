@@ -125,8 +125,9 @@ public class ReservationService {
         Reservation reservation = reservationRepo.findByIdForUpdate(reservationId)
                 .orElseThrow(() -> new NotFoundException("Reservation not found"));
 
-        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
-            throw new ValidationException("Only a confirmed reservation can be cancelled");
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED
+                && reservation.getStatus() != ReservationStatus.PENDING_PAYMENT) {
+            throw new ValidationException("Only a pending or confirmed reservation can be cancelled");
         }
 
         reservation.setStatus(ReservationStatus.CANCELLED);

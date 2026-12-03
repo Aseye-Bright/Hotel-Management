@@ -15,8 +15,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -51,6 +53,13 @@ public interface ReservationRepo extends JpaRepository<Reservation, UUID>, JpaSp
     boolean existsByRoomIdAndStatusIn(UUID roomId, Collection<ReservationStatus> statuses);
 
     boolean existsByGuestIdAndStatusIn(UUID guestId, Collection<ReservationStatus> statuses);
+
+    long countByGuestIdAndStatus(UUID guestId, ReservationStatus status);
+
+    boolean existsByBookingCode(String bookingCode);
+
+    @Query("select r.id from Reservation r where r.status = :status and r.holdExpiresAt < :now")
+    List<UUID> findExpiredHoldIds(@Param("status") ReservationStatus status, @Param("now") Instant now);
 
     @Query("""
             select r from Room r

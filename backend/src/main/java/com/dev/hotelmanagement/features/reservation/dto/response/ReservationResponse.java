@@ -1,5 +1,6 @@
 package com.dev.hotelmanagement.features.reservation.dto.response;
 
+import com.dev.hotelmanagement.features.reservation.enums.ReservationSource;
 import com.dev.hotelmanagement.features.reservation.enums.ReservationStatus;
 
 import java.math.BigDecimal;
@@ -21,6 +22,10 @@ public record ReservationResponse(
         BigDecimal pricePerNight,
         BigDecimal totalAmount,
         String notes,
+        ReservationSource source,
+        String bookingCode,
+        Instant holdExpiresAt,
+        BigDecimal depositRequired,
         Instant checkedInAt,
         Instant checkedOutAt,
         Instant createdAt,

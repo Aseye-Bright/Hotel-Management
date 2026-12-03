@@ -1,6 +1,7 @@
 package com.dev.hotelmanagement.features.reservation.model;
 
 import com.dev.hotelmanagement.features.guest.model.Guest;
+import com.dev.hotelmanagement.features.reservation.enums.ReservationSource;
 import com.dev.hotelmanagement.features.reservation.enums.ReservationStatus;
 import com.dev.hotelmanagement.features.room.model.Room;
 import com.dev.hotelmanagement.features.shared.model.BaseEntity;
@@ -53,5 +54,21 @@ public class Reservation extends BaseEntity {
     // When the guest actually arrived and left (the booked dates stay in checkInDate and checkOutDate)
     private Instant checkedInAt;
     private Instant checkedOutAt;
+
+    // Online bookings: where the booking came from, the reference the guest puts on the MoMo payment, how long the
+    // dates are held while the deposit is awaited, and the deposit asked (bookingCode, holdExpiresAt and
+    // depositRequired stay null for bookings made by staff)
+    @Enumerated(EnumType.STRING)
+    @ColumnDefault("'STAFF'")
+    @Column(nullable = false)
+    private ReservationSource source = ReservationSource.STAFF;
+
+    @Column(unique = true)
+    private String bookingCode;
+
+    private Instant holdExpiresAt;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal depositRequired;
 
 }
