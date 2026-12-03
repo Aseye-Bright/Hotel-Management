@@ -9,5 +9,6 @@ import org.mapstruct.Mapping;
 public interface InvoiceMapper {
 
     @Mapping(target = "reservationId", source = "reservation.id")
+    @Mapping(target = "balanceDue", expression = "java(invoice.getTotalAmount().subtract(invoice.getDepositPaid()))")
     InvoiceResponse toDto(Invoice invoice);
 }

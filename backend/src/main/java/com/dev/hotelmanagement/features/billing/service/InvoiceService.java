@@ -5,10 +5,13 @@ import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
 import com.dev.hotelmanagement.features.billing.dto.request.PayInvoiceRequest;
 import com.dev.hotelmanagement.features.billing.dto.response.InvoiceResponse;
 import com.dev.hotelmanagement.features.billing.enums.InvoiceStatus;
+import com.dev.hotelmanagement.features.billing.enums.PaymentMethod;
 import com.dev.hotelmanagement.features.billing.filters.InvoiceFilter;
 import com.dev.hotelmanagement.features.billing.mapper.InvoiceMapper;
 import com.dev.hotelmanagement.features.billing.model.Invoice;
 import com.dev.hotelmanagement.features.billing.repo.InvoiceRepo;
+import com.dev.hotelmanagement.features.payment.enums.PaymentStatus;
+import com.dev.hotelmanagement.features.payment.repo.PaymentRepo;
 import com.dev.hotelmanagement.features.reservation.model.Reservation;
 import com.dev.hotelmanagement.features.shared.dto.PageResponse;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.AlreadyExistException;
@@ -41,6 +44,7 @@ public class InvoiceService {
 
     private final InvoiceRepo invoiceRepo;
     private final InvoiceMapper invoiceMapper;
+    private final PaymentRepo paymentRepo;
     private final AuthHelper authHelper;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -50,7 +54,7 @@ public class InvoiceService {
             throw new AlreadyExistException("An invoice already exists for this reservation");
         }
 
-        // Billed on the booked nights, at the rate snapshotted on the reservation
+        // Billed on the booked nights, at the rate snapshot on the reservation
         int nights = (int) ChronoUnit.DAYS.between(reservation.getCheckInDate(), reservation.getCheckOutDate());
 
         Invoice invoice = new Invoice();
@@ -63,6 +67,18 @@ public class InvoiceService {
         invoice.setNights(nights);
         invoice.setPricePerNight(reservation.getPricePerNight());
         invoice.setTotalAmount(reservation.getPricePerNight().multiply(BigDecimal.valueOf(nights)));
+        // A confirmed MoMo deposit comes off the bill; a stay it fully covers is settled right away
+        BigDecimal deposit = paymentRepo.sumAmount(reservation.getId(), PaymentStatus.CONFIRMED);
+        if (deposit != null) {
+            invoice.setDepositPaid(deposit);
+
+            if (deposit.compareTo(invoice.getTotalAmount()) >= 0) {
+                invoice.setStatus(InvoiceStatus.PAID);
+                invoice.setPaymentMethod(PaymentMethod.MOBILE_MONEY);
+                invoice.setPaidAt(Instant.now());
+            }
+        }
+
         Invoice saved = invoiceRepo.save(invoice);
 
         eventPublisher.publishEvent(AuditRequest.log(actor, INVOICE_CREATED,

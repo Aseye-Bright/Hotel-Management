@@ -5,6 +5,7 @@ import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
 import com.dev.hotelmanagement.features.billing.service.InvoiceService;
 import com.dev.hotelmanagement.features.guest.model.Guest;
 import com.dev.hotelmanagement.features.guest.repo.GuestRepo;
+import com.dev.hotelmanagement.features.payment.service.PaymentService;
 import com.dev.hotelmanagement.features.reservation.dto.request.CreateReservationRequest;
 import com.dev.hotelmanagement.features.reservation.dto.response.ReservationResponse;
 import com.dev.hotelmanagement.features.reservation.enums.ReservationStatus;
@@ -43,6 +44,7 @@ import static com.dev.hotelmanagement.features.reservation.specification.Reserva
 public class ReservationService {
 
     private final ReservationRepo reservationRepo;
+    private final PaymentService paymentService;
     private final ReservationMapper reservationMapper;
     private final GuestRepo guestRepo;
     private final RoomRepo roomRepo;
@@ -130,7 +132,10 @@ public class ReservationService {
             throw new ValidationException("Only a pending or confirmed reservation can be cancelled");
         }
 
+        // Cancelled by the hotel: a confirmed deposit is always refunded
+        paymentService.settleOnCancellation(reservation, true);
         reservation.setStatus(ReservationStatus.CANCELLED);
+        reservation.setHoldExpiresAt(null);
 
         eventPublisher.publishEvent(AuditRequest.log(actor, RESERVATION_CANCELLED,
                 "Staff cancelled a reservation", auditDetails(reservation)));

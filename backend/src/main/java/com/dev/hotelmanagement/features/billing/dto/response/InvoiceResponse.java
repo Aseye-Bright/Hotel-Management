@@ -19,6 +19,8 @@ public record InvoiceResponse(
         int nights,
         BigDecimal pricePerNight,
         BigDecimal totalAmount,
+        BigDecimal depositPaid,
+        BigDecimal balanceDue,
         InvoiceStatus status,
         PaymentMethod paymentMethod,
         Instant paidAt,

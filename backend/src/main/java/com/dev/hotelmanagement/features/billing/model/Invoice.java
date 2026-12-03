@@ -52,6 +52,11 @@ public class Invoice extends BaseEntity {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
+    // The confirmed MoMo deposit, already paid; the balance due is totalAmount minus this
+    @ColumnDefault("0")
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal depositPaid = BigDecimal.ZERO;
+
     @Enumerated(EnumType.STRING)
     @ColumnDefault("'UNPAID'")
     @Column(nullable = false)
