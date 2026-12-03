@@ -156,6 +156,31 @@ dev/
     │   │   │   └── MediaRepo.java
     │   │   └── service
     │   │       └── MediaService.java
+    │   ├── portal
+    │   │   ├── constants
+    │   │   │   └── PortalConstants.java
+    │   │   ├── controller
+    │   │   │   ├── PortalAccountController.java
+    │   │   │   ├── PortalReservationController.java
+    │   │   │   └── PublicRoomController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   ├── CreateBookingRequest.java
+    │   │   │   │   ├── RegisterGuestRequest.java
+    │   │   │   │   └── SaveProfileRequest.java
+    │   │   │   └── response
+    │   │   │       ├── BookingResponse.java
+    │   │   │       ├── PaymentInstructions.java
+    │   │   │       ├── PublicRoomDetailResponse.java
+    │   │   │       └── PublicRoomResponse.java
+    │   │   ├── filters
+    │   │   │   └── PublicRoomFilter.java
+    │   │   ├── service
+    │   │   │   ├── PortalAccountService.java
+    │   │   │   ├── PortalReservationService.java
+    │   │   │   └── PublicRoomService.java
+    │   │   └── specification
+    │   │       └── PublicRoomSpecification.java
     │   ├── reservation
     │   │   ├── controller
     │   │   │   └── ReservationController.java
@@ -165,6 +190,7 @@ dev/
     │   │   │   └── response
     │   │   │       └── ReservationResponse.java
     │   │   ├── enums
+    │   │   │   ├── ReservationSource.java
     │   │   │   └── ReservationStatus.java
     │   │   ├── filters
     │   │   │   └── ReservationFilter.java
@@ -175,6 +201,7 @@ dev/
     │   │   ├── repo
     │   │   │   └── ReservationRepo.java
     │   │   ├── service
+    │   │   │   ├── ReservationExpiryJob.java
     │   │   │   └── ReservationService.java
     │   │   └── specification
     │   │       └── ReservationSpecification.java
@@ -203,6 +230,24 @@ dev/
     │   │   │   └── RoomService.java
     │   │   └── specification
     │   │       └── RoomSpecification.java
+    │   ├── settings
+    │   │   ├── controller
+    │   │   │   └── SettingsController.java
+    │   │   ├── dto
+    │   │   │   ├── request
+    │   │   │   │   └── UpdateSettingsRequest.java
+    │   │   │   └── response
+    │   │   │       └── SettingsResponse.java
+    │   │   ├── enums
+    │   │   │   └── MomoNetwork.java
+    │   │   ├── mapper
+    │   │   │   └── SettingsMapper.java
+    │   │   ├── model
+    │   │   │   └── HotelSettings.java
+    │   │   ├── repo
+    │   │   │   └── SettingsRepo.java
+    │   │   └── service
+    │   │       └── SettingsService.java
     │   ├── shared
     │   │   ├── config
     │   │   │   ├── app
