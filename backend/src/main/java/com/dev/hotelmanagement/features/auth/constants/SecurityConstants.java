@@ -22,7 +22,8 @@ public final class SecurityConstants {
             "/api/v1/auth/forgot-password",
             "/api/v1/auth/reset-password",
             "/api/v1/auth/logout",
-            "/api/v1/portal/auth/register"
+            "/api/v1/portal/auth/register",
+            "/api/v1/public/**"
     };
 
     public static final String[] SWAGGER_URLS = {"/swagger-ui/**", "/v3/api-docs/**"};

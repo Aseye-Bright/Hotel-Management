@@ -18,6 +18,7 @@ public final class RateLimitConstants {
             Map.entry("/api/v1/auth/refresh", limit(10, Duration.ofMinutes(1))),
             Map.entry("/api/v1/auth/register", limit(3, Duration.ofHours(1))),
             Map.entry("/api/v1/portal/auth/register", limit(3, Duration.ofHours(1))),
+            Map.entry("/api/v1/public/rooms", limit(60, Duration.ofMinutes(1))),
             Map.entry("/api/v1/auth/forgot-password", limit(3, Duration.ofHours(1))),
             Map.entry("/api/v1/auth/reset-password", limit(5, Duration.ofHours(1))),
             Map.entry("/api/v1/auth/change-email", limit(3, Duration.ofHours(1))),
