@@ -1,5 +1,6 @@
 package com.dev.hotelmanagement.features.user.repo;
 
+import com.dev.hotelmanagement.features.user.enums.Role;
 import com.dev.hotelmanagement.features.user.model.User;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
@@ -23,6 +24,8 @@ public interface UserRepo extends JpaRepository<User, UUID> {
     boolean existsByEmail(String email);
 
     Page<User> findAllByDeletedAtIsNull(Pageable pageable);
+
+    Page<User> findAllByDeletedAtIsNullAndRoleNot(Role role, Pageable pageable);
 
     Optional<User> findByIdAndDeletedAtIsNull(UUID uuid);
 

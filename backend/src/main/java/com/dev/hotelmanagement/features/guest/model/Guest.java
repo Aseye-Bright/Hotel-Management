@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Getter
@@ -36,5 +37,9 @@ public class Guest extends BaseEntity {
     private String idNumber;
 
     private Instant deletedAt;
+
+    // The portal account that owns this record (null for guests created by staff)
+    @Column(unique = true)
+    private UUID userId;
 
 }

@@ -18,6 +18,8 @@ public interface GuestRepo extends JpaRepository<Guest, UUID>, JpaSpecificationE
 
     Optional<Guest> findByIdAndDeletedAtIsNull(UUID id);
 
+    Optional<Guest> findByUserIdAndDeletedAtIsNull(UUID userId);
+
     boolean existsByIdTypeAndIdNumberAndDeletedAtIsNull(GuestIdType idType, String idNumber);
 
     boolean existsByIdTypeAndIdNumberAndDeletedAtIsNullAndIdNot(GuestIdType idType, String idNumber, UUID id);

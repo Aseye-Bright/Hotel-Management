@@ -7,6 +7,7 @@ import com.dev.hotelmanagement.features.auth.service.helpers.AuthHelper;
 import com.dev.hotelmanagement.features.auth.service.memory.PRTService;
 import com.dev.hotelmanagement.features.auth.service.notification.EmailService;
 import com.dev.hotelmanagement.features.shared.dto.PageResponse;
+import com.dev.hotelmanagement.features.shared.exceptions.custom.NotFoundException;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.ValidationException;
 import com.dev.hotelmanagement.features.staff.dto.request.ChangeRoleRequest;
 import com.dev.hotelmanagement.features.staff.dto.request.CreateStaffRequest;
@@ -46,6 +47,10 @@ public class StaffService {
 
     public StaffResponse createStaff(UUID adminId, CreateStaffRequest request) {
         User admin = authHelper.getUser(adminId);
+        if (request.role() == Role.GUEST) {
+            throw new ValidationException("GUEST is not a staff role");
+        }
+
         authHelper.validateEmailNotRegistered(request.email());
 
         User staff = new User();
@@ -68,7 +73,7 @@ public class StaffService {
 
     @Transactional(readOnly = true)
     public PageResponse<StaffResponse> getAllStaff(Pageable pageable) {
-        Page<StaffResponse> page = userRepo.findAllByDeletedAtIsNull(pageable)
+        Page<StaffResponse> page = userRepo.findAllByDeletedAtIsNullAndRoleNot(Role.GUEST, pageable)
                 .map(staffMapper::toDto);
         return PageResponse.from(page);
     }
@@ -80,8 +85,12 @@ public class StaffService {
         }
 
         User admin = authHelper.getUser(adminId);
-        User staff = authHelper.getUserFromDatabase(staffId);
+        User staff = findStaff(staffId);
         Role oldRole = staff.getRole();
+
+        if (request.role() == Role.GUEST) {
+            throw new ValidationException("GUEST is not a staff role");
+        }
 
         if (oldRole == request.role()) {
             throw new ValidationException("Staff member already has this role");
@@ -104,7 +113,7 @@ public class StaffService {
         }
 
         User admin = authHelper.getUser(adminId);
-        User staff = authHelper.getUserFromDatabase(staffId);
+        User staff = findStaff(staffId);
 
         staff.setDeletedAt(Instant.now());
         refreshTokenRepo.deleteAllByUserId(staff.getId());
@@ -116,7 +125,7 @@ public class StaffService {
     }
 
     public void resendInvite(UUID staffId) {
-        User staff = authHelper.getUserFromDatabase(staffId);
+        User staff = findStaff(staffId);
 
         if (staff.getPassword() != null) {
             throw new ValidationException("This staff member has already set a password");
@@ -124,5 +133,18 @@ public class StaffService {
 
         String rawToken = prtService.generatePRT(staff.getId().toString());
         emailService.sendStaffInviteEmail(staff, rawToken);
+    }
+
+    // Helpers...
+
+    // Guests live in the same users table but are not staff, so the staff endpoints must never reach them
+    private User findStaff(UUID staffId) {
+        User user = authHelper.getUserFromDatabase(staffId);
+
+        if (user.getRole() == Role.GUEST) {
+            throw new NotFoundException("Staff member not found");
+        }
+
+        return user;
     }
 }
