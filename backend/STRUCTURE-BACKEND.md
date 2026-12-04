@@ -114,6 +114,32 @@ dev/
     │   │   │   └── InvoiceService.java
     │   │   └── specification
     │   │       └── InvoiceSpecification.java
+    │   ├── dashboard
+    │   │   ├── constants
+    │   │   │   └── DashboardConstants.java
+    │   │   ├── controller
+    │   │   │   └── DashboardController.java
+    │   │   ├── dto
+    │   │   │   └── response
+    │   │   │       ├── AttentionCounts.java
+    │   │   │       ├── BookingStats.java
+    │   │   │       ├── CalendarDay.java
+    │   │   │       ├── CalendarResponse.java
+    │   │   │       ├── CsvReport.java
+    │   │   │       ├── MoneyStats.java
+    │   │   │       ├── OverviewResponse.java
+    │   │   │       ├── PeriodMetrics.java
+    │   │   │       ├── RoomBoard.java
+    │   │   │       ├── RoomTypeStat.java
+    │   │   │       ├── SeriesPoint.java
+    │   │   │       ├── StayItem.java
+    │   │   │       └── TodayResponse.java
+    │   │   ├── enums
+    │   │   │   └── Granularity.java
+    │   │   ├── repo
+    │   │   │   └── DashboardRepo.java
+    │   │   └── service
+    │   │       └── DashboardService.java
     │   ├── guest
     │   │   ├── controller
     │   │   │   └── GuestController.java
