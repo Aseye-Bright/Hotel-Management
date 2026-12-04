@@ -91,6 +91,7 @@ web/
 │       │   ├── hooks
 │       │   ├── lib
 │       │   ├── providers
+│       │   │   └── QueryProvider.tsx
 │       │   └── types
 │       ├── staff
 │       │   ├── api
