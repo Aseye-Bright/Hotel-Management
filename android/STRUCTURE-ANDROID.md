@@ -2,6 +2,6 @@
 
 ```
 android/
-└── STRUCTURE-ANDROID
+└── STRUCTURE-ANDROID.md
 ```
 
