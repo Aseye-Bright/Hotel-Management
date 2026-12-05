@@ -1,5 +1,6 @@
 // hm:dash-v1
 import { getUser } from "@/features/auth/lib/user";
+import { connection } from "next/server";
 import { fetchOverview, fetchToday } from "../api/queries";
 import { resolveRange } from "../lib/range";
 import { toOverviewView } from "../lib/overview";
@@ -14,6 +15,8 @@ export default async function DashboardView({ searchParams }: { searchParams: Se
   // Request-time data first: with cacheComponents the current date below is only allowed after it.
   const sp = await searchParams;
   const user = await getUser();
+  // Next 16.3+ wants an explicit request-time wait before the clock is read (resolveRange).
+  await connection();
 
   if (user?.role === "ADMIN") {
     const range = resolveRange(sp.range);

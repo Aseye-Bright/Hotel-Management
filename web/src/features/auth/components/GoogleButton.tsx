@@ -16,6 +16,11 @@ declare global {
   }
 }
 
+// Google warns when initialize() runs more than once per page load. So it runs once,
+// and the callback looks up the latest handler (which knows the current `next`) when it fires.
+let initialized = false;
+let handleCredential: ((credential: string) => void) | null = null;
+
 export default function GoogleButton({ next }: { next?: string }) {
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   const holder = useRef<HTMLDivElement>(null);
@@ -24,24 +29,32 @@ export default function GoogleButton({ next }: { next?: string }) {
   const [, startTransition] = useTransition();
 
   useEffect(() => {
+    handleCredential = (credential) => {
+      startTransition(async () => {
+        const result = await googleLoginAction(credential, next);
+        if (result?.error) setError(result.error);
+      });
+    };
+    return () => {
+      handleCredential = null;
+    };
+  }, [next]);
+
+  useEffect(() => {
     if (!ready || !clientId || !holder.current || !window.google) return;
-    window.google.accounts.id.initialize({
-      client_id: clientId,
-      callback: ({ credential }) => {
-        startTransition(async () => {
-          const result = await googleLoginAction(credential, next);
-          if (result?.error) setError(result.error);
-        });
-      },
-    });
-    window.google.accounts.id.renderButton(holder.current, {
+    const id = window.google.accounts.id;
+    if (!initialized) {
+      id.initialize({ client_id: clientId, callback: ({ credential }) => handleCredential?.(credential) });
+      initialized = true;
+    }
+    id.renderButton(holder.current, {
       theme: "outline",
       size: "large",
       shape: "pill",
       text: "continue_with",
       width: 340,
     });
-  }, [ready, clientId, next]);
+  }, [ready, clientId]);
 
   if (!clientId) return null;
 

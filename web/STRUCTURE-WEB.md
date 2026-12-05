@@ -297,6 +297,7 @@ web/
 ├── package.json
 ├── README.md
 ├── STRUCTURE-WEB.md
-└── tsconfig.json
+├── tsconfig.json
+└── tsconfig.tsbuildinfo
 ```
 
