@@ -22,6 +22,14 @@ web/
 │   │   │   ├── verify-email
 │   │   │   │   └── page.tsx
 │   │   │   └── layout.tsx
+│   │   ├── (staff)
+│   │   │   └── dashboard
+│   │   │       ├── export
+│   │   │       │   └── route.ts
+│   │   │       ├── layout.tsx
+│   │   │       └── page.tsx
+│   │   ├── logout
+│   │   │   └── route.ts
 │   │   ├── favicon.ico
 │   │   ├── globals.css
 │   │   ├── layout.tsx
@@ -54,7 +62,8 @@ web/
 │   │   │   │   ├── cookies.ts
 │   │   │   │   ├── errors.ts
 │   │   │   │   ├── redirects.ts
-│   │   │   │   └── session.ts
+│   │   │   │   ├── session.ts
+│   │   │   │   └── user.ts
 │   │   │   ├── types
 │   │   │   │   └── index.ts
 │   │   │   └── views
@@ -71,10 +80,28 @@ web/
 │   │   │   └── views
 │   │   ├── dashboard
 │   │   │   ├── api
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── AttentionCard.tsx
+│   │   │   │   ├── DashboardError.tsx
+│   │   │   │   ├── DashboardSkeleton.tsx
+│   │   │   │   ├── MoneyCard.tsx
+│   │   │   │   ├── RangeControls.tsx
+│   │   │   │   ├── RevenueChart.tsx
+│   │   │   │   ├── RoomGauge.tsx
+│   │   │   │   ├── RoomTypeCard.tsx
+│   │   │   │   ├── StatCard.tsx
+│   │   │   │   └── StayList.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── overview.ts
+│   │   │   │   └── range.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── AdminDashboardView.tsx
+│   │   │       ├── DashboardView.tsx
+│   │   │       └── FrontDeskView.tsx
 │   │   ├── guest
 │   │   │   ├── api
 │   │   │   ├── components
@@ -123,14 +150,37 @@ web/
 │   │   │   │   └── server-client.ts
 │   │   │   ├── components
 │   │   │   │   ├── layout
+│   │   │   │   │   ├── AppShell.tsx
+│   │   │   │   │   ├── PageTransition.tsx
+│   │   │   │   │   ├── Sidebar.tsx
+│   │   │   │   │   ├── StaffGate.tsx
+│   │   │   │   │   ├── TabBar.tsx
+│   │   │   │   │   ├── ThemeToggle.tsx
+│   │   │   │   │   ├── Topbar.tsx
+│   │   │   │   │   ├── types.ts
+│   │   │   │   │   └── UserMenu.tsx
 │   │   │   │   └── ui
+│   │   │   │       ├── Avatar.tsx
 │   │   │   │       ├── Button.tsx
+│   │   │   │       ├── Card.tsx
+│   │   │   │       ├── Chip.tsx
+│   │   │   │       ├── CountUp.tsx
 │   │   │   │       ├── FormAlert.tsx
 │   │   │   │       ├── Logo.tsx
-│   │   │   │       └── TextField.tsx
+│   │   │   │       ├── Magnetic.tsx
+│   │   │   │       ├── RiseTitle.tsx
+│   │   │   │       ├── Seg.tsx
+│   │   │   │       ├── TextField.tsx
+│   │   │   │       └── ViewHead.tsx
 │   │   │   ├── constants
+│   │   │   │   ├── currency.ts
+│   │   │   │   └── nav.ts
 │   │   │   ├── hooks
+│   │   │   │   ├── useCountUp.ts
+│   │   │   │   └── useTheme.ts
 │   │   │   ├── lib
+│   │   │   │   ├── format.ts
+│   │   │   │   ├── motion.ts
 │   │   │   │   └── site.ts
 │   │   │   ├── providers
 │   │   │   │   └── QueryProvider.tsx
