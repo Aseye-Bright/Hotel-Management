@@ -20,7 +20,7 @@ async function send(run: (token?: string) => Promise<Reply>, fallback: string): 
   }
   if (out.response.status === 401) redirect("/logout");
   if (!out.response.ok) return { ok: false, message: errorMessage(out.error, fallback) };
-  revalidatePath(ROOMS_PATH);
+  revalidatePath(ROOMS_PATH); revalidatePath(`${ROOMS_PATH}/[id]`, "page");
   const saved = (out.data as { data?: { id?: string } } | undefined)?.data;
   return { ok: true, id: saved?.id };
 }

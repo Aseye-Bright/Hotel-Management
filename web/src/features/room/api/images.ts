@@ -20,7 +20,7 @@ async function call<T>(run: (token?: string) => Promise<Reply>, fallback: string
   }
   if (out.response.status === 401) redirect("/logout");
   if (!out.response.ok) return { ok: false, message: errorMessage(out.error, fallback) };
-  if (refresh) revalidatePath(ROOMS_PATH);
+  if (refresh) { revalidatePath(ROOMS_PATH); revalidatePath(`${ROOMS_PATH}/[id]`, "page"); }
   return { ok: true, data: read(out.data) };
 }
 

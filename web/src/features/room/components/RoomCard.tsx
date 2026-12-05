@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { BedDouble, Pencil, Trash2, Users } from "lucide-react";
 import Card from "@/features/shared/components/ui/Card";
 import { formatMoney } from "@/features/shared/lib/format";
 import { changeRoomStatus } from "../api/actions";
-import { SETTABLE_STATUSES, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../lib/constants";
+import { ROOMS_PATH, SETTABLE_STATUSES, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../lib/constants";
 import type { Room, RoomStatus } from "../types";
 
 export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: Room; canManage: boolean; onEdit: () => void; onDelete: () => void }) {
@@ -13,6 +14,7 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
   const [error, setError] = useState<string>();
   const status: RoomStatus = room.status ?? "AVAILABLE";
   const locked = status === "OCCUPIED";
+  const href = `${ROOMS_PATH}/${room.id}`;
 
   const onStatus = (next: RoomStatus) => {
     if (!room.id) return;
@@ -24,8 +26,8 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
   };
 
   return (
-    <Card as="article" className="flex flex-col !p-3 sm:!p-3.5">
-      <div className="relative h-36 overflow-hidden rounded-[14px] bg-muted">
+    <Card as="article" lift className="flex flex-col !p-3 sm:!p-3.5">
+      <Link href={href} aria-label={`View room ${room.roomNumber ?? ""}`} className="fy-focus relative block h-36 overflow-hidden rounded-[14px] bg-muted">
         {room.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={room.thumbnailUrl} alt={`Room ${room.roomNumber ?? ""}`} className="h-full w-full object-cover" loading="lazy" />
@@ -35,13 +37,17 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
           </span>
         )}
         <span className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${STATUS_TONE[status]}`}>{STATUS_LABEL[status]}</span>
-      </div>
+      </Link>
 
       <div className="mt-3 flex items-start justify-between gap-2 px-1">
         <div className="min-w-0">
-          <h3 className="truncate text-[17px] font-semibold tracking-[-0.02em]">Room {room.roomNumber}</h3>
+          <h3 className="truncate text-[17px] font-semibold tracking-[-0.02em]">
+            <Link href={href} className="fy-focus rounded-md hover:underline">
+              Room {room.roomNumber}
+            </Link>
+          </h3>
           <p className="text-[13px] text-muted-foreground">
-            {room.type ? TYPE_LABEL[room.type] : "Room"} ·{" "}
+            {room.type ? TYPE_LABEL[room.type] : "Room"} Â·{" "}
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               {room.capacity ?? 0}

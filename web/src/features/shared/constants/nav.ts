@@ -54,7 +54,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/dashboard/billing", label: "Billing", icon: Receipt, roles: ADMIN, ready: true },
       { href: "/dashboard/staff", label: "Staff", icon: UserCog, roles: ADMIN, ready: true },
-      { href: "/dashboard/audit", label: "Audit log", icon: ScrollText, roles: ADMIN, ready: false },
+      { href: "/dashboard/audit", label: "Audit log", icon: ScrollText, roles: ADMIN, ready: true },
       { href: "/dashboard/settings", label: "Settings", icon: Settings, roles: STAFF, ready: true },
     ],
   },
