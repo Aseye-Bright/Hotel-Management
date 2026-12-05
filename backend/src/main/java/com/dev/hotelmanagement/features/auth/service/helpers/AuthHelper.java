@@ -13,6 +13,7 @@ import com.dev.hotelmanagement.features.auth.mapper.AuthMapper;
 import com.dev.hotelmanagement.features.auth.model.RefreshToken;
 import com.dev.hotelmanagement.features.auth.repo.RefreshTokenRepo;
 import com.dev.hotelmanagement.features.shared.dto.UserPrincipal;
+import com.dev.hotelmanagement.features.user.enums.Role;
 import com.dev.hotelmanagement.features.user.mapper.UserMapper;
 import com.dev.hotelmanagement.features.user.model.User;
 import com.dev.hotelmanagement.features.user.repo.UserRepo;
@@ -108,7 +109,8 @@ public class AuthHelper {
         Optional<User> found = userRepo.findByEmail(payload.getEmail());
 
         if (found.isEmpty()) {
-            throw new AuthenticationException("No staff account exists for this Google email. Ask an admin to create one.");
+            User user = authMapper.toEntityFromGooglePayload(payload);
+            return userRepo.save(user);
         }
 
         User user = found.get();

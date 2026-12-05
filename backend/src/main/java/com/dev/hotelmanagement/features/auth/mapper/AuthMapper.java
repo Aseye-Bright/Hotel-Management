@@ -2,6 +2,7 @@ package com.dev.hotelmanagement.features.auth.mapper;
 
 import com.dev.hotelmanagement.features.auth.dto.internal.NameParts;
 import com.dev.hotelmanagement.features.auth.dto.request.RegisterRequest;
+import com.dev.hotelmanagement.features.user.enums.Role;
 import com.dev.hotelmanagement.features.user.model.User;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import org.mapstruct.*;
@@ -26,6 +27,7 @@ public interface AuthMapper {
         user.setPicture(claim(payload, "picture"));
         user.setProvider("GOOGLE");
         user.setEmailVerified(true);
+        user.setRole(Role.GUEST);
         return user;
     }
 
