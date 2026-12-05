@@ -24,6 +24,8 @@ web/
 │   │   │   └── layout.tsx
 │   │   ├── (staff)
 │   │   │   └── dashboard
+│   │   │       ├── audit
+│   │   │       │   └── page.tsx
 │   │   │       ├── billing
 │   │   │       │   ├── [id]
 │   │   │       │   └── page.tsx
@@ -38,6 +40,11 @@ web/
 │   │   │       │   ├── [id]
 │   │   │       │   └── page.tsx
 │   │   │       ├── rooms
+│   │   │       │   ├── [id]
+│   │   │       │   └── page.tsx
+│   │   │       ├── settings
+│   │   │       │   └── page.tsx
+│   │   │       ├── staff
 │   │   │       │   └── page.tsx
 │   │   │       ├── layout.tsx
 │   │   │       └── page.tsx
@@ -52,10 +59,17 @@ web/
 │   ├── features
 │   │   ├── audit
 │   │   │   ├── api
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   └── AuditFilters.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       └── AuditView.tsx
 │   │   ├── auth
 │   │   │   ├── api
 │   │   │   │   ├── actions.ts
@@ -74,6 +88,7 @@ web/
 │   │   │   ├── lib
 │   │   │   │   ├── cookies.ts
 │   │   │   │   ├── errors.ts
+│   │   │   │   ├── guard.ts
 │   │   │   │   ├── redirects.ts
 │   │   │   │   ├── session.ts
 │   │   │   │   └── user.ts
@@ -204,31 +219,48 @@ web/
 │   │   ├── room
 │   │   │   ├── api
 │   │   │   │   ├── actions.ts
+│   │   │   │   ├── detail.ts
+│   │   │   │   ├── images.ts
 │   │   │   │   └── queries.ts
 │   │   │   ├── components
 │   │   │   │   ├── DeleteRoomDialog.tsx
 │   │   │   │   ├── Pagination.tsx
+│   │   │   │   ├── PhotoQueue.tsx
 │   │   │   │   ├── RoomCard.tsx
+│   │   │   │   ├── RoomEditButton.tsx
 │   │   │   │   ├── RoomFilters.tsx
 │   │   │   │   ├── RoomFormDialog.tsx
+│   │   │   │   ├── RoomGallery.tsx
 │   │   │   │   ├── RoomModal.tsx
+│   │   │   │   ├── RoomPhotos.tsx
 │   │   │   │   ├── RoomsBoard.tsx
 │   │   │   │   ├── RoomsError.tsx
 │   │   │   │   └── RoomsSkeleton.tsx
 │   │   │   ├── hooks
 │   │   │   ├── lib
+│   │   │   │   ├── add-photo.ts
+│   │   │   │   ├── cloudinary.ts
 │   │   │   │   ├── constants.ts
-│   │   │   │   └── filters.ts
+│   │   │   │   ├── filters.ts
+│   │   │   │   └── images.ts
 │   │   │   ├── types
 │   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── RoomDetailView.tsx
 │   │   │       └── RoomsView.tsx
 │   │   ├── settings
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   └── SettingsForm.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   └── constants.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       └── SettingsView.tsx
 │   │   ├── shared
 │   │   │   ├── api
 │   │   │   │   ├── schema.ts
@@ -259,6 +291,7 @@ web/
 │   │   │   │       ├── PageLinks.tsx
 │   │   │   │       ├── RiseTitle.tsx
 │   │   │   │       ├── Seg.tsx
+│   │   │   │       ├── SelectField.tsx
 │   │   │   │       ├── TextField.tsx
 │   │   │   │       └── ViewHead.tsx
 │   │   │   ├── constants
@@ -279,16 +312,36 @@ web/
 │   │   │       └── index.ts
 │   │   ├── staff
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── ChangeRoleDialog.tsx
+│   │   │   │   ├── DeactivateStaffDialog.tsx
+│   │   │   │   ├── InviteStaffButton.tsx
+│   │   │   │   ├── InviteStaffDialog.tsx
+│   │   │   │   └── StaffRowActions.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── name.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       └── StaffView.tsx
 │   │   └── user
 │   │       ├── api
+│   │       │   ├── actions.ts
+│   │       │   └── queries.ts
 │   │       ├── components
+│   │       │   ├── DeleteAccountCard.tsx
+│   │       │   └── PasswordCard.tsx
 │   │       ├── hooks
+│   │       ├── lib
+│   │       │   └── constants.ts
 │   │       ├── types
+│   │       │   └── index.ts
 │   │       └── views
+│   │           └── AccountView.tsx
 │   └── proxy.ts
 ├── AGENTS.md
 ├── eslint.config.mjs
