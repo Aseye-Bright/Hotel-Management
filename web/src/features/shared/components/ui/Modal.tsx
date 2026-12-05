@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 /** A shared modal. A native <dialog> opened as a modal: focus is trapped and Esc closes it for free. Mount it to open it. */
-export default function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export default function Modal({ title, onClose, children, size = "md" }: { title: string; onClose: () => void; children: ReactNode; size?: "md" | "lg" }) {
   const ref = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function Modal({ title, onClose, children }: { title: string; onC
         if (e.target === e.currentTarget) onClose();
       }}
       aria-label={title}
-      className="m-auto w-[calc(100%-2rem)] max-w-[460px] rounded-[22px] bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px]"
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] ${size === "lg" ? "max-w-[620px]" : "max-w-[460px]"} rounded-[22px] bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px]`}
     >
       <div className="grid gap-4 p-6">
         <div className="flex items-center justify-between">
