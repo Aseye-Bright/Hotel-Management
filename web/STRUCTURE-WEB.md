@@ -26,6 +26,11 @@ web/
 │   │   │   └── dashboard
 │   │   │       ├── export
 │   │   │       │   └── route.ts
+│   │   │       ├── guests
+│   │   │       │   └── page.tsx
+│   │   │       ├── reservations
+│   │   │       │   ├── [id]
+│   │   │       │   └── page.tsx
 │   │   │       ├── rooms
 │   │   │       │   └── page.tsx
 │   │   │       ├── layout.tsx
@@ -106,10 +111,25 @@ web/
 │   │   │       └── FrontDeskView.tsx
 │   │   ├── guest
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── DeleteGuestDialog.tsx
+│   │   │   │   ├── GuestFilters.tsx
+│   │   │   │   ├── GuestFormDialog.tsx
+│   │   │   │   ├── GuestRow.tsx
+│   │   │   │   ├── GuestsBoard.tsx
+│   │   │   │   ├── GuestsError.tsx
+│   │   │   │   ├── GuestsSkeleton.tsx
+│   │   │   │   └── Pagination.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       └── GuestsView.tsx
 │   │   ├── media
 │   │   │   ├── api
 │   │   │   ├── components
@@ -130,10 +150,30 @@ web/
 │   │   │   └── views
 │   │   ├── reservation
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   ├── lookups.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── CancelDialog.tsx
+│   │   │   │   ├── NewReservationDialog.tsx
+│   │   │   │   ├── Pagination.tsx
+│   │   │   │   ├── ReservationActions.tsx
+│   │   │   │   ├── ReservationFilters.tsx
+│   │   │   │   ├── ReservationRow.tsx
+│   │   │   │   ├── ReservationsBoard.tsx
+│   │   │   │   ├── ReservationsError.tsx
+│   │   │   │   ├── ReservationsSkeleton.tsx
+│   │   │   │   └── StatusBadge.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   ├── dates.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── ReservationDetailView.tsx
+│   │   │       └── ReservationsView.tsx
 │   │   ├── room
 │   │   │   ├── api
 │   │   │   │   ├── actions.ts
@@ -186,6 +226,7 @@ web/
 │   │   │   │       ├── FormAlert.tsx
 │   │   │   │       ├── Logo.tsx
 │   │   │   │       ├── Magnetic.tsx
+│   │   │   │       ├── Modal.tsx
 │   │   │   │       ├── RiseTitle.tsx
 │   │   │   │       ├── Seg.tsx
 │   │   │   │       ├── TextField.tsx
