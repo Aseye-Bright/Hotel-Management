@@ -218,3 +218,29 @@ mark {
 .fy-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fy-hatch) 55%, transparent) transparent; }
 .fy-noscroll { scrollbar-width: none; }
 .fy-noscroll::-webkit-scrollbar { display: none; }
+
+/* HM-DASH-CSS: dashboard grids. Areas: s1-s4 stats, an chart, ga gauge, at attention, ar arrivals, dp departures, rt room types, mo money */
+.hm-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hm-admin { grid-template-areas: "s1 s2" "s3 s4" "an an" "ga ga" "at at" "ar ar" "dp dp" "rt rt" "mo mo"; }
+.hm-desk { grid-template-areas: "s1 s2" "s3 s4" "ga ga" "ar ar" "dp dp" "at at"; }
+@media (min-width: 768px) {
+  .hm-grid { gap: 16px; }
+  .hm-admin { grid-template-areas: "s1 s2" "s3 s4" "an an" "ga at" "ar dp" "rt mo"; }
+  .hm-desk { grid-template-areas: "s1 s2" "s3 s4" "ar dp" "ga at"; }
+}
+@media (min-width: 1280px) {
+  .hm-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hm-admin {
+    grid-template-areas:
+      "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+      "an an an an an an an an ga ga ga ga"
+      "ar ar ar ar dp dp dp dp at at at at"
+      "rt rt rt rt rt rt mo mo mo mo mo mo";
+  }
+  .hm-desk {
+    grid-template-areas:
+      "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+      "ar ar ar ar ar ar dp dp dp dp dp dp"
+      "ga ga ga ga at at at at at at at at";
+  }
+}
