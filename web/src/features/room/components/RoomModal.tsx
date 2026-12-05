@@ -20,7 +20,7 @@ export default function RoomModal({ title, onClose, children }: { title: string;
         if (e.target === e.currentTarget) onClose();
       }}
       aria-label={title}
-      className="m-auto w-[calc(100%-2rem)] max-w-[460px] rounded-[22px] bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px]"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[500px] rounded-[22px] bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px]"
     >
       <div className="grid gap-4 p-6">
         <div className="flex items-center justify-between">

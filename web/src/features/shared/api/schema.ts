@@ -357,74 +357,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/passkeys/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Complete passkey registration. */
-        post: operations["finishPasskeyRegistration"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/passkeys/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Complete passkey authentication challenge. */
-        post: operations["finishPasskeyAuthentication"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/passkeys/initialize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Initialize passkey registration. */
-        post: operations["initiatePasskeyRegistration"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/passkeys/challenge": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Generate passkey authentication challenge. */
-        post: operations["initiatePasskeyAuthentication"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/auth/logout": {
         parameters: {
             query?: never;
@@ -953,23 +885,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/passkeys": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Shows list of passkeys user has created */
-        get: operations["getAllPasskeys"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/auth/confirm-email": {
         parameters: {
             query?: never;
@@ -996,23 +911,6 @@ export interface paths {
         };
         /** Retrieve all audit records (admin only). */
         get: operations["getAllAudits"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/audits/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Retrieve the authenticated user's own audit records. */
-        get: operations["getMyAudits"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1050,23 +948,6 @@ export interface paths {
         post?: never;
         /** Delete an image (also removes the file from Cloudinary). */
         delete: operations["deleteImage"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/passkeys/{passkeyId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Remove a registered passkey. */
-        delete: operations["deleteSavedPasskey"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1405,141 +1286,6 @@ export interface components {
         ApiResponseTokenResponse: {
             msg?: string;
             data?: components["schemas"]["TokenResponse"];
-        };
-        AuthenticationExtensionsClientOutputObject: {
-            output?: unknown;
-            extensionId?: string;
-        };
-        AuthenticationExtensionsClientOutputs: {
-            outputs?: components["schemas"]["AuthenticationExtensionsClientOutputObject"][];
-        };
-        AuthenticatorAttachment: {
-            value?: string;
-        };
-        AuthenticatorAttestationResponse: {
-            clientDataJSON?: components["schemas"]["Bytes"];
-            attestationObject?: components["schemas"]["Bytes"];
-            transports?: components["schemas"]["AuthenticatorTransport"][];
-        };
-        AuthenticatorTransport: {
-            value?: string;
-        };
-        Bytes: {
-            /** Format: byte */
-            bytes?: string;
-        };
-        PasskeyRegistrationRequest: {
-            label?: string;
-            credential: components["schemas"]["PublicKeyCredentialAuthenticatorAttestationResponse"];
-        };
-        PublicKeyCredentialAuthenticatorAttestationResponse: {
-            id?: string;
-            type?: components["schemas"]["PublicKeyCredentialType"];
-            rawId?: components["schemas"]["Bytes"];
-            response?: components["schemas"]["AuthenticatorAttestationResponse"];
-            authenticatorAttachment?: components["schemas"]["AuthenticatorAttachment"];
-            clientExtensionResults?: components["schemas"]["AuthenticationExtensionsClientOutputs"];
-        };
-        PublicKeyCredentialType: {
-            value?: string;
-        };
-        ApiResponsePasskeyResponse: {
-            msg?: string;
-            data?: components["schemas"]["PasskeyResponse"];
-        };
-        PasskeyResponse: {
-            /** Format: uuid */
-            id?: string;
-            label?: string;
-            /** Format: date-time */
-            lastUsed?: string;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        AuthenticatorAssertionResponse: {
-            clientDataJSON?: components["schemas"]["Bytes"];
-            authenticatorData?: components["schemas"]["Bytes"];
-            signature?: components["schemas"]["Bytes"];
-            userHandle?: components["schemas"]["Bytes"];
-            attestationObject?: components["schemas"]["Bytes"];
-        };
-        PasskeyLoginRequest: {
-            credential: components["schemas"]["PublicKeyCredentialAuthenticatorAssertionResponse"];
-        };
-        PublicKeyCredentialAuthenticatorAssertionResponse: {
-            id?: string;
-            type?: components["schemas"]["PublicKeyCredentialType"];
-            rawId?: components["schemas"]["Bytes"];
-            response?: components["schemas"]["AuthenticatorAssertionResponse"];
-            authenticatorAttachment?: components["schemas"]["AuthenticatorAttachment"];
-            clientExtensionResults?: components["schemas"]["AuthenticationExtensionsClientOutputs"];
-        };
-        ApiResponsePasskeyOptionsResponse: {
-            msg?: string;
-            data?: components["schemas"]["PasskeyOptionsResponse"];
-        };
-        AuthenticatorSelectionDto: {
-            authenticatorAttachment?: string;
-            residentKey?: string;
-            requireResidentKey?: boolean;
-            userVerification?: string;
-        };
-        CredentialDescriptorDto: {
-            id?: string;
-            type?: string;
-            transports?: string[];
-        };
-        PasskeyOptionsResponse: {
-            rp?: components["schemas"]["RpDto"];
-            user?: components["schemas"]["UserDto"];
-            challenge?: string;
-            pubKeyCredParams?: components["schemas"]["PubKeyCredParamDto"][];
-            /** Format: int64 */
-            timeout?: number;
-            excludeCredentials?: components["schemas"]["CredentialDescriptorDto"][];
-            authenticatorSelection?: components["schemas"]["AuthenticatorSelectionDto"];
-            attestation?: string;
-        };
-        PubKeyCredParamDto: {
-            type?: string;
-            /** Format: int64 */
-            alg?: number;
-        };
-        RpDto: {
-            id?: string;
-            name?: string;
-        };
-        UserDto: {
-            id?: string;
-            name?: string;
-            displayName?: string;
-        };
-        ApiResponsePublicKeyCredentialRequestOptions: {
-            msg?: string;
-            data?: components["schemas"]["PublicKeyCredentialRequestOptions"];
-        };
-        AuthenticationExtensionsClientInput: {
-            input?: unknown;
-            extensionId?: string;
-        };
-        AuthenticationExtensionsClientInputs: {
-            inputs?: components["schemas"]["AuthenticationExtensionsClientInput"][];
-        };
-        PublicKeyCredentialDescriptor: {
-            type?: components["schemas"]["PublicKeyCredentialType"];
-            id?: components["schemas"]["Bytes"];
-            transports?: components["schemas"]["AuthenticatorTransport"][];
-        };
-        PublicKeyCredentialRequestOptions: {
-            challenge?: components["schemas"]["Bytes"];
-            timeout?: string;
-            rpId?: string;
-            allowCredentials?: components["schemas"]["PublicKeyCredentialDescriptor"][];
-            userVerification?: components["schemas"]["UserVerificationRequirement"];
-            extensions?: components["schemas"]["AuthenticationExtensionsClientInputs"];
-        };
-        UserVerificationRequirement: {
-            value?: string;
         };
         AuthRequest: {
             /** Format: email */
@@ -1941,10 +1687,6 @@ export interface components {
             /** Format: int32 */
             rooms?: number;
             days?: components["schemas"]["CalendarDay"][];
-        };
-        ApiResponseListPasskeyResponse: {
-            msg?: string;
-            data?: components["schemas"]["PasskeyResponse"][];
         };
         ApiResponsePageResponseAuditResponse: {
             msg?: string;
@@ -2775,94 +2517,6 @@ export interface operations {
             };
         };
     };
-    finishPasskeyRegistration: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PasskeyRegistrationRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponsePasskeyResponse"];
-                };
-            };
-        };
-    };
-    finishPasskeyAuthentication: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PasskeyLoginRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponseAuthResponse"];
-                };
-            };
-        };
-    };
-    initiatePasskeyRegistration: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponsePasskeyOptionsResponse"];
-                };
-            };
-        };
-    };
-    initiatePasskeyAuthentication: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponsePublicKeyCredentialRequestOptions"];
-                };
-            };
-        };
-    };
     logout: {
         parameters: {
             query?: never;
@@ -3629,26 +3283,6 @@ export interface operations {
             };
         };
     };
-    getAllPasskeys: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponseListPasskeyResponse"];
-                };
-            };
-        };
-    };
     confirmEmailChange: {
         parameters: {
             query: {
@@ -3678,33 +3312,9 @@ export interface operations {
                 size?: number;
                 /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
                 sort?: string[];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponsePageResponseAuditResponse"];
-                };
-            };
-        };
-    };
-    getMyAudits: {
-        parameters: {
-            query?: {
-                /** @description One-based page index (1..N) */
-                page?: number;
-                /** @description The size of the page to be returned */
-                size?: number;
-                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
-                sort?: string[];
+                email?: string;
+                fullName?: string;
+                action?: "REGISTER" | "LOCAL_LOGIN" | "OAUTH_LOGIN" | "PASSKEY_LOGIN" | "LOGIN_FAILURE" | "LOGIN_ATTEMPT" | "LOGOUT" | "PASSWORD_RESET" | "EMAIL_VERIFIED" | "EMAIL_CHANGED" | "ACCOUNT_SOFT_DELETED" | "ACCOUNT_HARD_DELETED" | "SOCIAL_LINK" | "SOCIAL_UNLINK" | "PASSKEY_LINK" | "PASSKEY_UNLINK" | "TOKEN_REUSE_DETECTED" | "STAFF_CREATED" | "STAFF_ROLE_CHANGED" | "STAFF_DEACTIVATED" | "ROOM_CREATED" | "ROOM_UPDATED" | "ROOM_STATUS_CHANGED" | "ROOM_DELETED" | "GUEST_CREATED" | "GUEST_UPDATED" | "GUEST_DELETED" | "RESERVATION_CREATED" | "RESERVATION_CANCELLED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "INVOICE_CREATED" | "INVOICE_PAID" | "ROOM_IMAGE_ADDED" | "ROOM_IMAGE_DELETED" | "ROOM_COVER_CHANGED" | "SETTINGS_UPDATED" | "PAYMENT_SUBMITTED" | "PAYMENT_CONFIRMED" | "PAYMENT_REJECTED" | "PAYMENT_REFUNDED";
             };
             header?: never;
             path?: never;
@@ -3750,26 +3360,6 @@ export interface operations {
             path: {
                 roomId: string;
                 mediaId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    deleteSavedPasskey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                passkeyId: string;
             };
             cookie?: never;
         };

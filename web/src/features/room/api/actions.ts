@@ -8,7 +8,7 @@ import { NETWORK_ERROR, errorMessage } from "@/features/auth/lib/errors";
 import { ROOMS_PATH, ROOM_TYPES, SETTABLE_STATUSES } from "../lib/constants";
 import type { ActionState, FieldErrors, FieldName, RoomStatus } from "../types";
 
-type Reply = { response: Response; error?: unknown };
+type Reply = { response: Response; error?: unknown; data?: unknown };
 
 async function send(run: (token?: string) => Promise<Reply>, fallback: string): Promise<ActionState> {
   const { access } = await getTokens();
@@ -21,7 +21,8 @@ async function send(run: (token?: string) => Promise<Reply>, fallback: string): 
   if (out.response.status === 401) redirect("/logout");
   if (!out.response.ok) return { ok: false, message: errorMessage(out.error, fallback) };
   revalidatePath(ROOMS_PATH);
-  return { ok: true };
+  const saved = (out.data as { data?: { id?: string } } | undefined)?.data;
+  return { ok: true, id: saved?.id };
 }
 
 /** Creates a room, or updates it when the form carries an `id`. */
