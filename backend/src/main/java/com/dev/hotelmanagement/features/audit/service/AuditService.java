@@ -2,6 +2,7 @@ package com.dev.hotelmanagement.features.audit.service;
 
 import com.dev.hotelmanagement.features.audit.dto.AuditRequest;
 import com.dev.hotelmanagement.features.audit.dto.AuditResponse;
+import com.dev.hotelmanagement.features.audit.filters.AuditLogFilter;
 import com.dev.hotelmanagement.features.audit.mapper.AuditMapper;
 import com.dev.hotelmanagement.features.audit.model.AuditLog;
 import com.dev.hotelmanagement.features.audit.repo.AuditRepo;
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
+import static com.dev.hotelmanagement.features.audit.specification.AuditLogSpecification.withFilter;
 import static com.dev.hotelmanagement.features.shared.constants.AsyncConstants.AUDIT_EXECUTOR;
 
 @Service
@@ -45,14 +47,14 @@ public class AuditService {
         auditRepo.save(audit);
     }
 
-    public PageResponse<AuditResponse> getAllAudits(Pageable pageable){
-        Page<AuditLog> responses = auditRepo.findAll(pageable);
-        return PageResponse.from(responses.map(auditMapper::toDto));
+    public PageResponse<AuditResponse> getAllAudits(Pageable pageable, AuditLogFilter filter){
+        Page<AuditResponse> responses = auditRepo.findAll(withFilter(filter), pageable).map(auditMapper::toDto);
+        return PageResponse.from(responses);
     }
 
     public PageResponse<AuditResponse> getUserAudits(UUID userId, Pageable pageable){
-        Page<AuditLog> responses = auditRepo.findAllByUserId(userId, pageable);
-        return PageResponse.from(responses.map(auditMapper::toDto));
+        Page<AuditResponse> responses = auditRepo.findAllByUserId(userId, pageable).map(auditMapper::toDto);
+        return PageResponse.from(responses);
     }
 
 }

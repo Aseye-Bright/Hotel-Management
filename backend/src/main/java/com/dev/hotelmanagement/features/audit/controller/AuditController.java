@@ -1,10 +1,12 @@
 package com.dev.hotelmanagement.features.audit.controller;
 
 import com.dev.hotelmanagement.features.audit.dto.AuditResponse;
+import com.dev.hotelmanagement.features.audit.filters.AuditLogFilter;
 import com.dev.hotelmanagement.features.audit.service.AuditService;
 import com.dev.hotelmanagement.features.shared.dto.ApiResponse;
 import com.dev.hotelmanagement.features.shared.dto.PageResponse;
 import com.dev.hotelmanagement.features.shared.dto.UserPrincipal;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -33,12 +35,14 @@ public class AuditController {
     @PreAuthorize("hasRole('ADMIN')") // every user's audit log: fail closed until a role system exists
     @Operation(summary = "Retrieve all audit records (admin only).")
     public ResponseEntity<ApiResponse<PageResponse<AuditResponse>>> getAllAudits(
-            @ParameterObject @PageableDefault(sort = SORT) Pageable pageable
+            @ParameterObject @PageableDefault(sort = SORT) Pageable pageable,
+            @ParameterObject AuditLogFilter filter
     ) {
-        PageResponse<AuditResponse> responses = auditService.getAllAudits(pageable);
+        PageResponse<AuditResponse> responses = auditService.getAllAudits(pageable, filter);
         return ResponseEntity.ok(ApiResponse.success("All Audit Logs", responses));
     }
 
+    @Hidden
     @GetMapping("/me")
     @Operation(summary = "Retrieve the authenticated user's own audit records.")
     public ResponseEntity<ApiResponse<PageResponse<AuditResponse>>> getMyAudits(

@@ -2,8 +2,6 @@ package com.dev.hotelmanagement.features.auth.controller;
 
 import com.dev.hotelmanagement.features.auth.dto.request.*;
 import com.dev.hotelmanagement.features.auth.dto.response.AuthResponse;
-import com.dev.hotelmanagement.features.auth.dto.response.PasskeyOptionsResponse;
-import com.dev.hotelmanagement.features.auth.dto.response.PasskeyResponse;
 import com.dev.hotelmanagement.features.auth.dto.response.TokenResponse;
 import com.dev.hotelmanagement.features.auth.service.AuthService;
 import com.dev.hotelmanagement.features.shared.dto.ApiResponse;
@@ -14,14 +12,9 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.web.webauthn.api.*;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -69,6 +62,7 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success("Token refresh success", response));
     }
 
+
     /**
      * EMAIL RELATED APIS HERE
      */
@@ -113,64 +107,6 @@ public class AuthController {
             String token
     ) {
         authService.confirmEmailChange(token);
-        return ResponseEntity.noContent().build();
-    }
-
-    /**
-     * PASSKEY RELATED APIS HERE
-     */
-
-    @PostMapping("/passkeys/initialize")
-    @Operation(summary = "Initialize passkey registration.")
-    public ResponseEntity<ApiResponse<PasskeyOptionsResponse>> initiatePasskeyRegistration(
-            @AuthenticationPrincipal UserPrincipal principal
-    ) {
-        PasskeyOptionsResponse response = authService.initiatePasskeyRegistration(principal.id());
-        return ResponseEntity.ok(ApiResponse.success("Passkey Registration Initiated", response));
-    }
-
-    @PostMapping("/passkeys/register")
-    @Operation(summary = "Complete passkey registration.")
-    public ResponseEntity<ApiResponse<PasskeyResponse>> finishPasskeyRegistration(
-            @Valid @RequestBody PasskeyRegistrationRequest request,
-            @AuthenticationPrincipal UserPrincipal principal
-    ) {
-        PasskeyResponse response = authService.finishPasskeyRegistration(request, principal.id());
-        return ResponseEntity.ok(ApiResponse.success("Public Key Saved", response));
-    }
-
-    @PostMapping("/passkeys/challenge")
-    @Operation(summary = "Generate passkey authentication challenge.")
-    public ResponseEntity<ApiResponse<PublicKeyCredentialRequestOptions>> initiatePasskeyAuthentication() {
-        PublicKeyCredentialRequestOptions response = authService.initiatePasskeyAuthentication();
-        return ResponseEntity.ok(ApiResponse.success("Passkey Challenge Sent Successfully", response));
-    }
-
-    @PostMapping("/passkeys/login")
-    @Operation(summary = "Complete passkey authentication challenge.")
-    public ResponseEntity<ApiResponse<AuthResponse>> finishPasskeyAuthentication(
-            @Valid @RequestBody PasskeyLoginRequest request
-    ) {
-        AuthResponse response = authService.finishPasskeyAuthentication(request);
-        return ResponseEntity.ok(ApiResponse.success("Passkey Login Success", response));
-    }
-
-    @GetMapping("/passkeys")
-    @Operation(summary = "Shows list of passkeys user has created")
-    public ResponseEntity<ApiResponse<List<PasskeyResponse>>> getAllPasskeys(
-            @AuthenticationPrincipal UserPrincipal principal
-    ) {
-        List<PasskeyResponse> responses = authService.findAllUserPasskeys(principal.id());
-        return ResponseEntity.ok(ApiResponse.success("User Passkey List", responses));
-    }
-
-    @DeleteMapping("/passkeys/{passkeyId}")
-    @Operation(summary = "Remove a registered passkey.")
-    public ResponseEntity<Void> deleteSavedPasskey(
-            @AuthenticationPrincipal UserPrincipal principal,
-            @PathVariable UUID passkeyId
-    ) {
-        authService.deleteSavedPasskey(principal.id(), passkeyId);
         return ResponseEntity.noContent().build();
     }
 

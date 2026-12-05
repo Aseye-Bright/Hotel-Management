@@ -1,22 +1,34 @@
-import { requireAdmin } from "@/features/auth/lib/guard";
+import { redirect } from "next/navigation";
+import { getUser } from "@/features/auth/lib/user";
 import Card from "@/features/shared/components/ui/Card";
-import { LoadError } from "@/features/shared/components/ui/ListStates";
+import FormAlert from "@/features/shared/components/ui/FormAlert";
 import ViewHead from "@/features/shared/components/ui/ViewHead";
+import AccountView from "@/features/user/views/AccountView";
 import { fetchSettings } from "../api/queries";
 import SettingsForm from "../components/SettingsForm";
-import { SETTINGS_PATH } from "../lib/constants";
 
+/** Admins see the hotel settings first; everyone sees their own account below. */
 export default async function SettingsView() {
-  await requireAdmin();
-  const res = await fetchSettings();
-  if (!res.ok) return <LoadError message={res.message} href={SETTINGS_PATH} back="Back to settings" />;
+  const user = await getUser();
+  if (!user) redirect("/logout");
+  const isAdmin = user.role === "ADMIN";
+  const hotel = isAdmin ? await fetchSettings() : null;
 
   return (
     <>
-      <ViewHead id="hm-h-settings" title="Settings" sub="Where deposits are paid, and the rules for holding and cancelling bookings." />
-      <Card label="Hotel settings">
-        <SettingsForm settings={res.data} />
-      </Card>
+      <ViewHead id="hm-h-settings" title="Settings" sub={isAdmin ? "Hotel payments and booking rules, and your own account." : "Manage your own account."} />
+      <div className="grid gap-5">
+        {hotel ? (
+          hotel.ok ? (
+            <Card label="Hotel settings">
+              <SettingsForm settings={hotel.data} />
+            </Card>
+          ) : (
+            <FormAlert tone="error">{hotel.message}</FormAlert>
+          )
+        ) : null}
+        <AccountView />
+      </div>
     </>
   );
 }

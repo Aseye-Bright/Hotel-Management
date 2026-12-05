@@ -167,7 +167,7 @@ public class AuthService {
     }
 
     /**
-     * PASSKEY AUTHENTICATION METHODS HERE
+     * PASSKEY AUTHENTICATION METHODS HERE, NOT NEEDED FOR THIS PROJECT
      */
 
     public PasskeyOptionsResponse initiatePasskeyRegistration(UUID userId) {
