@@ -26,6 +26,8 @@ web/
 │   │   │   └── dashboard
 │   │   │       ├── export
 │   │   │       │   └── route.ts
+│   │   │       ├── rooms
+│   │   │       │   └── page.tsx
 │   │   │       ├── layout.tsx
 │   │   │       └── page.tsx
 │   │   ├── logout
@@ -134,10 +136,26 @@ web/
 │   │   │   └── views
 │   │   ├── room
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── DeleteRoomDialog.tsx
+│   │   │   │   ├── Pagination.tsx
+│   │   │   │   ├── RoomCard.tsx
+│   │   │   │   ├── RoomFilters.tsx
+│   │   │   │   ├── RoomFormDialog.tsx
+│   │   │   │   ├── RoomModal.tsx
+│   │   │   │   ├── RoomsBoard.tsx
+│   │   │   │   ├── RoomsError.tsx
+│   │   │   │   └── RoomsSkeleton.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       └── RoomsView.tsx
 │   │   ├── settings
 │   │   │   ├── api
 │   │   │   ├── components

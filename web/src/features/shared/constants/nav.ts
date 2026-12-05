@@ -44,7 +44,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: STAFF, ready: true },
       { href: "/dashboard/reservations", label: "Reservations", icon: CalendarDays, roles: STAFF, ready: false },
-      { href: "/dashboard/rooms", label: "Rooms", icon: BedDouble, roles: STAFF, ready: false },
+      { href: "/dashboard/rooms", label: "Rooms", icon: BedDouble, roles: STAFF, ready: true },
       { href: "/dashboard/guests", label: "Guests", icon: Users, roles: STAFF, ready: false },
       { href: "/dashboard/payments", label: "Payments", icon: CreditCard, roles: STAFF, ready: false },
     ],
