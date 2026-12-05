@@ -24,9 +24,15 @@ web/
 │   │   │   └── layout.tsx
 │   │   ├── (staff)
 │   │   │   └── dashboard
+│   │   │       ├── billing
+│   │   │       │   ├── [id]
+│   │   │       │   └── page.tsx
 │   │   │       ├── export
 │   │   │       │   └── route.ts
 │   │   │       ├── guests
+│   │   │       │   └── page.tsx
+│   │   │       ├── payments
+│   │   │       │   ├── [id]
 │   │   │       │   └── page.tsx
 │   │   │       ├── reservations
 │   │   │       │   ├── [id]
@@ -81,10 +87,21 @@ web/
 │   │   │       └── VerifyEmailView.tsx
 │   │   ├── billing
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── InvoiceStatusBadge.tsx
+│   │   │   │   ├── PayInvoice.tsx
+│   │   │   │   └── ReservationMoney.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── InvoiceDetailView.tsx
+│   │   │       └── InvoicesView.tsx
 │   │   ├── dashboard
 │   │   │   ├── api
 │   │   │   │   └── queries.ts
@@ -138,10 +155,20 @@ web/
 │   │   │   └── views
 │   │   ├── payment
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── PaymentActions.tsx
+│   │   │   │   └── PaymentStatusBadge.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
 │   │   │   ├── types
+│   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── PaymentDetailView.tsx
+│   │   │       └── PaymentsView.tsx
 │   │   ├── portal
 │   │   │   ├── api
 │   │   │   ├── components
@@ -224,9 +251,12 @@ web/
 │   │   │   │       ├── Chip.tsx
 │   │   │   │       ├── CountUp.tsx
 │   │   │   │       ├── FormAlert.tsx
+│   │   │   │       ├── ListFilters.tsx
+│   │   │   │       ├── ListStates.tsx
 │   │   │   │       ├── Logo.tsx
 │   │   │   │       ├── Magnetic.tsx
 │   │   │   │       ├── Modal.tsx
+│   │   │   │       ├── PageLinks.tsx
 │   │   │   │       ├── RiseTitle.tsx
 │   │   │   │       ├── Seg.tsx
 │   │   │   │       ├── TextField.tsx
@@ -239,7 +269,9 @@ web/
 │   │   │   │   └── useTheme.ts
 │   │   │   ├── lib
 │   │   │   │   ├── format.ts
+│   │   │   │   ├── money.ts
 │   │   │   │   ├── motion.ts
+│   │   │   │   ├── search.ts
 │   │   │   │   └── site.ts
 │   │   │   ├── providers
 │   │   │   │   └── QueryProvider.tsx
