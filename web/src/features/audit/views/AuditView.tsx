@@ -6,6 +6,7 @@ import ViewHead from "@/features/shared/components/ui/ViewHead";
 import { buildQuery, type Search } from "@/features/shared/lib/search";
 import { fmtDateTime } from "@/features/reservation/lib/dates";
 import { fetchAudits } from "../api/queries";
+import AuditDetails from "../components/AuditDetails";
 import AuditFilters from "../components/AuditFilters";
 import { AUDIT_PATH, actionLabel, actionTone } from "../lib/constants";
 import { parseFilters } from "../lib/filters";
@@ -49,7 +50,7 @@ export default async function AuditView({ searchParams }: { searchParams: Promis
                     {Object.keys(extra).length > 0 ? (
                       <details className="mt-1.5 text-[12.5px]">
                         <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Details</summary>
-                        <pre className="mt-1.5 overflow-x-auto rounded-xl bg-muted p-3 text-[12px]">{JSON.stringify(extra, null, 2)}</pre>
+                        <AuditDetails data={extra} />
                       </details>
                     ) : null}
                   </div>

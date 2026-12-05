@@ -47,7 +47,7 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
             </Link>
           </h3>
           <p className="text-[13px] text-muted-foreground">
-            {room.type ? TYPE_LABEL[room.type] : "Room"} Â·{" "}
+            {room.type ? TYPE_LABEL[room.type] : "Room"} ·{" "}
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />
               {room.capacity ?? 0}
