@@ -213,3 +213,8 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
+
+/* HM-SHELL-CSS: scrollbars used by the app shell (from the template) */
+.fy-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fy-hatch) 55%, transparent) transparent; }
+.fy-noscroll { scrollbar-width: none; }
+.fy-noscroll::-webkit-scrollbar { display: none; }

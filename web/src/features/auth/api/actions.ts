@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { api } from "@/features/shared/api/server-client";
 import { clearSession, getTokens, setSession } from "../lib/session";
+import { clearUser, setUser } from "../lib/user";
 import { NETWORK_ERROR, errorMessage } from "../lib/errors";
 import { homeFor, safeNext } from "../lib/redirects";
 import type { FormState } from "../types";
@@ -28,6 +29,7 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
       return { error: errorMessage(error, "Incorrect email or password."), values };
     }
     await setSession(token);
+    await setUser(data?.data?.userInfo);
     destination = safeNext(next) ?? homeFor(data?.data?.userInfo?.role);
   } catch {
     return { error: NETWORK_ERROR, values };
@@ -116,6 +118,7 @@ export async function googleLoginAction(idToken: string, next?: string): Promise
       return { error: errorMessage(error, "Google sign-in failed.") };
     }
     await setSession(token);
+    await setUser(data?.data?.userInfo);
     destination = safeNext(next) ?? homeFor(data?.data?.userInfo?.role);
   } catch {
     return { error: NETWORK_ERROR };
@@ -133,5 +136,6 @@ export async function logoutAction(): Promise<void> {
     }
   }
   await clearSession();
+  await clearUser();
   redirect("/login");
 }
