@@ -46,14 +46,14 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/dashboard/reservations", label: "Reservations", icon: CalendarDays, roles: STAFF, ready: true },
       { href: "/dashboard/rooms", label: "Rooms", icon: BedDouble, roles: STAFF, ready: true },
       { href: "/dashboard/guests", label: "Guests", icon: Users, roles: STAFF, ready: true },
-      { href: "/dashboard/payments", label: "Payments", icon: CreditCard, roles: STAFF, ready: false },
+      { href: "/dashboard/payments", label: "Payments", icon: CreditCard, roles: STAFF, ready: true },
     ],
   },
   {
     id: "management",
     label: "Management",
     items: [
-      { href: "/dashboard/billing", label: "Billing", icon: Receipt, roles: ADMIN, ready: false },
+      { href: "/dashboard/billing", label: "Billing", icon: Receipt, roles: ADMIN, ready: true },
       { href: "/dashboard/staff", label: "Staff", icon: UserCog, roles: ADMIN, ready: false },
       { href: "/dashboard/users", label: "Users", icon: UserRound, roles: ADMIN, ready: false },
       { href: "/dashboard/audit", label: "Audit log", icon: ScrollText, roles: ADMIN, ready: false },

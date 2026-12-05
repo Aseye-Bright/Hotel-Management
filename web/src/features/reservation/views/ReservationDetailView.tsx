@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -11,6 +11,7 @@ import { fmtDateTime } from "../lib/dates";
 import ReservationActions from "../components/ReservationActions";
 import ReservationsError from "../components/ReservationsError";
 import StatusBadge from "../components/StatusBadge";
+import ReservationMoney from "@/features/billing/components/ReservationMoney";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -107,6 +108,10 @@ export default async function ReservationDetailView({ params }: { params: Promis
           <CardTitle>Notes</CardTitle>
           <p className="mt-4 whitespace-pre-line text-[14.5px] text-muted-foreground">{r.notes || "No notes on this booking."}</p>
         </Card>
+
+        <Suspense fallback={null}>
+          <ReservationMoney reservationId={id} />
+        </Suspense>
       </div>
     </>
   );
