@@ -71,7 +71,7 @@ public class PortalAccountService {
         return guestMapper.toDto(guest);
     }
 
-    // Creates the guest's record the first time, updates it afterwards. The email always comes from the account
+    // Creates the guest's record the first time, updates it afterward. The email always comes from the account
     public GuestResponse saveProfile(UUID userId, SaveProfileRequest request) {
         User user = authHelper.getUser(userId);
         Guest existing = guestRepo.findByUserIdAndDeletedAtIsNull(userId).orElse(null);

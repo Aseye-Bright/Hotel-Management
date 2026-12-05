@@ -23,6 +23,7 @@ import com.dev.hotelmanagement.features.shared.dto.PageResponse;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.AlreadyExistException;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.NotFoundException;
 import com.dev.hotelmanagement.features.shared.exceptions.custom.ValidationException;
+import com.dev.hotelmanagement.features.user.enums.Role;
 import com.dev.hotelmanagement.features.user.model.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
@@ -64,6 +65,10 @@ public class PortalReservationService {
 
         if (!user.isEmailVerified()) {
             throw new ValidationException("Verify your email before booking");
+        }
+
+        if (user.getRole() != Role.GUEST){
+            throw new ValidationException("Only guests are allowed to make reservations");
         }
 
         Guest profile = guestRepo.findByUserIdAndDeletedAtIsNull(userId)
