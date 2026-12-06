@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { BedDouble } from "lucide-react";
 import Logo from "@/features/shared/components/ui/Logo";
@@ -23,6 +23,7 @@ export default function Sidebar({ user }: { user: ShellUser }) {
   const [scope, run] = useAnimate<HTMLSpanElement>();
   const refs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lastY = useRef<number | null>(null);
+  useEffect(() => () => { lastY.current = null; }, []);
 
   useLayoutEffect(() => {
     const el = active ? refs.current[active] : null;
