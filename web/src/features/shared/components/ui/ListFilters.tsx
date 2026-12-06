@@ -4,6 +4,7 @@
 import { useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
+import Seg from "@/features/shared/components/ui/Seg";
 import { buildQuery } from "@/features/shared/lib/search";
 
 type Props = {
@@ -28,23 +29,13 @@ export default function ListFilters({ path, label, statuses, status, fields, res
     go(Object.fromEntries(fields.map((f) => [f.name, String(data.get(f.name) ?? "").trim()])));
   };
 
-  const chip = (on: boolean) =>
-    `fy-focus h-9 flex-none whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors ${
-      on ? "bg-[var(--fy-soft)] text-foreground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "bg-card text-muted-foreground shadow-[inset_0_0_0_1.5px_var(--border)] hover:text-foreground"
-    }`;
+  const options = [{ id: "", label: "All" }, ...statuses.map((s) => ({ id: s.value, label: s.label }))];
   const clearable = fields.some((f) => f.value) || reservation;
 
   return (
     <div className={`mb-4 grid gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <div role="group" aria-label={label} className="fy-noscroll flex gap-1.5 overflow-x-auto">
-        {[{ value: "", label: "All" }, ...statuses].map((s) => {
-          const on = (status ?? "") === s.value;
-          return (
-            <button key={s.value} type="button" aria-pressed={on} onClick={() => go({ status: s.value })} className={chip(on)}>
-              {s.label}
-            </button>
-          );
-        })}
+      <div className="flex">
+        <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} />
       </div>
       <form key={fields.map((f) => f.value ?? "").join("|")} onSubmit={submit} className="flex flex-wrap items-center gap-2.5">
         {fields.map((f) => (

@@ -1,12 +1,14 @@
 // hm:shell-v1
 "use client";
 
+import { Suspense } from "react";
 import { motion } from "motion/react";
 import Logo from "@/features/shared/components/ui/Logo";
 import { siteConfig } from "@/features/shared/lib/site";
 import { E_OUT } from "@/features/shared/lib/motion";
 import { navFor } from "@/features/shared/constants/nav";
 import ThemeToggle from "./ThemeToggle";
+import TopSearch from "./TopSearch";
 import UserMenu from "./UserMenu";
 import type { ShellUser } from "./types";
 
@@ -24,8 +26,11 @@ export default function Topbar({ user }: { user: ShellUser }) {
     >
       <span className="flex items-center gap-2.5 lg:hidden">
         <Logo className="h-9 w-9 flex-none text-[var(--fy-mark)]" />
-        <span className="truncate text-[17px] font-semibold tracking-[-0.02em]">{siteConfig.name}</span>
+        <span className="truncate text-[17px] font-semibold tracking-[-0.02em] max-sm:sr-only">{siteConfig.name}</span>
       </span>
+      <Suspense fallback={null}>
+        <TopSearch />
+      </Suspense>
       <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
         <ThemeToggle />
         <UserMenu user={user} settingsHref={settings?.href} />
