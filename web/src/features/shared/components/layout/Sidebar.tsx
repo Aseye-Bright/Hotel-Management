@@ -95,7 +95,7 @@ export default function Sidebar({ user }: { user: ShellUser }) {
           </nav>
         ))}
       </div>
-      <div className="fy-swirl mx-[18px] mt-1 flex-none rounded-[20px] [@media(max-height:760px)]:hidden px-4 pb-4 pt-[18px]">
+      <div className="fy-swirl mx-[18px] mt-1 flex-none rounded-[20px] px-4 pb-4 pt-[18px]">
         <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#eef6f1] text-[#071a10]">
           <BedDouble className="h-[14px] w-[14px]" strokeWidth={2} />
         </span>
