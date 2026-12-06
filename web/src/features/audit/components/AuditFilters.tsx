@@ -3,11 +3,17 @@
 import { useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import { buildQuery } from "@/features/shared/lib/search";
 import { ACTION_GROUPS, AUDIT_PATH, actionLabel } from "../lib/constants";
 import type { AuditAction, AuditFilters as Filters } from "../types";
 
 const field = "fy-focus h-11 min-w-0 flex-1 rounded-full border-0 bg-card px-4 text-[14.5px] text-foreground sm:max-w-[240px]";
+
+const ACTION_OPTIONS = [
+  { options: [{ value: "", label: "All actions" }] },
+  ...ACTION_GROUPS.map((g) => ({ label: g.label, options: g.actions.map((a) => ({ value: a as string, label: actionLabel(a) })) })),
+];
 
 export default function AuditFilters({ filters }: { filters: Filters }) {
   const router = useRouter();
@@ -25,18 +31,14 @@ export default function AuditFilters({ filters }: { filters: Filters }) {
 
   return (
     <form key={`${filters.action ?? ""}|${filters.email ?? ""}|${filters.name ?? ""}`} onSubmit={submit} className={`mb-4 flex flex-wrap items-center gap-2.5 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <select aria-label="Action" defaultValue={filters.action ?? ""} onChange={(e) => go({ action: (e.target.value as AuditAction) || undefined })} className={`${field} cursor-pointer`}>
-        <option value="">All actions</option>
-        {ACTION_GROUPS.map((g) => (
-          <optgroup key={g.label} label={g.label}>
-            {g.actions.map((a) => (
-              <option key={a} value={a}>
-                {actionLabel(a)}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
+      <Dropdown
+        label="Action"
+        heading="Filter by action"
+        value={filters.action ?? ""}
+        onChange={(v) => go({ action: (v as AuditAction) || undefined })}
+        groups={ACTION_OPTIONS}
+        className="min-w-0 flex-1 sm:max-w-[240px]"
+      />
       <input name="name" defaultValue={filters.name ?? ""} maxLength={80} placeholder="Person's name" aria-label="Person's name" className={field} />
       <input name="email" defaultValue={filters.email ?? ""} maxLength={80} placeholder="Email" aria-label="Email" className={field} />
       <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
