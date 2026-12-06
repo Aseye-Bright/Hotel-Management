@@ -18,7 +18,7 @@ public class AuditLogSpecification {
         if (filter.getFullName() != null){
             String name = "%" + filter.getFullName().toLowerCase() + "%";
             spec = spec.and((root, query, cb) ->
-                    cb.like(root.get("fullName"), name));
+                    cb.like(cb.lower(root.get("fullName")), name));
         }
 
         if (filter.getAction() != null){

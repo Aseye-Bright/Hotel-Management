@@ -1,8 +1,8 @@
 "use client";
 
-import { useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { RES_PATH, STATUSES, STATUS_LABEL } from "../lib/constants";
 import { toQuery } from "../lib/filters";
 import type { ResFilters } from "../types";
@@ -13,6 +13,16 @@ export default function ReservationFilters({ filters }: { filters: ResFilters })
   const router = useRouter();
   const [pending, start] = useTransition();
   const go = (next: Partial<ResFilters>) => start(() => router.replace(`${RES_PATH}${toQuery({ ...filters, page: 1, ...next })}`));
+  const [q, setQ] = useState(filters.guestName ?? "");
+
+  // Search as you type, after a short pause. go() also sends the list back to page 1.
+  useEffect(() => {
+    const next = q.trim() || undefined;
+    if (next === filters.guestName) return;
+    const t = setTimeout(() => go({ guestName: next }), 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
 
   const chip = (on: boolean) =>
     `fy-focus h-9 flex-none whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors ${
@@ -34,6 +44,24 @@ export default function ReservationFilters({ filters }: { filters: ResFilters })
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <label className="relative flex items-center">
+          <span className="sr-only">Search by guest name</span>
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 h-4 w-4 text-muted-foreground" />
+          <input
+            type="search"
+            value={q}
+            maxLength={80}
+            autoComplete="off"
+            placeholder="Search guest name"
+            onChange={(e) => setQ(e.target.value)}
+            className={`${dateCls} w-full min-w-[220px] pl-10 pr-10 placeholder:text-[var(--fy-faint)] sm:w-[280px] [&::-webkit-search-cancel-button]:hidden`}
+          />
+          {q ? (
+            <button type="button" aria-label="Clear name search" onClick={() => setQ("")} className="fy-focus absolute right-2 grid h-7 w-7 place-items-center rounded-full text-muted-foreground hover:text-foreground">
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          ) : null}
+        </label>
         <label className="flex items-center gap-2 text-[13.5px] font-medium text-muted-foreground">
           From
           <input type="date" value={filters.from ?? ""} max={filters.to || undefined} onChange={(e) => go({ from: e.target.value || undefined })} className={dateCls} />

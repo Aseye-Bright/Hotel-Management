@@ -2,11 +2,13 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { BedDouble, Pencil, Trash2, Users } from "lucide-react";
+import { BedDouble, CalendarDays, Pencil, Trash2, Users } from "lucide-react";
 import Card from "@/features/shared/components/ui/Card";
 import { formatMoney } from "@/features/shared/lib/format";
 import { changeRoomStatus } from "../api/actions";
 import { ROOMS_PATH, SETTABLE_STATUSES, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../lib/constants";
+import { RES_PATH } from "@/features/reservation/lib/constants";
+import { toQuery } from "@/features/reservation/lib/filters";
 import type { Room, RoomStatus } from "../types";
 
 export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: Room; canManage: boolean; onEdit: () => void; onDelete: () => void }) {
@@ -83,6 +85,16 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
             ))}
           </select>
         )}
+        {room.id ? (
+          <Link
+            href={`${RES_PATH}${toQuery({ roomId: room.id })}`}
+            aria-label={`View reservations for room ${room.roomNumber}`}
+            title="View reservations"
+            className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-[var(--fy-soft)] hover:text-foreground"
+          >
+            <CalendarDays className="h-[17px] w-[17px]" aria-hidden="true" />
+          </Link>
+        ) : null}
         {canManage ? (
           <>
             <button type="button" onClick={onEdit} aria-label={`Edit room ${room.roomNumber}`} className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-[var(--fy-soft)] hover:text-foreground">

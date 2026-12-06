@@ -16,6 +16,8 @@ export type ResFilters = {
   to?: string;
   guestId?: string;
   roomId?: string;
+  /** Free-text guest name search. */
+  guestName?: string;
 };
 
 export type ActionState = { ok: boolean; message?: string } | null;

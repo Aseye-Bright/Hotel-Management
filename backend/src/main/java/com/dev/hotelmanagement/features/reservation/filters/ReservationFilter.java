@@ -15,6 +15,7 @@ import java.util.UUID;
 public class ReservationFilter {
 
     private UUID guestId;
+    private String guestName;
     private UUID roomId;
     private ReservationStatus status;
     private LocalDate fromDate;
@@ -24,12 +25,14 @@ public class ReservationFilter {
     // @DateTimeFormat: without it Spring parses ?fromDate=2026-12-05 with the locale's short format and fails
     public ReservationFilter(
             UUID guestId,
+            String guestName,
             UUID roomId,
             ReservationStatus status,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate
     ) {
         this.guestId = guestId;
+        this.guestName = guestName;
         this.roomId = roomId;
         this.status = status;
         this.fromDate = fromDate;

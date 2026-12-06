@@ -11,7 +11,7 @@ export async function fetchReservations(f: ResFilters): Promise<Result<Reservati
   let out;
   try {
     out = await api(access).GET("/api/v1/reservations", {
-      params: { query: { page: f.page, size: PAGE_SIZE, status: f.status, fromDate: f.from, toDate: f.to, guestId: f.guestId, roomId: f.roomId } },
+      params: { query: { page: f.page, size: PAGE_SIZE, status: f.status, fromDate: f.from, toDate: f.to, guestId: f.guestId, guestName: f.guestName, roomId: f.roomId } },
     });
   } catch {
     return { ok: false, status: 0, message: NETWORK_ERROR };

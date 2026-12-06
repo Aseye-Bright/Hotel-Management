@@ -5,6 +5,7 @@ import com.dev.hotelmanagement.features.reservation.model.Reservation;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class ReservationSpecification {
 
@@ -21,6 +22,18 @@ public class ReservationSpecification {
         if (filter.getGuestId() != null) {
             spec = spec.and((root, query, cb) ->
                     cb.equal(root.get("guest").get("id"), filter.getGuestId()));
+        }
+
+        if (filter.getGuestName() != null && !filter.getGuestName().isBlank()) {
+            String searchName = "%" + filter.getGuestName().trim().toLowerCase(Locale.ROOT) + "%";
+            spec = spec.and((root, query, cb) -> {
+                var guest = root.get("guest");
+                var fullName = cb.concat(
+                        cb.concat(cb.lower(guest.get("firstName")), " "),
+                        cb.lower(guest.get("lastName"))
+                );
+                return cb.like(fullName, searchName);
+            });
         }
 
         // 3. Room

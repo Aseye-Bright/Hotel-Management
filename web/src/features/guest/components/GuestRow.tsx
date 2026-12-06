@@ -1,7 +1,10 @@
 "use client";
 
-import { Mail, Pencil, Phone, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Mail, Pencil, Phone, Trash2 } from "lucide-react";
 import { ID_TYPE_LABEL } from "../lib/constants";
+import { RES_PATH } from "@/features/reservation/lib/constants";
+import { toQuery } from "@/features/reservation/lib/filters";
 import type { Guest } from "../types";
 
 const initials = (g: Guest) => `${g.firstName?.[0] ?? ""}${g.lastName?.[0] ?? ""}`.toUpperCase() || "?";
@@ -31,6 +34,16 @@ export default function GuestRow({ guest, canDelete, onEdit, onDelete }: { guest
         </p>
       </div>
       <div className="flex flex-none gap-1.5">
+        {guest.id ? (
+          <Link
+            href={`${RES_PATH}${toQuery({ guestId: guest.id })}`}
+            aria-label={`View reservations for ${name || "this guest"}`}
+            title="View reservations"
+            className={`${icon} hover:bg-[var(--fy-soft)] hover:text-foreground`}
+          >
+            <CalendarDays className="h-[17px] w-[17px]" aria-hidden="true" />
+          </Link>
+        ) : null}
         <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} className={`${icon} hover:bg-[var(--fy-soft)] hover:text-foreground`}>
           <Pencil className="h-[17px] w-[17px]" />
         </button>

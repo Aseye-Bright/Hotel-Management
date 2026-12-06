@@ -23,6 +23,7 @@ export function parseFilters(sp: Search): ResFilters {
     to: day("to"),
     guestId: id("guest"),
     roomId: id("room"),
+    guestName: one("name")?.trim().slice(0, 80) || undefined,
   };
 }
 
@@ -34,6 +35,7 @@ export function toQuery(f: Partial<ResFilters>): string {
   if (f.to) p.set("to", f.to);
   if (f.guestId) p.set("guest", f.guestId);
   if (f.roomId) p.set("room", f.roomId);
+  if (f.guestName) p.set("name", f.guestName);
   if (f.page && f.page > 1) p.set("page", String(f.page));
   const s = p.toString();
   return s ? `?${s}` : "";
