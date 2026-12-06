@@ -17,7 +17,7 @@ export default function RangeControls({ range, from, to }: { range: RangeId; fro
   return (
     <>
       {/* Phones: a dropdown, so the range and Export CSV share one row. */}
-      <div className={`min-w-0 flex-1 sm:hidden ${fade}`}>
+      <div className={`min-w-0 flex-1 basis-0 sm:hidden max-sm:[&>*]:w-full max-sm:[&_button]:w-full ${fade}`}>
         <Dropdown label="Date range" heading="Date range" icon={CalendarDays} value={range} onChange={go} options={RANGES.map((r) => ({ value: r.id, label: r.label }))} />
       </div>
       {/* Tablet and up: the same tabs as before. */}
@@ -27,7 +27,7 @@ export default function RangeControls({ range, from, to }: { range: RangeId; fro
       <a
         href={`/dashboard/export?from=${from}&to=${to}`}
         download
-        className="fy-ghost fy-focus inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[14.5px] font-medium transition-colors sm:h-12 sm:flex-none sm:gap-2.5 sm:px-6 sm:text-[15px]"
+        className="fy-ghost fy-focus inline-flex h-11 min-w-0 flex-1 basis-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[14.5px] font-medium transition-colors sm:h-12 sm:flex-none sm:basis-auto sm:gap-2.5 sm:px-6 sm:text-[15px]"
       >
         <Download className="h-5 w-5" />
         Export CSV
