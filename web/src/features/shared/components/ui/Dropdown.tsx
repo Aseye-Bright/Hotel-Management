@@ -1,5 +1,6 @@
 "use client";
 // hm:dropdown-v1
+// hm:dropdown-top-layer
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -33,6 +34,8 @@ type DropdownProps = {
 const pillCls = "fy-focus h-11 rounded-full border-0 bg-card pl-4 pr-3 text-[14.5px]";
 const fieldCls =
   "h-12 rounded-xl border-[1.5px] border-border bg-muted px-3.5 text-[15px] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--fy-600)] focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fy-600)_20%,transparent)] aria-[invalid=true]:border-[var(--fy-rose)]";
+type Pos = { left: number; minWidth: number; maxHeight: number; top?: number; bottom?: number };
+
 const capsCls = "px-2.5 pb-1 pt-2 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--fy-faint)]";
 
 export default function Dropdown({
@@ -53,10 +56,12 @@ export default function Dropdown({
   const uid = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const typed = useRef({ text: "", at: 0 });
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const [up, setUp] = useState(false);
+  const [pos, setPos] = useState<Pos>({ left: 0, minWidth: 0, maxHeight: 288, top: 0 });
+  const up = pos.bottom !== undefined;
 
   const rows = useMemo(() => {
     const sections: DropdownGroup[] = groups ?? [{ options: options ?? [] }];
@@ -74,8 +79,19 @@ export default function Dropdown({
     const away = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
+    // The list is position: fixed, so close it if the page moves underneath it.
+    const drift = (e: Event) => {
+      if (e.target instanceof Node && listRef.current?.contains(e.target)) return;
+      setOpen(false);
+    };
     document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
+    window.addEventListener("resize", drift);
+    window.addEventListener("scroll", drift, true);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      window.removeEventListener("resize", drift);
+      window.removeEventListener("scroll", drift, true);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -88,10 +104,28 @@ export default function Dropdown({
     const r = btnRef.current?.getBoundingClientRect();
     if (r) {
       const below = window.innerHeight - r.bottom;
-      setUp(below < 300 && r.top > below);
+      const flip = below < 240 && r.top > below;
+      const room = (flip ? r.top : below) - 16;
+      setPos({
+        left: r.left,
+        minWidth: r.width,
+        maxHeight: Math.max(160, Math.min(288, room)),
+        ...(flip ? { bottom: window.innerHeight - r.top + 8 } : { top: r.bottom + 8 }),
+      });
     }
     setActive(selectedIndex >= 0 ? selectedIndex : 0);
     setOpen(true);
+  };
+
+  // Popover API: the list lives in the top layer, so a modal <dialog> or an overflow parent can never clip it.
+  const mountList = (el: HTMLDivElement | null) => {
+    listRef.current = el;
+    if (!el || typeof el.showPopover !== "function") return;
+    try {
+      if (!el.matches(":popover-open")) el.showPopover();
+    } catch {
+      /* older browsers: the fixed positioning below still works */
+    }
   };
 
   const pick = (i: number) => {
@@ -202,6 +236,8 @@ export default function Dropdown({
         <AnimatePresence>
           {open ? (
             <motion.div
+              ref={mountList}
+              popover="manual"
               id={`${uid}-list`}
               role="listbox"
               aria-label={label}
@@ -210,8 +246,9 @@ export default function Dropdown({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }}
               transition={{ type: "spring", bounce: 0, duration: 0.35 }}
-              className={`fy-scroll absolute left-0 z-40 max-h-72 w-max min-w-full max-w-[320px] overflow-y-auto rounded-[14px] bg-card p-1.5 shadow-[var(--fy-pop)] ${
-                up ? "bottom-full mb-2 origin-bottom-left" : "top-full mt-2 origin-top-left"
+              style={{ left: pos.left, top: pos.top, bottom: pos.bottom, minWidth: pos.minWidth, maxHeight: pos.maxHeight }}
+              className={`fy-scroll fixed inset-auto m-0 w-max max-w-[320px] overflow-y-auto rounded-[14px] border-0 bg-card p-1.5 text-foreground shadow-[var(--fy-pop)] ${
+                up ? "origin-bottom-left" : "origin-top-left"
               }`}
             >
               {heading ? (

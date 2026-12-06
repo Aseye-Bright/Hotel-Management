@@ -3,6 +3,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import Button from "@/features/shared/components/ui/Button";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
 import Modal from "@/features/shared/components/ui/Modal";
 import { formatAmount } from "@/features/shared/lib/money";
@@ -24,16 +25,15 @@ function PayDialog({ invoice, onClose }: { invoice: Invoice; onClose: () => void
         <p className="text-[15px] text-muted-foreground">
           Invoice {invoice.invoiceNumber} for {invoice.guestName}. Collect the balance of <b className="font-semibold text-foreground">{formatAmount(invoice.balanceDue)}</b> first.
         </p>
-        <label className="grid gap-1.5 text-[13.5px] font-medium text-muted-foreground">
-          Payment method
-          <select name="paymentMethod" value={method} onChange={(e) => setMethod(e.target.value as PayMethod)} className="fy-focus h-12 w-full rounded-xl border-[1.5px] border-border bg-muted px-3.5 text-[15px] text-foreground">
-            {METHODS.map((m) => (
-              <option key={m} value={m}>
-                {METHOD_LABEL[m]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Dropdown
+          label="Payment method"
+          showLabel
+          variant="field"
+          name="paymentMethod"
+          value={method}
+          onChange={(v) => setMethod(v as PayMethod)}
+          options={METHODS.map((m) => ({ value: m, label: METHOD_LABEL[m] }))}
+        />
         {state?.message ? <FormAlert tone="error">{state.message}</FormAlert> : null}
         <div className="grid grid-cols-2 gap-2.5">
           <Button type="button" variant="ghost" onClick={onClose}>
