@@ -10,7 +10,7 @@ import { TYPE_LABEL } from "@/features/room/lib/constants";
 import { fetchPublicRoom } from "@/features/catalog/api/queries";
 import { ROOMS_PATH } from "@/features/catalog/lib/constants";
 import { nightsBetween, parseFilters, stayQuery } from "@/features/catalog/lib/filters";
-import BookingForm from "../components/BookingForm";
+import BookPanel from "../components/BookPanel";
 import { fmtLongDay, plural } from "../lib/format";
 import { requireGuest } from "../lib/guard";
 
@@ -89,7 +89,7 @@ export default async function BookView({ params, searchParams }: { params: Promi
           </Card>
 
           <Card className="flex flex-col gap-4">
-            <BookingForm roomId={roomId} checkInDate={checkInDate} checkOutDate={checkOutDate} capacity={capacity} defaultGuests={Math.min(filters.guests ?? 1, capacity)} />
+            <BookPanel roomId={roomId} checkInDate={checkInDate} checkOutDate={checkOutDate} capacity={capacity} defaultGuests={Math.min(filters.guests ?? 1, capacity)} />
             <p className="text-[12.5px] text-muted-foreground">No payment is taken here. We hold your dates, then show you how to pay the deposit by Mobile Money.</p>
           </Card>
         </div>

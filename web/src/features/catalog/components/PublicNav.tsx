@@ -46,7 +46,7 @@ export default async function PublicNav() {
       <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
         <ThemeToggle />
         {shellUser ? (
-          <UserMenu user={shellUser} settingsHref={staff ? "/dashboard/settings" : undefined} />
+          <UserMenu user={shellUser} settingsHref={staff ? "/dashboard/settings" : "/portal/profile"} />
         ) : (
           <div className="flex items-center gap-2">
             <Link href="/login" className="fy-ghost fy-focus inline-flex h-10 items-center rounded-full px-4 text-[14px] font-medium transition-colors">

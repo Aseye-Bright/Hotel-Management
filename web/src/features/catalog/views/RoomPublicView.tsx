@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, Users } from "lucide-react";
 import Card from "@/features/shared/components/ui/Card";
 import { LoadError } from "@/features/shared/components/ui/ListStates";
@@ -17,6 +18,7 @@ const primary = "fy-primary fy-focus inline-flex h-12 w-full items-center justif
 const ghost = "fy-ghost fy-focus inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-[15px] font-medium transition-colors";
 
 export default async function RoomPublicView({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Search> }) {
+  await connection();
   const { id } = await params;
   const { filters, issue } = parseFilters(await searchParams);
   const res = await fetchPublicRoom(id, filters);

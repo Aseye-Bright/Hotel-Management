@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { EmptyList, LoadError } from "@/features/shared/components/ui/ListStates";
 import PageLinks from "@/features/shared/components/ui/PageLinks";
 import ViewHead from "@/features/shared/components/ui/ViewHead";
@@ -9,6 +10,7 @@ import { ROOMS_PATH } from "../lib/constants";
 import { parseFilters, stayLabel, toQuery } from "../lib/filters";
 
 export default async function RoomsBrowseView({ searchParams }: { searchParams: Promise<Search> }) {
+  await connection();
   const { filters, issue } = parseFilters(await searchParams);
   const res = await fetchPublicRooms(filters);
 
