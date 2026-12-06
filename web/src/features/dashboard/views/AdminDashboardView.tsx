@@ -28,7 +28,7 @@ export default function AdminDashboardView({
 }) {
   return (
     <>
-      <ViewHead id="hm-h-dashboard" title="Dashboard" sub={`How the hotel is performing. Today is ${fmtDayFull(today.date)}.`}>
+      <ViewHead id="hm-h-dashboard" title="Dashboard" spread sub={`How the hotel is performing. Today is ${fmtDayFull(today.date)}.`}>
         <RangeControls range={range} from={from} to={to} />
       </ViewHead>
       <div className="hm-grid hm-admin">
