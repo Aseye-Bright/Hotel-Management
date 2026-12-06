@@ -1,10 +1,9 @@
 "use client";
 
-import { useTransition, type FormEvent } from "react";
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import Dropdown from "@/features/shared/components/ui/Dropdown";
-import SearchPill from "@/features/shared/components/ui/SearchPill";
 import { buildQuery } from "@/features/shared/lib/search";
 import { ACTION_GROUPS, AUDIT_PATH, actionLabel } from "../lib/constants";
 import type { AuditAction, AuditFilters as Filters } from "../types";
@@ -14,22 +13,18 @@ const ACTION_OPTIONS = [
   ...ACTION_GROUPS.map((g) => ({ label: g.label, options: g.actions.map((a) => ({ value: a as string, label: actionLabel(a) })) })),
 ];
 
+/** Name / email search lives in the top bar (TopSearch). This keeps the action filter and the clear button. */
 export default function AuditFilters({ filters }: { filters: Filters }) {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const current: Record<string, string | undefined> = { action: filters.action, email: filters.email, name: filters.name };
+  const search = filters.email ?? filters.name;
+  const current: Record<string, string | undefined> = { action: filters.action, q: search, by: filters.email ? "email" : undefined };
   const go = (next: Record<string, string | undefined>) => start(() => router.replace(`${AUDIT_PATH}${buildQuery({ ...current, ...next })}`));
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    go({ email: String(data.get("email") ?? "").trim(), name: String(data.get("name") ?? "").trim() });
-  };
-
-  const clearable = Boolean(filters.action || filters.email || filters.name);
+  const clearable = Boolean(filters.action || search);
 
   return (
-    <form key={`${filters.action ?? ""}|${filters.email ?? ""}|${filters.name ?? ""}`} onSubmit={submit} className={`mb-4 flex flex-wrap items-center gap-2.5 transition-opacity ${pending ? "opacity-70" : ""}`}>
+    <div className={`mb-4 flex flex-wrap items-center gap-2.5 transition-opacity ${pending ? "opacity-70" : ""}`}>
       <Dropdown
         label="Action"
         heading="Filter by action"
@@ -38,22 +33,17 @@ export default function AuditFilters({ filters }: { filters: Filters }) {
         groups={ACTION_OPTIONS}
         className="min-w-0 flex-1 sm:max-w-[240px]"
       />
-      <SearchPill
-        fields={[
-          { name: "name", label: "Name", value: filters.name },
-          { name: "email", label: "Email", value: filters.email },
-        ]}
-      />
-      <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
-        <Search className="h-4 w-4" aria-hidden="true" />
-        Search
-      </button>
       {clearable ? (
-        <button type="button" onClick={() => go({ action: undefined, email: undefined, name: undefined })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground">
+        <button type="button" onClick={() => go({ action: undefined, q: undefined, by: undefined })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground">
           <X className="h-4 w-4" aria-hidden="true" />
           Clear
         </button>
       ) : null}
-    </form>
+      {search ? (
+        <p className="sr-only" aria-live="polite">
+          Showing records matching {search}
+        </p>
+      ) : null}
+    </div>
   );
 }

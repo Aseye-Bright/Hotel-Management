@@ -60,7 +60,7 @@ export default async function AuditView({ searchParams }: { searchParams: Promis
           </ul>
         </Card>
       )}
-      <PageLinks page={res.data.pageNumber ?? f.page} total={res.data.totalPages ?? 1} href={(page) => `${AUDIT_PATH}${buildQuery({ ...f, page })}`} />
+      <PageLinks page={res.data.pageNumber ?? f.page} total={res.data.totalPages ?? 1} href={(page) => `${AUDIT_PATH}${buildQuery({ action: f.action, q: f.email ?? f.name, by: f.email ? "email" : undefined, page })}`} />
     </>
   );
 }

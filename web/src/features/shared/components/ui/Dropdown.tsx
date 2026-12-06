@@ -30,6 +30,8 @@ type DropdownProps = {
   variant?: "pill" | "field" | "inline";
   disabled?: boolean;
   error?: string;
+  /** Shorter field for tight rows, like the status picker on room cards. Only affects variant="field". */
+  compact?: boolean;
   /** Sizing / flex classes for the wrapper, e.g. "flex-1 sm:max-w-[240px]". */
   className?: string;
 };
@@ -38,6 +40,7 @@ const pillCls = "fy-focus h-11 rounded-full border-0 bg-card pl-4 pr-3 text-[14.
 const inlineCls = "fy-focus-in h-9 rounded-full border-0 bg-transparent pl-3.5 pr-2.5 text-[14px] hover:bg-[var(--fy-soft)]";
 const fieldCls =
   "h-12 rounded-xl border-[1.5px] border-border bg-muted px-3.5 text-[15px] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--fy-600)] focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fy-600)_20%,transparent)] aria-[invalid=true]:border-[var(--fy-rose)]";
+const fieldSmCls = fieldCls.replace("h-12", "h-10").replace("px-3.5", "px-3").replace("text-[15px]", "text-[13.5px]");
 type Pos = { left: number; minWidth: number; maxHeight: number; top?: number; bottom?: number };
 
 const capsCls = "px-2.5 pb-1 pt-2 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--fy-faint)]";
@@ -56,6 +59,7 @@ export default function Dropdown({
   variant = "pill",
   disabled = false,
   error,
+  compact = false,
   className = "",
 }: DropdownProps) {
   const uid = useId();
@@ -203,7 +207,7 @@ export default function Dropdown({
 
   const ring = open ? "shadow-[inset_0_0_0_1.5px_var(--fy-600)]" : isSet ? "shadow-[inset_0_0_0_1.5px_var(--fy-line)]" : "";
   const triggerCls = `inline-flex w-full items-center gap-2 text-left text-foreground disabled:cursor-not-allowed disabled:opacity-60 ${
-    variant === "pill" ? `${pillCls} ${ring}` : variant === "inline" ? inlineCls : fieldCls
+    variant === "pill" ? `${pillCls} ${ring}` : variant === "inline" ? inlineCls : compact ? fieldSmCls : fieldCls
   }`;
 
   return (

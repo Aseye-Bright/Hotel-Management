@@ -1,13 +1,12 @@
 import { redirect } from "next/navigation";
 import { getUser } from "@/features/auth/lib/user";
-import Card from "@/features/shared/components/ui/Card";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
 import ViewHead from "@/features/shared/components/ui/ViewHead";
 import AccountView from "@/features/user/views/AccountView";
 import { fetchSettings } from "../api/queries";
-import SettingsForm from "../components/SettingsForm";
+import SettingsTabs from "../components/SettingsTabs";
 
-/** Admins see the hotel settings first; everyone sees their own account below. */
+/** Admins get the hotel settings in their own sections plus their account; everyone else just sees their account. */
 export default async function SettingsView() {
   const user = await getUser();
   if (!user) redirect("/logout");
@@ -18,16 +17,8 @@ export default async function SettingsView() {
     <>
       <ViewHead id="hm-h-settings" title="Settings" sub={isAdmin ? "Hotel payments and booking rules, and your own account." : "Manage your own account."} />
       <div className="grid gap-5">
-        {hotel ? (
-          hotel.ok ? (
-            <Card label="Hotel settings">
-              <SettingsForm settings={hotel.data} />
-            </Card>
-          ) : (
-            <FormAlert tone="error">{hotel.message}</FormAlert>
-          )
-        ) : null}
-        <AccountView />
+        {hotel && !hotel.ok ? <FormAlert tone="error">{hotel.message}</FormAlert> : null}
+        <SettingsTabs settings={hotel?.ok ? hotel.data : null} account={<AccountView />} />
       </div>
     </>
   );

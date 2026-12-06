@@ -4,12 +4,15 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { BedDouble, CalendarDays, Pencil, Trash2, Users } from "lucide-react";
 import Card from "@/features/shared/components/ui/Card";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import { formatMoney } from "@/features/shared/lib/format";
 import { changeRoomStatus } from "../api/actions";
 import { ROOMS_PATH, SETTABLE_STATUSES, STATUS_LABEL, STATUS_TONE, TYPE_LABEL } from "../lib/constants";
 import { RES_PATH } from "@/features/reservation/lib/constants";
 import { toQuery } from "@/features/reservation/lib/filters";
 import type { Room, RoomStatus } from "../types";
+
+const STATUS_OPTIONS = SETTABLE_STATUSES.map((s) => ({ value: s as string, label: STATUS_LABEL[s] }));
 
 export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: Room; canManage: boolean; onEdit: () => void; onDelete: () => void }) {
   const [pending, start] = useTransition();
@@ -65,25 +68,19 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
       {room.description ? <p className="mt-2 line-clamp-2 px-1 text-[13px] text-muted-foreground">{room.description}</p> : null}
 
       <div className="mt-auto flex items-center gap-2 px-1 pt-3">
-        <label className="sr-only" htmlFor={`st-${room.id}`}>
-          Status for room {room.roomNumber}
-        </label>
         {locked ? (
           <span className="h-10 flex-1 rounded-xl bg-muted px-3 text-[13.5px] leading-10 text-muted-foreground">In use by a guest</span>
         ) : (
-          <select
-            id={`st-${room.id}`}
+          <Dropdown
+            label={`Status for room ${room.roomNumber}`}
+            variant="field"
+            compact
             value={status}
             disabled={pending}
-            onChange={(e) => onStatus(e.target.value as RoomStatus)}
-            className="fy-focus h-10 min-w-0 flex-1 rounded-xl border-[1.5px] border-border bg-muted px-3 text-[13.5px] text-foreground disabled:opacity-60"
-          >
-            {SETTABLE_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABEL[s]}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => onStatus(v as RoomStatus)}
+            options={STATUS_OPTIONS}
+            className="min-w-0 flex-1"
+          />
         )}
         {room.id ? (
           <Link
