@@ -29,6 +29,7 @@ export default function Sidebar({ user }: { user: ShellUser }) {
     const el = active ? refs.current[active] : null;
     const rail = scope.current;
     if (!el || !rail) return;
+    el.scrollIntoView({ block: "nearest" });
     const y = el.offsetTop + (el.offsetHeight - 40) / 2;
     if (lastY.current === null || reduce) {
       run(rail, { y, opacity: 1 }, { duration: 0 });
@@ -45,13 +46,13 @@ export default function Sidebar({ user }: { user: ShellUser }) {
       initial={{ opacity: 0, x: -24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.7, ease: E_OUT }}
-      className="fy-scroll hidden h-full w-[224px] flex-none flex-col overflow-y-auto overscroll-contain rounded-[26px] bg-muted pb-[18px] pt-[22px] lg:flex xl:w-[252px]"
+      className="fy-scroll hidden h-full w-[224px] flex-none flex-col overflow-hidden rounded-[26px] bg-muted pb-[18px] pt-[22px] lg:flex xl:w-[252px]"
     >
       <div className="flex items-center gap-3 px-[26px]">
         <Logo className="h-10 w-10 flex-none text-[var(--fy-mark)]" />
         <span className="truncate text-[22px] font-semibold tracking-[-0.03em]">{siteConfig.name}</span>
       </div>
-      <div className="relative mt-8">
+      <div className="fy-scroll relative mt-8 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-7 [mask-image:linear-gradient(to_bottom,#000_calc(100%_-_28px),transparent)]">
         <span
           ref={scope}
           aria-hidden="true"
@@ -94,7 +95,7 @@ export default function Sidebar({ user }: { user: ShellUser }) {
           </nav>
         ))}
       </div>
-      <div className="fy-swirl mx-[18px] mt-auto rounded-[20px] px-4 pb-4 pt-[18px]">
+      <div className="fy-swirl mx-[18px] mt-1 flex-none rounded-[20px] [@media(max-height:760px)]:hidden px-4 pb-4 pt-[18px]">
         <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#eef6f1] text-[#071a10]">
           <BedDouble className="h-[14px] w-[14px]" strokeWidth={2} />
         </span>
