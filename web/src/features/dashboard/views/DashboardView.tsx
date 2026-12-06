@@ -1,6 +1,7 @@
 // hm:dash-v1
 import { getUser } from "@/features/auth/lib/user";
 import { connection } from "next/server";
+import { headers } from "next/headers";
 import { fetchOverview, fetchToday } from "../api/queries";
 import { resolveRange } from "../lib/range";
 import { toOverviewView } from "../lib/overview";
@@ -19,7 +20,8 @@ export default async function DashboardView({ searchParams }: { searchParams: Se
   await connection();
 
   if (user?.role === "ADMIN") {
-    const range = resolveRange(sp.range);
+    const phone = /Mobi|Android|iPhone|iPod/i.test((await headers()).get("user-agent") ?? "");
+    const range = resolveRange(sp.range, phone ? "7d" : undefined);
     const [today, overview] = await Promise.all([fetchToday(), fetchOverview(range)]);
     if (!today.ok) return <DashboardError status={today.status} message={today.message} />;
     if (!overview.ok) return <DashboardError status={overview.status} message={overview.message} />;

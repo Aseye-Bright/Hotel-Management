@@ -15,9 +15,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export const localIso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 /** Reads ?range= and turns it into the from/to dates the backend wants. Call only after request-time data (cacheComponents). */
-export function resolveRange(raw?: string | string[]) {
+export function resolveRange(raw?: string | string[], fallback: RangeId = DEFAULT_RANGE) {
   const id = Array.isArray(raw) ? raw[0] : raw;
-  const preset = RANGES.find((r) => r.id === id) ?? RANGES.find((r) => r.id === DEFAULT_RANGE)!;
+  const preset = RANGES.find((r) => r.id === id) ?? RANGES.find((r) => r.id === fallback)!;
   const to = new Date();
   to.setHours(12, 0, 0, 0);
   const from = new Date(to);

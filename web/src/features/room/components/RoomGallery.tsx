@@ -11,7 +11,7 @@ export default function RoomGallery({ images, label }: { images: RoomImage[]; la
 
   if (list.length === 0) {
     return (
-      <div className="grid aspect-[4/3] place-items-center rounded-[14px] bg-muted text-center text-muted-foreground">
+      <div className="grid aspect-[3/2] sm:aspect-[4/3] place-items-center rounded-[14px] bg-muted text-center text-muted-foreground">
         <div className="grid justify-items-center gap-2">
           <BedDouble className="h-10 w-10 text-[var(--fy-hatch)]" strokeWidth={1.5} aria-hidden="true" />
           <p className="text-[14px]">No photos yet</p>
@@ -27,7 +27,7 @@ export default function RoomGallery({ images, label }: { images: RoomImage[]; la
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-muted">
+      <div className="relative aspect-[3/2] sm:aspect-[4/3] overflow-hidden rounded-[14px] bg-muted">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={current.url} alt={`${label}, photo ${index + 1} of ${list.length}`} className="h-full w-full object-cover" />
         {list.length > 1 ? (

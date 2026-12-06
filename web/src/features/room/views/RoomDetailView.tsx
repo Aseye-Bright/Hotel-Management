@@ -40,8 +40,8 @@ export default async function RoomDetailView({ params }: { params: Promise<{ id:
         {canManage ? <RoomEditButton room={room} /> : null}
       </ViewHead>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
-        <Card label="Photos">
+      <div className="grid gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+        <Card label="Photos" className="!p-1.5 sm:!p-5">
           {!imgRes.ok ? <div className="mb-3"><FormAlert tone="error">{imgRes.message}</FormAlert></div> : null}
           <RoomGallery images={images} label={label} />
           {images.length === 0 && canManage ? <p className="mt-3 text-[13px] text-muted-foreground">Use Edit room to add photos.</p> : null}

@@ -9,18 +9,21 @@ export default function Seg<T extends string>({
   onChange,
   label,
   id,
+  fill = false,
 }: {
   options: { id: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
   label: string;
   id: string;
+  /** Phones: stretch the bar over the full width and share it between the options. */
+  fill?: boolean;
 }) {
   return (
     <div
       role="group"
       aria-label={label}
-      className="fy-noscroll relative inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-card p-[5px] shadow-[var(--fy-shadow)]"
+      className={`fy-noscroll relative max-w-full gap-0.5 overflow-x-auto rounded-full bg-card p-[5px] shadow-[var(--fy-shadow)] ${fill ? "flex w-full sm:inline-flex sm:w-auto" : "inline-flex"}`}
     >
       {options.map((o) => {
         const on = o.id === value;
@@ -30,7 +33,7 @@ export default function Seg<T extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.id)}
-            className={`fy-focus-in relative h-10 flex-none whitespace-nowrap rounded-full px-[18px] text-sm font-medium transition-colors duration-200 ${on ? "text-[#f2f8f4]" : "text-muted-foreground hover:text-foreground"}`}
+            className={`fy-focus-in relative h-10 whitespace-nowrap rounded-full px-[18px] text-sm font-medium transition-colors duration-200 ${fill ? "flex-1 sm:flex-none" : "flex-none"} ${on ? "text-[#f2f8f4]" : "text-muted-foreground hover:text-foreground"}`}
           >
             {on ? (
               <motion.span

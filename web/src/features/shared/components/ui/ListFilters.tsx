@@ -32,6 +32,7 @@ export default function ListFilters({ path, label, statuses, status, fields, res
   };
 
   const options = [{ id: "", label: "All" }, ...statuses.map((s) => ({ id: s.value, label: s.label }))];
+  const fill = options.length <= 4;
   const clearable = fields.some((f) => f.value) || reservation;
   // Pages with a box in the top bar (see constants/search.ts) don't need a search row of their own.
   const inTopBar = Boolean(searchFor(path));
@@ -46,7 +47,7 @@ export default function ListFilters({ path, label, statuses, status, fields, res
   return (
     <div className={`mb-4 grid grid-cols-1 gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
       <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-        <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} />
+        <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} fill={fill} />
         {inTopBar ? clear : null}
       </div>
       {inTopBar ? null : (
