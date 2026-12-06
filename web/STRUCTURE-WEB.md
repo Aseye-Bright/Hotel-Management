@@ -336,7 +336,8 @@ web/
 │   │   │   │   ├── actions.ts
 │   │   │   │   └── queries.ts
 │   │   │   ├── components
-│   │   │   │   └── SettingsForm.tsx
+│   │   │   │   ├── SettingsForm.tsx
+│   │   │   │   └── SettingsTabs.tsx
 │   │   │   ├── hooks
 │   │   │   ├── lib
 │   │   │   │   └── constants.ts
