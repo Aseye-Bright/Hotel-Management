@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, BedDouble } from "lucide-react";
 import Card from "@/features/shared/components/ui/Card";
 import { LoadError } from "@/features/shared/components/ui/ListStates";
@@ -15,6 +16,7 @@ import { fmtLongDay, plural } from "../lib/format";
 import { requireGuest } from "../lib/guard";
 
 export default async function BookView({ params, searchParams }: { params: Promise<{ roomId: string }>; searchParams: Promise<Search> }) {
+  await connection();
   await requireGuest();
   const { roomId } = await params;
   if (!UUID_RE.test(roomId)) notFound();
