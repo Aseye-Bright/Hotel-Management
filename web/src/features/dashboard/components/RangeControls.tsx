@@ -15,9 +15,10 @@ export default function RangeControls({ range, from, to }: { range: RangeId; fro
   const go = (id: string) => start(() => router.push(`${pathname}?range=${id}`, { scroll: false }));
   const fade = `transition-opacity duration-200 ${pending ? "opacity-60" : ""}`;
   return (
-    <>
-      {/* Phones: a dropdown, so the range and Export CSV share one row. */}
-      <div className={`min-w-0 flex-1 basis-0 sm:hidden max-sm:[&>*]:w-full max-sm:[&_button]:w-full ${fade}`}>
+    // Phones: our own two-column grid, so the range and Export CSV are exactly 50/50 whatever the parent does.
+    // sm and up: `contents` makes this wrapper disappear, so the layout is the same as before.
+    <div className="grid w-full grid-cols-2 gap-2 sm:contents">
+      <div className={`min-w-0 sm:hidden [&>*]:w-full [&_button]:w-full ${fade}`}>
         <Dropdown label="Date range" heading="Date range" icon={CalendarDays} value={range} onChange={go} options={RANGES.map((r) => ({ value: r.id, label: r.label }))} />
       </div>
       {/* Tablet and up: the same tabs as before. */}
@@ -27,11 +28,11 @@ export default function RangeControls({ range, from, to }: { range: RangeId; fro
       <a
         href={`/dashboard/export?from=${from}&to=${to}`}
         download
-        className="fy-ghost fy-focus inline-flex h-11 min-w-0 flex-1 basis-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[14.5px] font-medium transition-colors sm:h-12 sm:flex-none sm:basis-auto sm:gap-2.5 sm:px-6 sm:text-[15px]"
+        className="fy-ghost fy-focus inline-flex h-11 min-w-0 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-[14.5px] font-medium transition-colors sm:h-12 sm:w-auto sm:gap-2.5 sm:px-6 sm:text-[15px]"
       >
         <Download className="h-5 w-5" />
         Export CSV
       </a>
-    </>
+    </div>
   );
 }

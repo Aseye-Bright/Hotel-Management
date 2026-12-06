@@ -56,9 +56,9 @@ export default function PaymentActions({ payment }: { payment: Payment }) {
   if (!payment.id || kinds.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex w-full gap-2 md:w-auto md:flex-wrap">
       {kinds.map((k) => (
-        <button key={k} type="button" onClick={() => setKind(k)} className={`fy-focus h-9 whitespace-nowrap rounded-full px-4 text-sm font-medium ${k === "reject" ? "fy-ghost" : "fy-primary"}`}>
+        <button key={k} type="button" onClick={() => setKind(k)} className={`fy-focus h-10 min-w-0 flex-1 whitespace-nowrap rounded-full px-4 text-sm font-medium md:h-9 md:flex-none ${k === "reject" ? "fy-ghost" : "fy-primary"}`}>
           {COPY[k].open}
         </button>
       ))}

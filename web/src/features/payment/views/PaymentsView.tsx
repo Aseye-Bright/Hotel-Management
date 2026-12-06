@@ -45,7 +45,7 @@ export default async function PaymentsView({ searchParams }: { searchParams: Pro
         <Card label="Payments">
           <ul className="divide-y divide-border">
             {items.map((p) => (
-              <li key={p.id} className="grid gap-3 py-3.5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-5">
+              <li key={p.id} className="grid grid-cols-1 gap-3 py-3.5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-5">
                 <Link href={`${PAY_PATH}/${p.id}`} className="fy-focus -m-1 min-w-0 rounded-xl p-1 hover:bg-muted/60">
                   <p className="truncate font-medium">{p.guestName || "Guest"}</p>
                   <p className="truncate text-[13px] text-muted-foreground">
@@ -57,8 +57,8 @@ export default async function PaymentsView({ searchParams }: { searchParams: Pro
                   <p className="truncate">Transaction {p.transactionId}</p>
                   <p className="truncate">Sent from {p.senderNumber}</p>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2.5 md:flex-col md:items-end">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-col gap-3 md:items-end md:gap-2.5">
+                  <div className="flex w-full items-center justify-between gap-2.5 md:w-auto md:justify-start">
                     <PaymentStatusBadge status={p.status} />
                     <span className="text-[15px] font-semibold">{formatAmount(p.amount)}</span>
                   </div>

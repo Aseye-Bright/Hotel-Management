@@ -44,8 +44,8 @@ export default function ListFilters({ path, label, statuses, status, fields, res
   ) : null;
 
   return (
-    <div className={`mb-4 grid gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <div className="flex flex-wrap items-center gap-2.5">
+    <div className={`mb-4 grid grid-cols-1 gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
+      <div className="flex min-w-0 flex-wrap items-center gap-2.5">
         <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} />
         {inTopBar ? clear : null}
       </div>
