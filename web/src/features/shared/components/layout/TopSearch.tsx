@@ -15,9 +15,17 @@ export default function TopSearch() {
   const cfg = searchFor(pathname);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const urlQ = (cfg ? params.get(cfg.param) : null) ?? "";
+  // Billing and Payments keep one URL parameter per field; the other pages use one parameter plus a "by" switch.
+  const fieldHit = cfg?.fields?.find((f) => params.get(f.param));
   const rawBy = cfg?.by ? params.get(cfg.by.param) : null;
-  const urlBy = cfg?.by ? (cfg.by.options.some((o) => o.id === rawBy) ? (rawBy as string) : cfg.by.fallback) : "";
+  const urlQ = (cfg?.fields ? (fieldHit ? params.get(fieldHit.param) : null) : cfg ? params.get(cfg.param) : null) ?? "";
+  const urlBy = cfg?.fields
+    ? (fieldHit ?? cfg.fields[0]).param
+    : cfg?.by
+      ? cfg.by.options.some((o) => o.id === rawBy)
+        ? (rawBy as string)
+        : cfg.by.fallback
+      : "";
 
   // Follow the URL when it changes from outside (page change, back button) without fighting the user's typing.
   const sig = `${pathname}|${urlQ}|${urlBy}`;
@@ -32,14 +40,21 @@ export default function TopSearch() {
 
   if (!cfg) return null;
 
+  const byOptions = cfg.fields ? cfg.fields.map((f) => ({ id: f.param, label: f.label, placeholder: f.placeholder })) : cfg.by?.options;
+
   const go = (nextQ: string, nextBy: string) => {
     const p = new URLSearchParams(params.toString());
     const value = nextQ.trim();
-    if (value) p.set(cfg.param, value);
-    else p.delete(cfg.param);
-    if (cfg.by) {
-      if (value && nextBy !== cfg.by.fallback) p.set(cfg.by.param, nextBy);
-      else p.delete(cfg.by.param);
+    if (cfg.fields) {
+      for (const f of cfg.fields) p.delete(f.param);
+      if (value) p.set(nextBy, value);
+    } else {
+      if (value) p.set(cfg.param, value);
+      else p.delete(cfg.param);
+      if (cfg.by) {
+        if (value && nextBy !== cfg.by.fallback) p.set(cfg.by.param, nextBy);
+        else p.delete(cfg.by.param);
+      }
     }
     p.delete("page");
     const s = p.toString();
@@ -50,12 +65,12 @@ export default function TopSearch() {
     e.preventDefault();
     go(q, by);
   };
-  const placeholder = cfg.by?.options.find((o) => o.id === by)?.placeholder ?? cfg.placeholder;
+  const placeholder = byOptions?.find((o) => o.id === by)?.placeholder ?? cfg.placeholder;
 
   return (
     <form role="search" onSubmit={submit} className="flex min-w-0 flex-1 sm:max-w-[520px]">
       <div className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full bg-card p-1 has-[input:focus-visible]:shadow-[0_0_0_3px_var(--card),0_0_0_5px_var(--fy-600)] sm:h-12">
-        {cfg.by ? (
+        {byOptions ? (
           <>
             <Dropdown
               variant="inline"
@@ -67,7 +82,7 @@ export default function TopSearch() {
                 if (q.trim()) go(q, v);
                 inputRef.current?.focus();
               }}
-              options={cfg.by.options.map((o) => ({ value: o.id, label: o.label }))}
+              options={byOptions.map((o) => ({ value: o.id, label: o.label }))}
               className="flex-none"
             />
             <span aria-hidden="true" className="h-5 w-px flex-none bg-border" />

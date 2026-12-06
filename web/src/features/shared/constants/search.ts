@@ -10,6 +10,8 @@ export type TopSearchConfig = {
   maxLength: number;
   /** Optional "search by" dropdown, as on the Guests page. */
   by?: { param: string; fallback: string; options: readonly { id: string; label: string; placeholder: string }[] };
+  /** Billing / Payments style: each "search by" choice is its own URL parameter (number=, guest=...). Replaces param and by. */
+  fields?: readonly { param: string; label: string; placeholder: string }[];
 };
 
 /** Audit log: one box, with a Name / Email switch like Guests. */
@@ -24,6 +26,26 @@ export const TOP_SEARCH: TopSearchConfig[] = [
   { path: "/dashboard/rooms", param: "q", placeholder: "Search room number", maxLength: 20 },
   { path: "/dashboard/guests", param: "q", placeholder: "Search guests", maxLength: 40, by: { param: "by", fallback: "name", options: SEARCH_BY } },
   { path: "/dashboard/audit", param: "q", placeholder: "Search audit log", maxLength: 80, by: { param: "by", fallback: "name", options: AUDIT_SEARCH_BY } },
+  {
+    path: "/dashboard/billing",
+    param: "number",
+    placeholder: "Search invoices",
+    maxLength: 80,
+    fields: [
+      { param: "number", label: "Invoice number", placeholder: "Search by invoice number" },
+      { param: "guest", label: "Guest name", placeholder: "Search by guest name" },
+    ],
+  },
+  {
+    path: "/dashboard/payments",
+    param: "code",
+    placeholder: "Search payments",
+    maxLength: 80,
+    fields: [
+      { param: "code", label: "Code", placeholder: "Search by code" },
+      { param: "txn", label: "Transaction ID", placeholder: "Search by transaction ID" },
+    ],
+  },
 ];
 
 export function searchFor(pathname: string): TopSearchConfig | undefined {

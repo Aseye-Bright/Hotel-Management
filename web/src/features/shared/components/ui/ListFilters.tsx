@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import SearchPill from "@/features/shared/components/ui/SearchPill";
 import Seg from "@/features/shared/components/ui/Seg";
+import { searchFor } from "@/features/shared/constants/search";
 import { buildQuery } from "@/features/shared/lib/search";
 
 type Props = {
@@ -32,25 +33,32 @@ export default function ListFilters({ path, label, statuses, status, fields, res
 
   const options = [{ id: "", label: "All" }, ...statuses.map((s) => ({ id: s.value, label: s.label }))];
   const clearable = fields.some((f) => f.value) || reservation;
+  // Pages with a box in the top bar (see constants/search.ts) don't need a search row of their own.
+  const inTopBar = Boolean(searchFor(path));
+
+  const clear = clearable ? (
+    <button type="button" onClick={() => go({ reservation: undefined, ...Object.fromEntries(fields.map((f) => [f.name, undefined])) })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground">
+      <X className="h-4 w-4" aria-hidden="true" />
+      {reservation ? "Clear (one booking only)" : "Clear"}
+    </button>
+  ) : null;
 
   return (
     <div className={`mb-4 grid gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <div className="flex">
+      <div className="flex flex-wrap items-center gap-2.5">
         <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} />
+        {inTopBar ? clear : null}
       </div>
-      <form key={fields.map((f) => f.value ?? "").join("|")} onSubmit={submit} className="flex flex-wrap items-center gap-2.5">
-        <SearchPill fields={fields} />
-        <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
-          <Search className="h-4 w-4" aria-hidden="true" />
-          Search
-        </button>
-        {clearable ? (
-          <button type="button" onClick={() => go({ reservation: undefined, ...Object.fromEntries(fields.map((f) => [f.name, undefined])) })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground">
-            <X className="h-4 w-4" aria-hidden="true" />
-            {reservation ? "Clear (one booking only)" : "Clear"}
+      {inTopBar ? null : (
+        <form key={fields.map((f) => f.value ?? "").join("|")} onSubmit={submit} className="flex flex-wrap items-center gap-2.5">
+          <SearchPill fields={fields} />
+          <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
+            <Search className="h-4 w-4" aria-hidden="true" />
+            Search
           </button>
-        ) : null}
-      </form>
+          {clear}
+        </form>
+      )}
     </div>
   );
 }
