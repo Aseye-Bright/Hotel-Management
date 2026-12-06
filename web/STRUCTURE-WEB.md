@@ -357,6 +357,7 @@ web/
 │   │   │   │   │   ├── TabBar.tsx
 │   │   │   │   │   ├── ThemeToggle.tsx
 │   │   │   │   │   ├── Topbar.tsx
+│   │   │   │   │   ├── TopSearch.tsx
 │   │   │   │   │   ├── types.ts
 │   │   │   │   │   └── UserMenu.tsx
 │   │   │   │   └── ui
@@ -380,7 +381,8 @@ web/
 │   │   │   │       └── ViewHead.tsx
 │   │   │   ├── constants
 │   │   │   │   ├── currency.ts
-│   │   │   │   └── nav.ts
+│   │   │   │   ├── nav.ts
+│   │   │   │   └── search.ts
 │   │   │   ├── hooks
 │   │   │   │   ├── useCountUp.ts
 │   │   │   │   └── useTheme.ts
