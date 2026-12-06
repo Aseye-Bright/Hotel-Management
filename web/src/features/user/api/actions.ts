@@ -21,6 +21,7 @@ async function send(run: (token?: string) => Promise<Reply>, fallback: string, d
   if (out.response.status === 401) redirect("/logout");
   if (!out.response.ok) return { ok: false, message: errorMessage(out.error, fallback) };
   revalidatePath(SETTINGS_PATH);
+  revalidatePath("/portal/account");
   return { ok: true, message: done };
 }
 

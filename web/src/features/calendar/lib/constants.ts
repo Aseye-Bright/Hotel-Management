@@ -1,0 +1,1 @@
+export const CAL_PATH = "/dashboard/calendar";

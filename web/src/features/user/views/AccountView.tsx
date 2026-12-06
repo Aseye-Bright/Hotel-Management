@@ -5,6 +5,8 @@ import { ROLE_LABEL } from "@/features/shared/constants/nav";
 import { fmtDateTime } from "@/features/reservation/lib/dates";
 import { fetchMe } from "../api/queries";
 import DeleteAccountCard from "../components/DeleteAccountCard";
+import EmailCard from "../components/EmailCard";
+import ResendVerification from "../components/ResendVerification";
 import PasswordCard from "../components/PasswordCard";
 
 /** The signed-in person's own account: details, password and deletion (all /users/me). Renders cards for the Settings page. */
@@ -31,6 +33,8 @@ export default async function AccountView() {
           {u.createdAt ? <DetailRow label="Member since">{fmtDateTime(u.createdAt)}</DetailRow> : null}
         </dl>
       </Card>
+      {u.emailVerified === false ? <ResendVerification /> : null}
+      <EmailCard hasPassword={Boolean(u.hasPassword)} email={u.email} />
       <PasswordCard hasPassword={Boolean(u.hasPassword)} />
       <DeleteAccountCard hasPassword={Boolean(u.hasPassword)} />
     </>
