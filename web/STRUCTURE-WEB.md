@@ -366,6 +366,7 @@ web/
 │   │   │   │       ├── Card.tsx
 │   │   │   │       ├── Chip.tsx
 │   │   │   │       ├── CountUp.tsx
+│   │   │   │       ├── Dropdown.tsx
 │   │   │   │       ├── FormAlert.tsx
 │   │   │   │       ├── ListFilters.tsx
 │   │   │   │       ├── ListStates.tsx
@@ -375,6 +376,7 @@ web/
 │   │   │   │       ├── PageLinks.tsx
 │   │   │   │       ├── PageSkeleton.tsx
 │   │   │   │       ├── RiseTitle.tsx
+│   │   │   │       ├── SearchPill.tsx
 │   │   │   │       ├── Seg.tsx
 │   │   │   │       ├── SelectField.tsx
 │   │   │   │       ├── TextField.tsx
