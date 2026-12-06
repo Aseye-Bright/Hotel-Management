@@ -3,7 +3,7 @@
 import { useActionState, useId } from "react";
 import Button from "@/features/shared/components/ui/Button";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
-import SelectField from "@/features/shared/components/ui/SelectField";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import TextField from "@/features/shared/components/ui/TextField";
 import { saveSettings } from "../api/actions";
 import { NETWORK_OPTIONS } from "../lib/constants";
@@ -28,7 +28,7 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
           <p className="mt-1 text-[14px] text-muted-foreground">The account guests send their deposit to.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <SelectField label="Network" name="momoNetwork" required defaultValue={v?.momoNetwork || settings.momoNetwork || "MTN"} options={NETWORK_OPTIONS} error={err.momoNetwork} />
+          <Dropdown label="Network" showLabel variant="field" name="momoNetwork" defaultValue={v?.momoNetwork || settings.momoNetwork || "MTN"} options={NETWORK_OPTIONS} error={err.momoNetwork} />
           <TextField label="MoMo number" name="momoNumber" type="tel" inputMode="tel" autoComplete="off" required defaultValue={v?.momoNumber ?? settings.momoNumber ?? ""} error={err.momoNumber} />
         </div>
         <TextField label="Account name" name="momoAccountName" autoComplete="off" required defaultValue={v?.momoAccountName ?? settings.momoAccountName ?? ""} error={err.momoAccountName} />

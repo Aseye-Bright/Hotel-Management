@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import Button from "@/features/shared/components/ui/Button";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
 import TextField from "@/features/shared/components/ui/TextField";
 import { saveRoom } from "../api/actions";
@@ -72,19 +73,7 @@ export default function RoomFormDialog({ room, onClose }: { room?: Room; onClose
 
         <TextField label="Room number" name="roomNumber" required maxLength={10} defaultValue={v?.roomNumber ?? room?.roomNumber ?? ""} error={err.roomNumber} />
 
-        <div className="grid gap-1.5">
-          <label htmlFor={`${uid}-type`} className="text-[13.5px] font-medium text-muted-foreground">
-            Room type
-          </label>
-          <select id={`${uid}-type`} name="type" required defaultValue={v?.type ?? room?.type ?? "SINGLE"} aria-invalid={err.type ? true : undefined} className={`${inputCls} h-12`}>
-            {ROOM_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {TYPE_LABEL[t]}
-              </option>
-            ))}
-          </select>
-          {err.type ? <p className="text-[13px] text-[var(--fy-rose)]">{err.type}</p> : null}
-        </div>
+        <Dropdown label="Room type" showLabel variant="field" name="type" defaultValue={v?.type ?? room?.type ?? "SINGLE"} options={ROOM_TYPES.map((t) => ({ value: t, label: TYPE_LABEL[t] }))} error={err.type} />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Price per night" name="pricePerNight" type="number" inputMode="decimal" min={0} step="0.01" required defaultValue={v?.pricePerNight ?? (room?.pricePerNight ?? "").toString()} error={err.pricePerNight} />

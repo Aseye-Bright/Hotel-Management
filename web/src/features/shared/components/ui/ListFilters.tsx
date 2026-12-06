@@ -4,6 +4,7 @@
 import { useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
+import SearchPill from "@/features/shared/components/ui/SearchPill";
 import Seg from "@/features/shared/components/ui/Seg";
 import { buildQuery } from "@/features/shared/lib/search";
 
@@ -38,9 +39,7 @@ export default function ListFilters({ path, label, statuses, status, fields, res
         <Seg id="list-status" label={label} options={options} value={status ?? ""} onChange={(v) => go({ status: v })} />
       </div>
       <form key={fields.map((f) => f.value ?? "").join("|")} onSubmit={submit} className="flex flex-wrap items-center gap-2.5">
-        {fields.map((f) => (
-          <input key={f.name} name={f.name} defaultValue={f.value ?? ""} maxLength={80} placeholder={f.label} aria-label={f.label} className="fy-focus h-11 min-w-0 flex-1 rounded-full border-0 bg-card px-4 text-[14.5px] text-foreground sm:max-w-[240px]" />
-        ))}
+        <SearchPill fields={fields} />
         <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
           <Search className="h-4 w-4" aria-hidden="true" />
           Search

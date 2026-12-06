@@ -1,6 +1,7 @@
 "use client";
 // hm:dropdown-v1
 // hm:dropdown-top-layer
+// hm:dropdown-inline
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -12,8 +13,10 @@ export type DropdownGroup = { label?: string; options: DropdownOption[] };
 type DropdownProps = {
   /** Accessible name. Also shown above the control when showLabel is set. */
   label: string;
-  value: string;
-  onChange: (value: string) => void;
+  /** Controlled value. Leave it out and use defaultValue to behave like an uncontrolled native select. */
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
   /** Flat list. Use groups instead for sectioned lists. */
   options?: DropdownOption[];
   groups?: DropdownGroup[];
@@ -23,8 +26,8 @@ type DropdownProps = {
   heading?: string;
   icon?: LucideIcon;
   showLabel?: boolean;
-  /** pill = filter bars (matches the search inputs). field = forms (matches SelectField). */
-  variant?: "pill" | "field";
+  /** pill = filter bars. field = forms (matches SelectField). inline = borderless, sits inside a joined search pill. */
+  variant?: "pill" | "field" | "inline";
   disabled?: boolean;
   error?: string;
   /** Sizing / flex classes for the wrapper, e.g. "flex-1 sm:max-w-[240px]". */
@@ -32,6 +35,7 @@ type DropdownProps = {
 };
 
 const pillCls = "fy-focus h-11 rounded-full border-0 bg-card pl-4 pr-3 text-[14.5px]";
+const inlineCls = "fy-focus-in h-9 rounded-full border-0 bg-transparent pl-3.5 pr-2.5 text-[14px] hover:bg-[var(--fy-soft)]";
 const fieldCls =
   "h-12 rounded-xl border-[1.5px] border-border bg-muted px-3.5 text-[15px] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--fy-600)] focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fy-600)_20%,transparent)] aria-[invalid=true]:border-[var(--fy-rose)]";
 type Pos = { left: number; minWidth: number; maxHeight: number; top?: number; bottom?: number };
@@ -40,7 +44,8 @@ const capsCls = "px-2.5 pb-1 pt-2 text-[11.5px] font-semibold uppercase tracking
 
 export default function Dropdown({
   label,
-  value,
+  value: valueProp,
+  defaultValue = "",
   onChange,
   options,
   groups,
@@ -58,6 +63,8 @@ export default function Dropdown({
   const btnRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const typed = useRef({ text: "", at: 0 });
+  const [inner, setInner] = useState(defaultValue);
+  const value = valueProp ?? inner;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [pos, setPos] = useState<Pos>({ left: 0, minWidth: 0, maxHeight: 288, top: 0 });
@@ -131,7 +138,8 @@ export default function Dropdown({
   const pick = (i: number) => {
     const o = flat[i];
     if (!o) return;
-    onChange(o.value);
+    if (valueProp === undefined) setInner(o.value);
+    onChange?.(o.value);
     setOpen(false);
   };
 
@@ -195,7 +203,7 @@ export default function Dropdown({
 
   const ring = open ? "shadow-[inset_0_0_0_1.5px_var(--fy-600)]" : isSet ? "shadow-[inset_0_0_0_1.5px_var(--fy-line)]" : "";
   const triggerCls = `inline-flex w-full items-center gap-2 text-left text-foreground disabled:cursor-not-allowed disabled:opacity-60 ${
-    variant === "pill" ? `${pillCls} ${ring}` : fieldCls
+    variant === "pill" ? `${pillCls} ${ring}` : variant === "inline" ? inlineCls : fieldCls
   }`;
 
   return (

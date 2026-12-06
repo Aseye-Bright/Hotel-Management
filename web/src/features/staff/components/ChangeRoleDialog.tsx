@@ -4,7 +4,7 @@ import { useActionState, useEffect } from "react";
 import Button from "@/features/shared/components/ui/Button";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
 import Modal from "@/features/shared/components/ui/Modal";
-import SelectField from "@/features/shared/components/ui/SelectField";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import { changeStaffRole } from "../api/actions";
 import { ROLE_OPTIONS, STAFF_ROLES } from "../lib/constants";
 import { staffName } from "../lib/name";
@@ -26,7 +26,7 @@ export default function ChangeRoleDialog({ member, onClose }: { member: StaffMem
           Choose what <b className="font-semibold text-foreground">{staffName(member)}</b> can do. Administrators also see billing, staff and settings.
         </p>
         {state?.message ? <FormAlert tone="error">{state.message}</FormAlert> : null}
-        <SelectField label="Role" name="role" defaultValue={current} options={ROLE_OPTIONS} error={state?.errors?.role} />
+        <Dropdown label="Role" showLabel variant="field" name="role" defaultValue={current} options={ROLE_OPTIONS} error={state?.errors?.role} />
         <div className="grid grid-cols-2 gap-2.5">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel

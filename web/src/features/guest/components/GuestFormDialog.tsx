@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useId } from "react";
+import { useActionState, useEffect } from "react";
 import Button from "@/features/shared/components/ui/Button";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import FormAlert from "@/features/shared/components/ui/FormAlert";
 import Modal from "@/features/shared/components/ui/Modal";
 import TextField from "@/features/shared/components/ui/TextField";
@@ -9,12 +10,8 @@ import { saveGuest } from "../api/actions";
 import { ID_TYPES, ID_TYPE_LABEL } from "../lib/constants";
 import type { Guest } from "../types";
 
-const inputCls =
-  "h-12 w-full rounded-xl border-[1.5px] border-border bg-muted px-3.5 text-[15px] text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--fy-600)] focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fy-600)_20%,transparent)] aria-[invalid=true]:border-[var(--fy-rose)]";
-
 export default function GuestFormDialog({ guest, onClose }: { guest?: Guest; onClose: () => void }) {
   const [state, action, pending] = useActionState(saveGuest, null);
-  const uid = useId();
   const v = state?.values;
   const err = state?.errors ?? {};
 
@@ -36,19 +33,7 @@ export default function GuestFormDialog({ guest, onClose }: { guest?: Guest; onC
         <TextField label="Email (optional)" name="email" type="email" autoComplete="off" defaultValue={v?.email ?? guest?.email ?? ""} error={err.email} />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="grid content-start gap-1.5">
-            <label htmlFor={`${uid}-idt`} className="text-[13.5px] font-medium text-muted-foreground">
-              ID type
-            </label>
-            <select id={`${uid}-idt`} name="idType" required defaultValue={v?.idType ?? guest?.idType ?? "NATIONAL_ID"} aria-invalid={err.idType ? true : undefined} className={inputCls}>
-              {ID_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {ID_TYPE_LABEL[t]}
-                </option>
-              ))}
-            </select>
-            {err.idType ? <p className="text-[13px] text-[var(--fy-rose)]">{err.idType}</p> : null}
-          </div>
+          <Dropdown label="ID type" showLabel variant="field" name="idType" defaultValue={v?.idType ?? guest?.idType ?? "NATIONAL_ID"} options={ID_TYPES.map((t) => ({ value: t, label: ID_TYPE_LABEL[t] }))} error={err.idType} />
           <TextField label="ID number" name="idNumber" autoComplete="off" required defaultValue={v?.idNumber ?? guest?.idNumber ?? ""} error={err.idNumber} />
         </div>
 

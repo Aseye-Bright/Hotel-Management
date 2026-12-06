@@ -4,11 +4,10 @@ import { useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import Dropdown from "@/features/shared/components/ui/Dropdown";
+import SearchPill from "@/features/shared/components/ui/SearchPill";
 import { buildQuery } from "@/features/shared/lib/search";
 import { ACTION_GROUPS, AUDIT_PATH, actionLabel } from "../lib/constants";
 import type { AuditAction, AuditFilters as Filters } from "../types";
-
-const field = "fy-focus h-11 min-w-0 flex-1 rounded-full border-0 bg-card px-4 text-[14.5px] text-foreground sm:max-w-[240px]";
 
 const ACTION_OPTIONS = [
   { options: [{ value: "", label: "All actions" }] },
@@ -39,8 +38,12 @@ export default function AuditFilters({ filters }: { filters: Filters }) {
         groups={ACTION_OPTIONS}
         className="min-w-0 flex-1 sm:max-w-[240px]"
       />
-      <input name="name" defaultValue={filters.name ?? ""} maxLength={80} placeholder="Person's name" aria-label="Person's name" className={field} />
-      <input name="email" defaultValue={filters.email ?? ""} maxLength={80} placeholder="Email" aria-label="Email" className={field} />
+      <SearchPill
+        fields={[
+          { name: "name", label: "Name", value: filters.name },
+          { name: "email", label: "Email", value: filters.email },
+        ]}
+      />
       <button type="submit" className="fy-primary fy-focus inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium">
         <Search className="h-4 w-4" aria-hidden="true" />
         Search

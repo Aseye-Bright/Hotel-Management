@@ -1,9 +1,10 @@
 // hm:shell-v1
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 import { searchFor } from "@/features/shared/constants/search";
 
 /** The template's top bar search: one box that searches whichever page you're on. Pages without search show nothing. */
@@ -12,6 +13,7 @@ export default function TopSearch() {
   const router = useRouter();
   const params = useSearchParams();
   const cfg = searchFor(pathname);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const urlQ = (cfg ? params.get(cfg.param) : null) ?? "";
   const rawBy = cfg?.by ? params.get(cfg.by.param) : null;
@@ -51,57 +53,56 @@ export default function TopSearch() {
   const placeholder = cfg.by?.options.find((o) => o.id === by)?.placeholder ?? cfg.placeholder;
 
   return (
-    <form role="search" onSubmit={submit} className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-[520px]">
-      {cfg.by ? (
-        <>
-          <label htmlFor="top-search-by" className="sr-only">
-            Search by
-          </label>
-          <select
-            id="top-search-by"
-            value={by}
-            onChange={(e) => {
-              setBy(e.target.value);
-              if (q.trim()) go(q, e.target.value);
-            }}
-            className="fy-focus h-11 flex-none rounded-full border-0 bg-card px-3 text-[14px] font-medium text-foreground sm:h-12 sm:px-4"
-          >
-            {cfg.by.options.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </>
-      ) : null}
-      <div className="relative min-w-0 flex-1">
-        <label htmlFor="top-search" className="sr-only">
-          {placeholder}
-        </label>
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-foreground" aria-hidden="true" />
-        <input
-          id="top-search"
-          type="search"
-          autoComplete="off"
-          value={q}
-          maxLength={cfg.maxLength}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={placeholder}
-          className="fy-focus h-11 w-full rounded-full border-0 bg-card pl-11 pr-10 text-[15px] text-foreground outline-none placeholder:text-[var(--fy-faint)] sm:h-12 sm:pl-12 [&::-webkit-search-cancel-button]:hidden"
-        />
-        {q ? (
-          <button
-            type="button"
-            aria-label="Clear search"
-            onClick={() => {
-              setQ("");
-              go("", by);
-            }}
-            className="fy-focus absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <form role="search" onSubmit={submit} className="flex min-w-0 flex-1 sm:max-w-[520px]">
+      <div className="flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full bg-card p-1 has-[input:focus-visible]:shadow-[0_0_0_3px_var(--card),0_0_0_5px_var(--fy-600)] sm:h-12">
+        {cfg.by ? (
+          <>
+            <Dropdown
+              variant="inline"
+              label="Search by"
+              heading="Search by"
+              value={by}
+              onChange={(v) => {
+                setBy(v);
+                if (q.trim()) go(q, v);
+                inputRef.current?.focus();
+              }}
+              options={cfg.by.options.map((o) => ({ value: o.id, label: o.label }))}
+              className="flex-none"
+            />
+            <span aria-hidden="true" className="h-5 w-px flex-none bg-border" />
+          </>
         ) : null}
+        <div className="relative h-full min-w-0 flex-1">
+          <label htmlFor="top-search" className="sr-only">
+            {placeholder}
+          </label>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-foreground" aria-hidden="true" />
+          <input
+            ref={inputRef}
+            id="top-search"
+            type="search"
+            autoComplete="off"
+            value={q}
+            maxLength={cfg.maxLength}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={placeholder}
+            className="h-full w-full rounded-full border-0 bg-transparent pl-10 pr-9 text-[15px] text-foreground outline-none placeholder:text-[var(--fy-faint)] [&::-webkit-search-cancel-button]:hidden"
+          />
+          {q ? (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                setQ("");
+                go("", by);
+              }}
+              className="fy-focus absolute right-0.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          ) : null}
+        </div>
       </div>
     </form>
   );
