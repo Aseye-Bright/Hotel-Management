@@ -11,7 +11,7 @@ import { ROOMS_PATH } from "../lib/constants";
 const link =
   "fy-focus rounded-full px-3.5 py-2 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground";
 
-export default async function PublicNav() {
+export default async function PublicNav({ themeToggle = true }: { themeToggle?: boolean } = {}) {
   const user = await getViewer();
   const role: Role = user?.role ?? "GUEST";
   const staff = role === "ADMIN" || role === "RECEPTIONIST";
@@ -44,7 +44,7 @@ export default async function PublicNav() {
       </nav>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
-        <ThemeToggle />
+        {themeToggle ? <ThemeToggle /> : null}
         {shellUser ? (
           <UserMenu user={shellUser} settingsHref={staff ? "/dashboard/settings" : "/portal/account"} />
         ) : (
