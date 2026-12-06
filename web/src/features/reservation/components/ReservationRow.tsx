@@ -9,7 +9,7 @@ import StatusBadge from "./StatusBadge";
 export default function ReservationRow({ r }: { r: Reservation }) {
   const label = `${r.guestName ?? "Guest"}, room ${r.roomNumber ?? ""}`;
   return (
-    <li className="grid gap-3 py-3.5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-5">
+    <li className="grid grid-cols-1 gap-3 py-3.5 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-5">
       <Link href={r.id ? `${RES_PATH}/${r.id}` : RES_PATH} className="fy-focus -m-1 min-w-0 rounded-xl p-1 hover:bg-muted/60">
         <p className="truncate font-medium">{r.guestName || "Guest"}</p>
         <p className="truncate text-[13px] text-muted-foreground">
@@ -29,8 +29,8 @@ export default function ReservationRow({ r }: { r: Reservation }) {
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:justify-center">
-        <div className="flex items-center gap-2.5 md:flex-col md:items-end md:gap-1">
+      <div className="flex flex-col gap-3 md:items-end md:justify-center">
+        <div className="flex w-full items-center justify-between gap-2.5 md:w-auto md:flex-col md:items-end md:justify-start md:gap-1">
           <StatusBadge status={r.status} />
           <span className="text-[15px] font-semibold">{formatMoney(r.totalAmount)}</span>
         </div>

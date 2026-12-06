@@ -27,6 +27,10 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
   const text = (v: number) => (metric === "revenue" ? formatMoney(v) : formatPercent(v));
   const dense = series.length > 14;
   const step = Math.ceil(series.length / 7) || 1;
+  // Phones only: with 30 or 12 bars, each fill is a slim bar centered in its column so neighbours don't touch.
+  // From the tablet width up the bars fill their columns exactly as before.
+  const slim = series.length > 14 ? "w-[6px]" : series.length > 7 ? "w-[14px]" : "";
+  const barBox = slim ? `inset-y-0 left-0 right-0 mx-auto ${slim} sm:inset-0 sm:mx-0 sm:w-auto` : "inset-0";
 
   useLayoutEffect(() => {
     const place = () => {
@@ -97,7 +101,7 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
                     initial={{ y: "101%" }}
                     animate={{ y: "0%" }}
                     transition={{ duration: 1, ease: E_P4, delay: 0.55 + Math.min(i, 14) * 0.05 }}
-                    className={`absolute inset-0 rounded-[inherit] transition-[filter] hover:brightness-110 ${
+                    className={`absolute rounded-[inherit] transition-[filter] hover:brightness-110 ${barBox} ${
                       v <= 0 ? "fy-hatch" : idx === i ? "bg-[var(--fy-strong)]" : "bg-[var(--fy-700)]"
                     }`}
                   />

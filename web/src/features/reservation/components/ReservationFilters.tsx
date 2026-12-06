@@ -17,7 +17,20 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
 const summary = (from?: string, to?: string) => (from && to ? `${short(from)} \u2013 ${short(to)}` : from ? `From ${short(from)}` : to ? `Until ${short(to)}` : "Dates");
 
 /** One button that opens a small card with the From and To dates. */
-function DatesMenu({ from, to, onChange }: { from?: string; to?: string; onChange: (next: { from?: string; to?: string }) => void }) {
+function DatesMenu({
+  from,
+  to,
+  onChange,
+  compact = false,
+  className = "ml-auto",
+}: {
+  from?: string;
+  to?: string;
+  onChange: (next: { from?: string; to?: string }) => void;
+  /** Phones: just the calendar icon. */
+  compact?: boolean;
+  className?: string;
+}) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -46,19 +59,19 @@ function DatesMenu({ from, to, onChange }: { from?: string; to?: string; onChang
   }, [open]);
 
   return (
-    <div ref={wrap} className="relative ml-auto">
+    <div ref={wrap} className={`relative ${className}`} style={compact ? { flex: "none" } : undefined}>
       <button
         ref={btn}
         type="button"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((o) => !o)}
-        className={`fy-focus inline-flex h-[50px] items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors ${
+        className={`fy-focus inline-flex items-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors ${compact ? "h-12 w-12 justify-center" : "h-[50px] px-5"} ${
           active ? "bg-[var(--fy-soft)] text-foreground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "fy-ghost"
         }`}
       >
         <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
-        {summary(from, to)}
+        {compact ? <span className="sr-only">{summary(from, to)}</span> : summary(from, to)}
       </button>
       {open ? (
         <div id={panelId} role="group" aria-label="Filter by dates" className="absolute right-0 top-[calc(100%+8px)] z-30 grid w-[min(92vw,300px)] gap-3 rounded-[20px] bg-card p-4 shadow-[var(--fy-shadow)]">
@@ -89,6 +102,14 @@ function DatesMenu({ from, to, onChange }: { from?: string; to?: string; onChang
   );
 }
 
+/** Phones: the dates are only an icon, set beside New reservation in the page header. */
+export function ReservationDatesIcon({ filters }: { filters: ResFilters }) {
+  const router = useRouter();
+  const [, start] = useTransition();
+  const go = (next: Partial<ResFilters>) => start(() => router.replace(`${RES_PATH}${toQuery({ ...filters, page: 1, ...next })}`));
+  return <DatesMenu from={filters.from} to={filters.to} onChange={go} compact className="sm:hidden" />;
+}
+
 /** Guest-name search lives in the top bar (TopSearch); this holds the status bar and the dates. */
 export default function ReservationFilters({ filters }: { filters: ResFilters }) {
   const router = useRouter();
@@ -97,10 +118,10 @@ export default function ReservationFilters({ filters }: { filters: ResFilters })
   const scoped = filters.guestId || filters.roomId;
 
   return (
-    <div className={`mb-4 grid gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
+    <div className={`mb-4 grid grid-cols-1 gap-3 transition-opacity ${pending ? "opacity-70" : ""}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <Seg id="res-status" label="Reservation status" options={STATUS_OPTIONS} value={filters.status ?? "ALL"} onChange={(v) => go({ status: v === "ALL" ? undefined : v })} />
-        <DatesMenu from={filters.from} to={filters.to} onChange={go} />
+        <DatesMenu from={filters.from} to={filters.to} onChange={go} className="ml-auto hidden sm:block" />
       </div>
 
       {scoped ? (

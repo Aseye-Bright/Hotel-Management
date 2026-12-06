@@ -22,10 +22,10 @@ export default function ReservationActions({ id, status, label, compact = false 
   };
 
   const size = compact ? "h-10 px-4 text-[14px]" : "h-12 px-6 text-[15px]";
-  const base = `fy-focus inline-flex ${size} items-center justify-center whitespace-nowrap rounded-full font-medium disabled:cursor-not-allowed disabled:opacity-60`;
+  const base = `fy-focus inline-flex ${size} ${compact ? "flex-1 md:flex-initial" : ""} items-center justify-center whitespace-nowrap rounded-full font-medium disabled:cursor-not-allowed disabled:opacity-60`;
 
   return (
-    <div className={`flex flex-col gap-1.5 ${compact ? "items-end" : "items-stretch sm:items-end"}`}>
+    <div className={`flex flex-col gap-1.5 ${compact ? "items-stretch md:items-end" : "items-stretch sm:items-end"}`}>
       <div className="flex gap-2">
         {status === "CONFIRMED" ? (
           <>

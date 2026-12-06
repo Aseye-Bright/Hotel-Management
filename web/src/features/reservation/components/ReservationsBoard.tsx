@@ -8,7 +8,7 @@ import ViewHead from "@/features/shared/components/ui/ViewHead";
 import type { Reservation, ResFilters } from "../types";
 import NewReservationDialog from "./NewReservationDialog";
 import Pagination from "./Pagination";
-import ReservationFilters from "./ReservationFilters";
+import ReservationFilters, { ReservationDatesIcon } from "./ReservationFilters";
 import ReservationRow from "./ReservationRow";
 
 export default function ReservationsBoard({
@@ -34,6 +34,7 @@ export default function ReservationsBoard({
           <Plus className="h-5 w-5" aria-hidden="true" />
           New reservation
         </Button>
+        <ReservationDatesIcon filters={filters} />
       </ViewHead>
 
       <ReservationFilters filters={filters} />
