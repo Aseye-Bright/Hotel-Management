@@ -54,7 +54,7 @@ function DatesMenu({ from, to, onChange }: { from?: string; to?: string; onChang
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((o) => !o)}
         className={`fy-focus inline-flex h-[50px] items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-colors ${
-          active ? "bg-[var(--fy-soft)] text-foreground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "bg-card text-muted-foreground shadow-[var(--fy-shadow)] hover:text-foreground"
+          active ? "bg-[var(--fy-soft)] text-foreground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "fy-ghost"
         }`}
       >
         <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
