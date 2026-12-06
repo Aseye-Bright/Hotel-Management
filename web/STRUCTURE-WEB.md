@@ -11,6 +11,8 @@ web/
 ├── src
 │   ├── app
 │   │   ├── (auth)
+│   │   │   ├── confirm-email
+│   │   │   │   └── page.tsx
 │   │   │   ├── forgot-password
 │   │   │   │   └── page.tsx
 │   │   │   ├── login
@@ -22,12 +24,32 @@ web/
 │   │   │   ├── verify-email
 │   │   │   │   └── page.tsx
 │   │   │   └── layout.tsx
+│   │   ├── (public)
+│   │   │   ├── portal
+│   │   │   │   ├── account
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── book
+│   │   │   │   │   └── [roomId]
+│   │   │   │   ├── profile
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── trips
+│   │   │   │   │   └── [id]
+│   │   │   │   └── page.tsx
+│   │   │   ├── rooms
+│   │   │   │   ├── [id]
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── layout.tsx
+│   │   │   ├── loading.tsx
+│   │   │   └── page.tsx
 │   │   ├── (staff)
 │   │   │   └── dashboard
 │   │   │       ├── audit
 │   │   │       │   └── page.tsx
 │   │   │       ├── billing
 │   │   │       │   ├── [id]
+│   │   │       │   └── page.tsx
+│   │   │       ├── calendar
 │   │   │       │   └── page.tsx
 │   │   │       ├── export
 │   │   │       │   └── route.ts
@@ -53,7 +75,7 @@ web/
 │   │   ├── favicon.ico
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   ├── page.tsx
+│   │   ├── not-found.tsx
 │   │   ├── robots.ts
 │   │   └── sitemap.ts
 │   ├── features
@@ -61,6 +83,7 @@ web/
 │   │   │   ├── api
 │   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── AuditDetails.tsx
 │   │   │   │   └── AuditFilters.tsx
 │   │   │   ├── hooks
 │   │   │   ├── lib
@@ -73,6 +96,7 @@ web/
 │   │   ├── auth
 │   │   │   ├── api
 │   │   │   │   ├── actions.ts
+│   │   │   │   ├── confirm.ts
 │   │   │   │   └── verify.ts
 │   │   │   ├── components
 │   │   │   │   ├── AuthFallback.tsx
@@ -95,6 +119,7 @@ web/
 │   │   │   ├── types
 │   │   │   │   └── index.ts
 │   │   │   └── views
+│   │   │       ├── ConfirmEmailView.tsx
 │   │   │       ├── ForgotPasswordView.tsx
 │   │   │       ├── LoginView.tsx
 │   │   │       ├── RegisterView.tsx
@@ -117,6 +142,37 @@ web/
 │   │   │   └── views
 │   │   │       ├── InvoiceDetailView.tsx
 │   │   │       └── InvoicesView.tsx
+│   │   ├── calendar
+│   │   │   ├── api
+│   │   │   │   └── queries.ts
+│   │   │   ├── components
+│   │   │   │   └── CalendarGrid.tsx
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── month.ts
+│   │   │   ├── types
+│   │   │   │   └── index.ts
+│   │   │   └── views
+│   │   │       └── CalendarView.tsx
+│   │   ├── catalog
+│   │   │   ├── api
+│   │   │   │   ├── queries.ts
+│   │   │   │   └── viewer.ts
+│   │   │   ├── components
+│   │   │   │   ├── PublicFooter.tsx
+│   │   │   │   ├── PublicGallery.tsx
+│   │   │   │   ├── PublicNav.tsx
+│   │   │   │   ├── PublicRoomCard.tsx
+│   │   │   │   └── StaySearch.tsx
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   └── filters.ts
+│   │   │   ├── types
+│   │   │   │   └── index.ts
+│   │   │   └── views
+│   │   │       ├── HomeView.tsx
+│   │   │       ├── RoomPublicView.tsx
+│   │   │       └── RoomsBrowseView.tsx
 │   │   ├── dashboard
 │   │   │   ├── api
 │   │   │   │   └── queries.ts
@@ -186,10 +242,36 @@ web/
 │   │   │       └── PaymentsView.tsx
 │   │   ├── portal
 │   │   │   ├── api
+│   │   │   │   ├── actions.ts
+│   │   │   │   ├── profile-actions.ts
+│   │   │   │   ├── profile.ts
+│   │   │   │   └── queries.ts
 │   │   │   ├── components
+│   │   │   │   ├── BookingForm.tsx
+│   │   │   │   ├── BookPanel.tsx
+│   │   │   │   ├── CancelTrip.tsx
+│   │   │   │   ├── PaymentInstructions.tsx
+│   │   │   │   ├── PaymentList.tsx
+│   │   │   │   ├── PayStatusBadge.tsx
+│   │   │   │   ├── ProfileForm.tsx
+│   │   │   │   ├── SubmitPaymentForm.tsx
+│   │   │   │   ├── TripCard.tsx
+│   │   │   │   └── TripStatusBadge.tsx
 │   │   │   ├── hooks
+│   │   │   ├── lib
+│   │   │   │   ├── constants.ts
+│   │   │   │   ├── format.ts
+│   │   │   │   ├── guard.ts
+│   │   │   │   └── profile.ts
 │   │   │   ├── types
+│   │   │   │   ├── index.ts
+│   │   │   │   └── profile.ts
 │   │   │   └── views
+│   │   │       ├── AccountPageView.tsx
+│   │   │       ├── BookView.tsx
+│   │   │       ├── ProfileView.tsx
+│   │   │       ├── TripDetailView.tsx
+│   │   │       └── TripsView.tsx
 │   │   ├── reservation
 │   │   │   ├── api
 │   │   │   │   ├── actions.ts
@@ -289,6 +371,7 @@ web/
 │   │   │   │       ├── Magnetic.tsx
 │   │   │   │       ├── Modal.tsx
 │   │   │   │       ├── PageLinks.tsx
+│   │   │   │       ├── PageSkeleton.tsx
 │   │   │   │       ├── RiseTitle.tsx
 │   │   │   │       ├── Seg.tsx
 │   │   │   │       ├── SelectField.tsx
@@ -331,14 +414,18 @@ web/
 │   │   └── user
 │   │       ├── api
 │   │       │   ├── actions.ts
+│   │       │   ├── email-actions.ts
 │   │       │   └── queries.ts
 │   │       ├── components
 │   │       │   ├── DeleteAccountCard.tsx
-│   │       │   └── PasswordCard.tsx
+│   │       │   ├── EmailCard.tsx
+│   │       │   ├── PasswordCard.tsx
+│   │       │   └── ResendVerification.tsx
 │   │       ├── hooks
 │   │       ├── lib
 │   │       │   └── constants.ts
 │   │       ├── types
+│   │       │   ├── email.ts
 │   │       │   └── index.ts
 │   │       └── views
 │   │           └── AccountView.tsx
