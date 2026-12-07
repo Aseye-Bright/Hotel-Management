@@ -2,7 +2,7 @@
  * Landing page styles. Adapted from the free "Glim" lighting store template by 8B (MIT, https://8b.com/templates/glim/).
  * Everything is scoped under .lp so it cannot touch the nav, the dashboard or Tailwind.
  * Palette: change the six --color-* values below. --color-4 is "the light" (glows, strips, bars, hover fill).
- * To match the app's green instead of gold, set --color-4: var(--fy-400);
+ * --color-4 follows the app accent (--fy-a in globals.css).
  */
 @layer lp-tokens, lp-base, lp-atoms, lp-layout, lp-sections, lp-scenes;
 
@@ -10,10 +10,10 @@
   --color-1: #e9ebe9; /* page background */
   --color-2: #131a15; /* text, hairlines, dark sections */
   --color-3: #ffffff; /* white bands, text on dark */
-  --color-4: #e3b341; /* the light: warm gold */
+  --color-4: var(--fy-400); /* the light: your app green (--fy-a in globals.css) */
   --color-5: #566059; /* notes, prices, unlit steps */
   --color-6: #a3aaa5; /* body text on dark */
-  --font-1: var(--font-geist, "Arial"), "Arial", "Helvetica", sans-serif;
+  --font-1: var(--font-jakarta, "Arial"), "Arial", "Helvetica", sans-serif;
   --space-1: 84px; /* height of the fixed nav, so held sections sit below it */
   --space-2: clamp(20px, 3.4vw, 52px);
   flex: 1 0 auto;
@@ -355,7 +355,7 @@
 .lp #footer .ft-cols{ display: grid; grid-template-columns: 34fr 38fr 28fr; gap: 28px var(--space-2); color: var(--color-6); }
 .lp #footer .ft-cols ul,.lp #footer .ft-reach{ display: grid; gap: 6px; justify-items: start; }
 .lp #footer .ft-cols h2{ color: var(--color-3); margin-bottom: 12px; }
-.lp #footer .ft-mark{ margin-top: clamp(48px, 10vh, 110px); font-family: var(--font-1); font-size: min(46vw, calc((100vw - 2 * var(--space-2)) / (var(--len) * 0.46))); font-weight: 700; line-height: 0.78; letter-spacing: -0.045em; text-transform: none; font-style: normal; white-space: nowrap; pointer-events: none; color: color-mix(in oklab, var(--color-4) calc(var(--sign, 1) * 100%), var(--color-6)); }
+.lp #footer .ft-mark{ margin-top: clamp(48px, 10vh, 110px); font-family: var(--font-1); font-size: min(46vw, calc((100vw - 2 * var(--space-2)) / (var(--len) * 0.56))); font-weight: 700; line-height: 0.78; letter-spacing: -0.045em; text-transform: none; font-style: normal; white-space: nowrap; pointer-events: none; color: color-mix(in oklab, var(--color-4) calc(var(--sign, 1) * 100%), var(--color-6)); }
 .lp #footer .ft-meta{ margin-top: 32px; padding-top: 18px; border-top: 1px solid color-mix(in oklab, var(--color-6) 40%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--color-6); }
 @media (max-width: 899px){.lp #footer .ft-cols{ grid-template-columns: 1fr; }}}
 @layer lp-scenes{.lp[data-8b-live]{ --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
@@ -428,3 +428,21 @@
 .lp[data-8b-live] #thursdays .th-line--b{ animation-name: thursdays-span-th-line-translate-2-m; }}}
 @layer lp-scenes{.lp[data-8b-live] #footer .ft-mark{ view-timeline: --footer-t1 block; view-timeline-inset: 0; animation-name: footer-p-ft-mark---sign; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; --sign: var(--footer-sign); transform-origin: 0 50%; scale: calc(0.869 + 0.131 * var(--footer-sign)) 1; -webkit-text-stroke: calc(0.1em * max(0, 1 - var(--footer-sign) / 0.4)) var(--color-2); }
 .lp[data-8b-live] #footer{ overflow-x: clip; overflow-y: clip; }}
+
+/* LANDING-V2: rounded photos + a nav that melts into the first screen */
+.lp { --lp-radius: clamp(18px, 2vw, 28px); } /* photo corner radius: change this one value */
+.lp #opening .op-night__media img,
+.lp #plans .pl-media img,
+.lp #collection .cl-shot__stick,
+.lp #repairs .rp-frame { border-radius: var(--lp-radius); }
+.lp #rooms .rm-room__media,
+.lp #try .tr-media { border-radius: var(--lp-radius) var(--lp-radius) 0 0; }
+
+.ln > div > header { transition: background-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease; }
+.ln[data-top="false"] > div > header { box-shadow: 0 10px 28px -14px rgb(19 26 21 / 0.35); }
+.ln[data-top="true"] > div > header { background-color: transparent; color: #fff; }
+.ln[data-top="true"] > div > header nav a { color: rgb(255 255 255 / 0.82); }
+.ln[data-top="true"] > div > header nav a:hover { background-color: rgb(255 255 255 / 0.14); color: #fff; }
+.ln[data-top="true"] > div > header a[href="/"] svg { color: var(--fy-400); }
+.ln[data-top="true"] > div > header .fy-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); }
+.ln[data-top="true"] > div > header .fy-ghost:hover { background: rgb(255 255 255 / 0.14); }

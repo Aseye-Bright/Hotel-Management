@@ -6,7 +6,6 @@
  */
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { Geist } from "next/font/google";
 import { siteConfig } from "@/features/shared/lib/site";
 import { ROOMS_PATH } from "../lib/constants";
 import {
@@ -31,8 +30,6 @@ import EnquiryForm from "../landing/EnquiryForm";
 import ForceLight from "../landing/ForceLight";
 import LandingMotion from "../landing/LandingMotion";
 import "../landing/landing.css";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 /** Sets the scroll-motion gate before first paint (only when the browser supports scroll-driven animation and motion is allowed). */
 const GATE = `(function(){var r=document.currentScript&&document.currentScript.parentElement;if(r&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&CSS.supports("animation-timeline: view()"))r.setAttribute("data-8b-live","")})()`;
@@ -59,7 +56,7 @@ export default function HomeView() {
   const wordmark = `${name}.`;
 
   return (
-    <div className={`lp ${geist.variable}`} suppressHydrationWarning>
+    <div className="lp" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: GATE }} />
       <ForceLight />
       <LandingMotion />
@@ -357,7 +354,7 @@ export default function HomeView() {
         <p className="ft-mark" style={{ "--len": wordmark.length } as CSSProperties} aria-hidden="true">{wordmark}</p>
         <div className="ft-meta m-text-3">
           <span>
-            &copy; {new Date().getFullYear()} {name} · Design: <a href="https://8b.com/" style={{ color: "inherit" }}>8B</a>
+            &copy; 2026 {name} · Design: <a href="https://8b.com/" style={{ color: "inherit" }}>8B</a>
           </span>
           <a className="m-link-2" href="#opening">Back to the top ↑</a>
         </div>
