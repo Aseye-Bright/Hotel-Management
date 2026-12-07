@@ -3,6 +3,8 @@
 ```
 web/
 ├── public
+│   ├── landing
+│   │   └── README.txt
 │   ├── file.svg
 │   ├── globe.svg
 │   ├── next.svg
@@ -24,6 +26,9 @@ web/
 │   │   │   ├── verify-email
 │   │   │   │   └── page.tsx
 │   │   │   └── layout.tsx
+│   │   ├── (landing)
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
 │   │   ├── (public)
 │   │   │   ├── portal
 │   │   │   │   ├── account
@@ -40,8 +45,7 @@ web/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   └── page.tsx
 │   │   │   ├── layout.tsx
-│   │   │   ├── loading.tsx
-│   │   │   └── page.tsx
+│   │   │   └── loading.tsx
 │   │   ├── (staff)
 │   │   │   └── dashboard
 │   │   │       ├── audit
@@ -165,6 +169,14 @@ web/
 │   │   │   │   ├── PublicNav.tsx
 │   │   │   │   ├── PublicRoomCard.tsx
 │   │   │   │   └── StaySearch.tsx
+│   │   │   ├── landing
+│   │   │   │   ├── content.ts
+│   │   │   │   ├── EnquiryForm.tsx
+│   │   │   │   ├── ForceLight.tsx
+│   │   │   │   ├── images.ts
+│   │   │   │   ├── landing.css
+│   │   │   │   ├── LandingMotion.tsx
+│   │   │   │   └── LandingNav.tsx
 │   │   │   ├── lib
 │   │   │   │   ├── constants.ts
 │   │   │   │   └── filters.ts
@@ -393,6 +405,7 @@ web/
 │   │   │   │   ├── format.ts
 │   │   │   │   ├── money.ts
 │   │   │   │   ├── motion.ts
+│   │   │   │   ├── scroll-lock.ts
 │   │   │   │   ├── search.ts
 │   │   │   │   └── site.ts
 │   │   │   ├── providers

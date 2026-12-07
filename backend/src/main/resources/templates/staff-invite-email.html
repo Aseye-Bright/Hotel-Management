@@ -1,35 +1,46 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>You have been added to the team</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>You have been added to the team</title>
 </head>
-<body style="margin:0;padding:24px;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;color:#1f2933;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-    <tr>
-        <td align="center">
-            <table role="presentation" width="560" cellspacing="0" cellpadding="0"
-                   style="max-width:560px;background:#ffffff;border-radius:8px;padding:32px;">
-                <tr>
-                    <td>
-                        <h2 style="margin:0 0 16px;">Welcome to <span th:text="${appName}">Hotel Management</span></h2>
-                        <p>Hi <span th:text="${greetingName}">there</span>,</p>
-                        <p>An administrator has added you as <strong th:text="${role}">receptionist</strong>.
-                           Set your password to start using your account.</p>
-                        <p style="margin:24px 0;">
-                            <a th:href="${link}"
-                               style="background:#1f6feb;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:6px;display:inline-block;">
-                                Set your password</a>
-                        </p>
-                        <p style="font-size:13px;color:#52606d;">If the button does not work or the link has expired,
-                           ask your administrator to send a new invite. If you were not expecting this email, you can ignore it.</p>
-                        <p style="font-size:12px;color:#9aa5b1;">&copy; <span th:text="${currentYear}">2026</span>
-                           <span th:text="${appName}">Hotel Management</span></p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
+<body style="margin:0;padding:0;background-color:#e9ebe9;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">You have been added to the team. Set your password to get started.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e9ebe9" style="background-color:#e9ebe9;">
+  <tr>
+    <td align="center" style="padding:32px 16px;font-family:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+        <tr>
+          <td style="padding:0 4px 18px 4px;font-size:18px;font-weight:700;letter-spacing:-0.01em;color:#131a15;">
+            <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background-color:#1d7347;margin-right:8px;"></span><span th:text="${appName}">App name</span>
+          </td>
+        </tr>
+        <tr>
+          <td bgcolor="#fdfdfc" style="background-color:#fdfdfc;border:1px solid #e3e7e4;border-radius:22px;padding:32px;color:#3c433e;font-size:15px;line-height:1.6;">
+            <h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-0.02em;color:#131a15;">Welcome to <span th:text="${appName}">App name</span></h1>
+<p style="margin:0 0 12px 0;">Hi <span th:text="${greetingName}" style="color:#131a15;font-weight:600;">there</span>,</p>
+<p style="margin:0 0 0px 0;">An administrator has added you as <strong th:text="${role}" style="color:#131a15;">receptionist</strong>. Set your password to start using your account.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0;">
+  <tr><td bgcolor="#1d7347" style="background-color:#1d7347;border-radius:999px;">
+    <a th:href="${link}" style="display:inline-block;padding:14px 28px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px;">Set your password</a>
+  </td></tr>
+</table>
+<p style="margin:0 0 20px 0;font-size:12px;line-height:1.5;color:#646d67;">Button not working? Paste this link into your browser:<br /><a th:href="${link}" th:text="${link}" style="color:#1d7347;word-break:break-all;">link</a></p>
+<hr style="border:0;border-top:1px solid #e3e7e4;margin:0 0 20px 0;" />
+<p style="margin:0 0 0px 0;font-size:13px;color:#646d67;">If the button does not work or the link has expired, ask your administrator to send a new invite. If you were not expecting this email, you can ignore it.</p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:20px 8px 0 8px;font-size:12px;line-height:1.5;color:#646d67;">
+            &copy; <span th:text="${currentYear}">2026</span> <span th:text="${appName}">App name</span> &middot; This is an automated message
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
 </table>
 </body>
 </html>
