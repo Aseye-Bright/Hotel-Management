@@ -26,8 +26,8 @@ export default async function PublicNav({ themeToggle = true }: { themeToggle?: 
     : null;
 
   return (
-    <header className="relative z-30 flex items-center gap-2 rounded-[22px] bg-muted p-2.5 sm:gap-3 sm:rounded-[26px] sm:px-4 sm:py-3">
-      <Link href="/" className="fy-focus flex items-center gap-2.5 rounded-full pr-2">
+    <header className="relative z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-[22px] bg-muted p-2.5 sm:flex sm:gap-3 sm:rounded-[26px] sm:px-4 sm:py-3">
+      <Link href="/" className="fy-focus flex items-center gap-2.5 justify-self-start rounded-full pr-2">
         <Logo className="h-9 w-9 flex-none text-[var(--fy-mark)]" />
         <span className="hidden truncate text-[17px] font-semibold tracking-[-0.02em] sm:inline">{siteConfig.name}</span>
       </Link>

@@ -456,3 +456,10 @@
 .lp #contact .ct-dd { border-bottom: 1px solid var(--color-2); }
 .lp #contact .ct-dd button[role="combobox"] { height: 44px; padding-left: 0; padding-right: 0; border-radius: 0; background: transparent; font-size: 17px; }
 .lp #contact .ct-dd button[role="combobox"]:hover { background: transparent; }
+
+/* LANDING-V4: phones: first screen headline, button and photo centered */
+@media (max-width: 899px) {
+  .lp #opening .op-night__title { justify-self: center; text-align: center; }
+  .lp #opening .op-night__cta { text-align: center; }
+  .lp #opening .op-night__media { margin-left: auto; margin-right: auto; }
+}
