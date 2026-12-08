@@ -19,7 +19,7 @@ import type { PublicFilters } from "../types";
  */
 
 const pill = "fy-focus inline-flex h-11 w-full items-center gap-2 rounded-full border-0 bg-muted pl-4 pr-3 text-left text-[14.5px] text-foreground";
-const field = "fy-focus h-11 w-full rounded-xl border-[1.5px] border-border bg-muted px-3 text-[14.5px] text-foreground";
+const field = "fy-focus h-11 w-full min-w-0 rounded-xl border-[1.5px] border-border bg-muted px-3 text-[14.5px] text-foreground";
 const smallLabel = "mb-1.5 block px-1 text-[12.5px] font-medium text-muted-foreground";
 const apply = "fy-primary fy-focus inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium disabled:opacity-50";
 const linkBtn = "fy-focus rounded-full px-2 py-1 text-[13.5px] font-medium text-muted-foreground hover:text-foreground";
@@ -95,7 +95,7 @@ function DatesPanel({ filters, go, close }: { filters: PublicFilters; go: Go; cl
 
   return (
     <div className="grid gap-3">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="rf-in" className={smallLabel}>
             Check-in
