@@ -8,7 +8,7 @@ import { siteConfig } from "@/features/shared/lib/site";
 export default function AuthShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+      <main className="grid min-h-dvh grid-cols-1 lg:grid-cols-[1.05fr_1fr]">
         <aside className="fy-swirl hidden flex-col justify-between p-12 lg:flex">
           <div className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em]">
             <Logo className="h-8 w-8" />
@@ -25,8 +25,8 @@ export default function AuthShell({ children }: { children: ReactNode }) {
           <p className="text-[13px] opacity-60">&copy; {siteConfig.name}</p>
         </aside>
 
-        <section className="grid place-items-center px-5 py-10 sm:px-8">
-          <div className="grid w-full max-w-[420px] gap-6">
+        <section className="grid min-w-0 grid-cols-1 place-items-center px-4 py-10 sm:px-8">
+          <div className="grid w-full min-w-0 max-w-[420px] grid-cols-1 gap-6">
             <div className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--fy-text)] lg:hidden">
               <Logo className="h-8 w-8" />
               {siteConfig.name}
@@ -35,7 +35,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[22px] bg-card p-6 shadow-[var(--fy-shadow)] sm:p-8"
+              className="min-w-0 rounded-[22px] bg-card p-5 shadow-[var(--fy-shadow)] sm:p-8"
             >
               {children}
             </motion.div>

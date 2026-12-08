@@ -52,16 +52,16 @@ export default function GoogleButton({ next }: { next?: string }) {
       size: "large",
       shape: "pill",
       text: "continue_with",
-      width: 340,
+      width: Math.max(200, Math.min(400, Math.round(holder.current.clientWidth) || 340)),
     });
   }, [ready, clientId]);
 
   if (!clientId) return null;
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" onReady={() => setReady(true)} />
-      <div ref={holder} className="flex min-h-[44px] justify-center" />
+      <div ref={holder} className="flex min-h-[44px] min-w-0 justify-center overflow-hidden" />
       {error ? <FormAlert tone="error">{error}</FormAlert> : null}
       <div className="flex items-center gap-3 text-[12.5px] text-[var(--fy-faint)]">
         <span className="h-px flex-1 bg-border" />
