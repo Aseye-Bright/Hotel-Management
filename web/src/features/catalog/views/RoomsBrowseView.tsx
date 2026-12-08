@@ -4,6 +4,7 @@ import PageLinks from "@/features/shared/components/ui/PageLinks";
 import ViewHead from "@/features/shared/components/ui/ViewHead";
 import type { Search } from "@/features/shared/lib/search";
 import { fetchPublicRooms } from "../api/queries";
+import BackToTop from "../components/BackToTop";
 import PublicRoomCard from "../components/PublicRoomCard";
 import RoomsFilterBar from "../components/RoomsFilterBar";
 import { ROOMS_PATH } from "../lib/constants";
@@ -57,6 +58,7 @@ export default async function RoomsBrowseView({ searchParams }: { searchParams: 
         </ul>
       )}
       <PageLinks page={res.data.pageNumber ?? filters.page} total={res.data.totalPages ?? 1} href={(page) => `${ROOMS_PATH}${toQuery({ ...filters, page })}`} />
+      <BackToTop />
     </div>
   );
 }

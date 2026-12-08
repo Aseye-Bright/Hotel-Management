@@ -9,8 +9,8 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-/** Sets the saved (or system) theme before first paint so there is no flash. Dark = class "fy-dark" on <html>. */
-const THEME_SCRIPT = `try{var t=localStorage.getItem("hm-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("fy-dark")}catch(e){}`;
+/** Sets the saved (or system) theme before first paint so there is no flash. Dark = class "fy-dark" on <html>. The landing page ("/") is light only, so it is skipped. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem("hm-theme");if(location.pathname!=="/"&&(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)))document.documentElement.classList.add("fy-dark")}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

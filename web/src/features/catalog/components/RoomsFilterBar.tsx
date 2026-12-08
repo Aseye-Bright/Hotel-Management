@@ -1,6 +1,7 @@
 "use client";
+// hm:rooms-filterbar-v2
 
-import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { BedDouble, CalendarDays, ChevronDown, Users, Wallet, X, type LucideIcon } from "lucide-react";
 import Dropdown from "@/features/shared/components/ui/Dropdown";
@@ -10,13 +11,14 @@ import { fmtDay, toQuery, todayIso } from "../lib/filters";
 import type { PublicFilters } from "../types";
 
 /**
- * The public rooms filter bar: one row of pills that stays in view while you scroll.
+ * The public rooms filter bar, styled like the staff rooms page: one card, four pills.
+ * Phones: a 2x2 grid. Desktop: one row where the pills share the full width; the Clear button joins that row
+ * only while a filter is active, and the pills shrink to make room for it.
  * Guests and room type use the app Dropdown and apply the moment you pick. Dates and price open a small popover
- * with an Apply button. Everything lives in the URL (same params as before), so every search is still shareable.
+ * right under their own pill, with an Apply button. Everything lives in the URL, so every search is shareable.
  */
 
-const POP_W = 340;
-const pill = "fy-focus inline-flex h-11 w-full items-center gap-2 rounded-full border-0 bg-card pl-4 pr-3 text-left text-[14.5px] text-foreground";
+const pill = "fy-focus inline-flex h-11 w-full items-center gap-2 rounded-full border-0 bg-muted pl-4 pr-3 text-left text-[14.5px] text-foreground";
 const field = "fy-focus h-11 w-full rounded-xl border-[1.5px] border-border bg-muted px-3 text-[14.5px] text-foreground";
 const smallLabel = "mb-1.5 block px-1 text-[12.5px] font-medium text-muted-foreground";
 const apply = "fy-primary fy-focus inline-flex h-10 items-center rounded-full px-5 text-[14px] font-medium disabled:opacity-50";
@@ -29,6 +31,7 @@ function Pop({
   icon: Icon,
   text,
   set,
+  align = "left",
   className = "",
   children,
 }: {
@@ -36,11 +39,12 @@ function Pop({
   icon: LucideIcon;
   text: string;
   set: boolean;
+  /** Which edge of the pill the panel lines up with. Use "right" for pills at the right edge of the bar. */
+  align?: "left" | "right";
   className?: string;
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const [left, setLeft] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,21 +63,11 @@ function Pop({
     };
   }, [open]);
 
-  const toggle = () => {
-    if (!open) {
-      // The panel is anchored to the whole bar (the sticky wrapper), then slid under its own pill.
-      const el = ref.current;
-      const bar = el?.offsetParent as HTMLElement | null;
-      if (el && bar) setLeft(Math.max(0, Math.min(el.offsetLeft, bar.clientWidth - POP_W)));
-    }
-    setOpen((o) => !o);
-  };
-
   const ring = open ? "shadow-[inset_0_0_0_1.5px_var(--fy-600)]" : set ? "shadow-[inset_0_0_0_1.5px_var(--fy-line)]" : "";
 
   return (
-    <div ref={ref} className={className}>
-      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={toggle} className={`${pill} ${ring}`}>
+    <div ref={ref} className={`relative ${className}`}>
+      <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={`${pill} ${ring}`}>
         <Icon className="h-4 w-4 flex-none text-muted-foreground" aria-hidden="true" />
         <span className={`min-w-0 flex-1 truncate ${set ? "font-medium text-foreground" : "text-muted-foreground"}`}>{text}</span>
         <ChevronDown aria-hidden="true" className={`h-4 w-4 flex-none text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
@@ -82,8 +76,9 @@ function Pop({
         <div
           role="dialog"
           aria-label={label}
-          style={{ "--pl": `${left}px` } as CSSProperties}
-          className="absolute left-0 right-0 top-full z-30 mt-2 rounded-[18px] bg-card p-4 text-card-foreground shadow-[var(--fy-pop)] sm:left-[var(--pl)] sm:right-auto sm:w-[340px]"
+          className={`absolute top-full z-30 mt-2 w-[min(340px,calc(100vw_-_3rem))] rounded-[18px] bg-card p-4 text-card-foreground shadow-[var(--fy-pop)] ${
+            align === "right" ? "right-0" : "left-0"
+          }`}
         >
           {children(() => setOpen(false))}
         </div>
@@ -227,10 +222,13 @@ export default function RoomsFilterBar({ filters, issue }: { filters: PublicFilt
   ];
   const typeOptions = [{ value: "", label: "Any type" }, ...ROOM_TYPES.map((t) => ({ value: t, label: TYPE_LABEL[t] }))];
 
+  // Desktop: four columns that fill the row. While a filter is active a fifth, auto-sized column holds Clear.
+  const cols = active ? "md:grid-cols-[1.25fr_1fr_1fr_1fr_auto]" : "md:grid-cols-[1.25fr_1fr_1fr_1fr]";
+
   return (
-    <div className={`sticky top-3 z-20 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <div className="flex flex-wrap items-center gap-2 rounded-[22px] bg-muted p-2 shadow-[var(--fy-shadow)] sm:rounded-[26px] sm:p-2.5">
-        <Pop label="Dates" icon={CalendarDays} text={datesText} set={datesSet} className="basis-full sm:basis-[220px]">
+    <div className={`relative z-20 transition-opacity ${pending ? "opacity-70" : ""}`}>
+      <div className={`grid grid-cols-2 gap-2.5 rounded-[20px] bg-card p-3 shadow-[var(--fy-shadow)] sm:p-3.5 md:gap-3 ${cols}`}>
+        <Pop label="Dates" icon={CalendarDays} text={datesText} set={datesSet} className="min-w-0">
           {(close) => <DatesPanel filters={filters} go={go} close={close} />}
         </Pop>
         <Dropdown
@@ -240,7 +238,7 @@ export default function RoomsFilterBar({ filters, issue }: { filters: PublicFilt
           value={String(filters.guests ?? "")}
           onChange={(v) => go({ guests: v ? Number(v) : undefined })}
           options={guestOptions}
-          className="min-w-0 flex-1 basis-[140px] sm:flex-none sm:basis-[160px]"
+          className="min-w-0 [&_button]:bg-muted"
         />
         <Dropdown
           label="Room type"
@@ -249,16 +247,16 @@ export default function RoomsFilterBar({ filters, issue }: { filters: PublicFilt
           value={filters.type ?? ""}
           onChange={(v) => go({ type: v ? (v as PublicFilters["type"]) : undefined })}
           options={typeOptions}
-          className="min-w-0 flex-1 basis-[140px] sm:flex-none sm:basis-[160px]"
+          className="min-w-0 [&_button]:bg-muted"
         />
-        <Pop label="Price per night" icon={Wallet} text={priceText} set={priceSet} className="min-w-0 flex-1 basis-[140px] sm:flex-none sm:basis-[170px]">
+        <Pop label="Price per night" icon={Wallet} text={priceText} set={priceSet} align="right" className="min-w-0">
           {(close) => <PricePanel filters={filters} go={go} close={close} />}
         </Pop>
         {active ? (
           <button
             type="button"
             onClick={() => start(() => router.replace(ROOMS_PATH, { scroll: false }))}
-            className="fy-focus inline-flex h-11 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium text-muted-foreground hover:bg-card hover:text-foreground sm:ml-auto"
+            className="fy-focus col-span-2 inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground md:col-span-1"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Clear
