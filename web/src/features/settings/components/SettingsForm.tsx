@@ -100,13 +100,13 @@ export default function SettingsForm({ settings, section = "momo", onSection }: 
       </motion.section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <div className="w-full sm:w-auto sm:min-w-[200px]">
+        <div className="w-full sm:w-auto sm:min-w-50">
           <Button type="submit" loading={pending}>
             Save settings
           </Button>
         </div>
         {state?.ok && state.message ? (
-          <p role="status" className="text-[14px] font-medium text-[var(--fy-600)]">
+          <p role="status" className="text-[14px] font-medium text-fy-600">
             {state.message}
           </p>
         ) : null}

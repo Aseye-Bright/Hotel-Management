@@ -39,12 +39,12 @@ export default function StayList({
     <Card area={area} className="flex flex-col" label={title}>
       <div className="flex items-center justify-between gap-3">
         <CardTitle>{title}</CardTitle>
-        <span className="rounded-full bg-[var(--fy-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--fy-text)]">{items.length}</span>
+        <span className="rounded-full bg-fy-soft px-2.5 py-1 text-[12.5px] font-semibold text-fy-text">{items.length}</span>
       </div>
       {items.length === 0 ? (
-        <p className="mt-4 text-[14px] text-[var(--fy-faint)]">{empty}</p>
+        <p className="mt-4 text-[14px] text-fy-faint">{empty}</p>
       ) : (
-        <ul className="fy-scroll mt-4 grid max-h-[340px] gap-3.5 overflow-y-auto overscroll-contain pr-1">
+        <ul className="fy-scroll mt-4 grid max-h-85 gap-3.5 overflow-y-auto overscroll-contain pr-1">
           {items.map((s, i) => {
             const st = STATUS[s.status ?? ""] ?? { label: s.status ?? "", tone: "prog" as const };
             const n = s.numberOfGuests ?? 1;
@@ -53,7 +53,7 @@ export default function StayList({
                 <Avatar name={s.guestName || "Guest"} size={42} />
                 <span className="grid min-w-0 flex-1">
                   <span className="truncate text-[15px] font-medium">{s.guestName}</span>
-                  <span className="truncate text-[12.5px] text-[var(--fy-faint)]">
+                  <span className="truncate text-[12.5px] text-fy-faint">
                     Room {s.roomNumber} &middot; {n} {n === 1 ? "guest" : "guests"} &middot; {kind === "arrivals" ? `until ${fmtDay(s.checkOutDate)}` : `since ${fmtDay(s.checkInDate)}`}
                   </span>
                 </span>

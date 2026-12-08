@@ -27,7 +27,7 @@ export default function DeleteGuestDialog({ guest, onClose }: { guest: Guest; on
           <Button type="button" variant="ghost" onClick={onClose}>
             Keep guest
           </Button>
-          <Button type="submit" loading={pending} className="!bg-[var(--fy-rose)] !bg-none">
+          <Button type="submit" loading={pending} className="bg-fy-rose! bg-none!">
             Delete guest
           </Button>
         </div>

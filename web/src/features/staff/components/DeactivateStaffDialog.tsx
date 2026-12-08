@@ -27,7 +27,7 @@ export default function DeactivateStaffDialog({ member, onClose }: { member: Sta
           <Button type="button" variant="ghost" onClick={onClose}>
             Keep account
           </Button>
-          <Button type="submit" loading={pending} className="!bg-[var(--fy-rose)] !bg-none">
+          <Button type="submit" loading={pending} className="bg-fy-rose! bg-none!">
             Deactivate
           </Button>
         </div>

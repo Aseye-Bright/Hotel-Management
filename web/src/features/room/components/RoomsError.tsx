@@ -4,7 +4,7 @@ import { ROOMS_PATH } from "../lib/constants";
 
 export default function RoomsError({ message }: { status: number; message: string }) {
   return (
-    <div className="mx-auto grid max-w-[520px] gap-4 pt-10">
+    <div className="mx-auto grid max-w-130 gap-4 pt-10">
       <FormAlert tone="error">{message}</FormAlert>
       <Link href={ROOMS_PATH} className="fy-ghost fy-focus inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium">
         Try again

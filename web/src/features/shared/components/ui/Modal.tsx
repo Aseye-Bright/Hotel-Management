@@ -33,7 +33,7 @@ export default function Modal({ title, onClose, children, size = "md" }: { title
         if (e.target === e.currentTarget) onClose();
       }}
       aria-label={title}
-      className={`m-0 mt-auto max-h-[92dvh] overscroll-contain w-full max-w-none rounded-b-none rounded-t-[24px] bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px] sm:m-auto sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] ${size === "lg" ? "sm:max-w-[620px]" : "sm:max-w-[460px]"} sm:rounded-[22px]`}
+      className={`m-0 mt-auto max-h-[92dvh] overscroll-contain w-full max-w-none rounded-b-none rounded-t-3xl bg-card p-0 text-foreground shadow-[0_30px_80px_-20px_rgb(19_26_21/0.45)] backdrop:bg-[rgb(13_24_17/0.4)] backdrop:backdrop-blur-[3px] sm:m-auto sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] ${size === "lg" ? "sm:max-w-155" : "sm:max-w-115"} sm:rounded-[22px]`}
     >
       <div className="grid gap-4 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
         <span aria-hidden="true" className="-mb-2 mx-auto h-1.5 w-10 rounded-full bg-border sm:hidden" />

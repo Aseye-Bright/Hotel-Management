@@ -34,7 +34,7 @@ export default function PhotoQueue({ files, onChange, disabled }: { files: File[
     <section aria-label="Photos" className="grid gap-2.5">
       <div className="flex items-baseline justify-between">
         <h3 className="text-[13.5px] font-medium text-muted-foreground">Photos (optional)</h3>
-        <span className="text-[12.5px] text-[var(--fy-faint)]">
+        <span className="text-[12.5px] text-fy-faint">
           {files.length}/{MAX_IMAGES}
         </span>
       </div>
@@ -63,12 +63,12 @@ export default function PhotoQueue({ files, onChange, disabled }: { files: File[
         onClick={() => input.current?.click()}
         className="fy-ghost fy-focus inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
+        <ImagePlus className="h-4.5 w-4.5" aria-hidden="true" />
         Add photos
       </button>
-      <p className="text-[12.5px] text-[var(--fy-faint)]">They upload once the room is added. JPG, PNG or WebP, up to {MAX_MB} MB each.</p>
+      <p className="text-[12.5px] text-fy-faint">They upload once the room is added. JPG, PNG or WebP, up to {MAX_MB} MB each.</p>
       {error ? (
-        <p role="alert" className="text-[13px] text-[var(--fy-rose)]">
+        <p role="alert" className="text-[13px] text-fy-rose">
           {error}
         </p>
       ) : null}

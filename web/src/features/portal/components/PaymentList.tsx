@@ -19,7 +19,7 @@ export default function PaymentList({ payments }: { payments: Payment[] }) {
             <p className="text-[13px] text-muted-foreground">
               Transaction {p.transactionId} &middot; {fmtDateTime(p.createdAt)}
             </p>
-            {p.note ? <p className={`text-[13px] ${p.status === "REJECTED" ? "text-[var(--fy-rose)]" : "text-muted-foreground"}`}>{p.note}</p> : null}
+            {p.note ? <p className={`text-[13px] ${p.status === "REJECTED" ? "text-fy-rose" : "text-muted-foreground"}`}>{p.note}</p> : null}
           </li>
         ))}
       </ul>

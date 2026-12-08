@@ -25,7 +25,7 @@ export default function Topbar({ user }: { user: ShellUser }) {
       className="relative z-30 flex items-center gap-2 rounded-[22px] bg-muted p-2.5 sm:gap-3 sm:rounded-[26px] sm:px-4 sm:py-3"
     >
       <span className="flex items-center gap-2.5 lg:hidden">
-        <Logo className="h-9 w-9 flex-none text-[var(--fy-mark)]" />
+        <Logo className="h-9 w-9 flex-none text-(--fy-mark)" />
         <span className="truncate text-[17px] font-semibold tracking-[-0.02em] max-sm:sr-only">{siteConfig.name}</span>
       </span>
       <Suspense fallback={null}>

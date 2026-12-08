@@ -15,7 +15,7 @@ export default function RoomTypeCard({ rows, area }: { rows: TypeRow[]; area: st
     <Card area={area} className="flex flex-col" label="Revenue by room type">
       <CardTitle>Revenue by room type</CardTitle>
       {rows.length === 0 ? (
-        <p className="mt-4 text-[14px] text-[var(--fy-faint)]">No stays recorded in this period.</p>
+        <p className="mt-4 text-[14px] text-fy-faint">No stays recorded in this period.</p>
       ) : (
         <ul className="mt-5 grid gap-5">
           {rows.map((r, i) => (
@@ -33,7 +33,7 @@ export default function RoomTypeCard({ rows, area }: { rows: TypeRow[]; area: st
                   className={`block h-full origin-left rounded-full ${FILL[i % FILL.length]}`}
                 />
               </div>
-              <p className="mt-1.5 text-[12.5px] text-[var(--fy-faint)]">{r.nights} room-nights sold</p>
+              <p className="mt-1.5 text-[12.5px] text-fy-faint">{r.nights} room-nights sold</p>
             </li>
           ))}
         </ul>

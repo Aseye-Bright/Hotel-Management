@@ -13,13 +13,13 @@ export default function ResendVerification() {
       <CardTitle>Verify your email</CardTitle>
       <p className="mt-2 text-[14.5px] text-muted-foreground">Your email address is not verified yet. Check your inbox for the link, or ask for a new one.</p>
       <form action={action} className="mt-4 grid gap-2">
-        <div className="sm:max-w-[280px]">
+        <div className="sm:max-w-70">
           <Button type="submit" variant="ghost" loading={pending}>
             Resend verification email
           </Button>
         </div>
         {state?.message ? (
-          <p role="status" className={`text-[13.5px] ${state.ok ? "text-[var(--fy-600)]" : "text-[var(--fy-rose)]"}`}>
+          <p role="status" className={`text-[13.5px] ${state.ok ? "text-fy-600" : "text-fy-rose"}`}>
             {state.message}
           </p>
         ) : null}

@@ -22,7 +22,7 @@ export default function SearchPill({ fields, className = "" }: { fields: SearchF
   const hint = `Search by ${cur.label.toLowerCase()}`;
 
   return (
-    <div className={`flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full bg-card p-1 has-[input:focus-visible]:shadow-[0_0_0_3px_var(--card),0_0_0_5px_var(--fy-600)] sm:max-w-[420px] ${className}`}>
+    <div className={`flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full bg-card p-1 has-[input:focus-visible]:shadow-[0_0_0_3px_var(--card),0_0_0_5px_var(--fy-600)] sm:max-w-105 ${className}`}>
       {many ? (
         <>
           <Dropdown
@@ -49,7 +49,7 @@ export default function SearchPill({ fields, className = "" }: { fields: SearchF
         autoComplete="off"
         placeholder={hint}
         aria-label={hint}
-        className={`h-9 min-w-0 flex-1 bg-transparent text-[14.5px] text-foreground outline-none placeholder:text-[var(--fy-faint)] ${many ? "px-3" : "px-4"}`}
+        className={`h-9 min-w-0 flex-1 bg-transparent text-[14.5px] text-foreground outline-none placeholder:text-fy-faint ${many ? "px-3" : "px-4"}`}
       />
     </div>
   );

@@ -45,8 +45,8 @@ export default function UserMenu({ user, settingsHref }: { user: ShellUser; sett
       >
         <Avatar name={user.name} size={44} />
         <span className="hidden xl:grid">
-          <span className="max-w-[180px] truncate text-[15px] font-medium leading-tight">{user.name}</span>
-          <span className="max-w-[180px] truncate text-[13px] text-muted-foreground">{user.email}</span>
+          <span className="max-w-45 truncate text-[15px] font-medium leading-tight">{user.name}</span>
+          <span className="max-w-45 truncate text-[13px] text-muted-foreground">{user.email}</span>
         </span>
       </button>
       <AnimatePresence>
@@ -57,14 +57,14 @@ export default function UserMenu({ user, settingsHref }: { user: ShellUser; sett
             exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.14 } }}
             transition={{ type: "spring", bounce: 0, duration: 0.4 }}
             aria-label="Account"
-            className="absolute right-0 top-[calc(100%+10px)] z-50 w-[272px] origin-top-right rounded-[22px] bg-card p-2.5 shadow-[var(--fy-pop)]"
+            className="absolute right-0 top-[calc(100%+10px)] z-50 w-68 origin-top-right rounded-[22px] bg-card p-2.5 shadow-(--fy-pop)"
           >
             <div className="flex items-center gap-3 px-2.5 pb-3 pt-2">
               <Avatar name={user.name} size={40} />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold leading-tight">{user.name}</p>
                 <p className="truncate text-[13px] text-muted-foreground">{user.email}</p>
-                <span className="mt-1.5 inline-block rounded-md bg-[var(--fy-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--fy-text)]">
+                <span className="mt-1.5 inline-block rounded-md bg-fy-soft px-1.5 py-0.5 text-[11px] font-semibold text-fy-text">
                   {ROLE_LABEL[user.role]}
                 </span>
               </div>

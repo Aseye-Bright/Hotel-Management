@@ -33,7 +33,7 @@ export default function SubmitPaymentForm({ reservationId }: { reservationId: st
           <input id="pay-sender" name="senderNumber" type="tel" inputMode="tel" autoComplete="tel" placeholder="024 000 0000" required className={field} />
         </div>
         {state && !state.ok && state.message ? (
-          <p role="alert" className="text-[13.5px] text-[var(--fy-rose)]">
+          <p role="alert" className="text-[13.5px] text-fy-rose">
             {state.message}
           </p>
         ) : null}

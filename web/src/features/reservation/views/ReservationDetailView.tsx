@@ -50,7 +50,7 @@ export default async function ReservationDetailView({ params }: { params: Promis
       <div className="mb-3 flex flex-wrap items-center gap-2.5 px-1 sm:px-0">
         <StatusBadge status={r.status} />
         <span className="text-sm text-muted-foreground">{r.source === "ONLINE" ? "Booked online" : "Booked by staff"}</span>
-        {r.status === "PENDING_PAYMENT" && r.holdExpiresAt ? <span className="text-sm text-[var(--fy-amber)]">Room held until {fmtDateTime(r.holdExpiresAt)}</span> : null}
+        {r.status === "PENDING_PAYMENT" && r.holdExpiresAt ? <span className="text-sm text-fy-amber">Room held until {fmtDateTime(r.holdExpiresAt)}</span> : null}
       </div>
 
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">

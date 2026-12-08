@@ -40,8 +40,8 @@ export default function ReservationsBoard({
       <ReservationFilters filters={filters} />
 
       {items.length === 0 ? (
-        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-[var(--fy-shadow)]">
-          <CalendarDays className="h-8 w-8 text-[var(--fy-hatch)]" aria-hidden="true" />
+        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-(--fy-shadow)">
+          <CalendarDays className="h-8 w-8 text-(--fy-hatch)" aria-hidden="true" />
           <p className="font-medium">{filtered ? "No reservations match those filters." : "No reservations yet."}</p>
           <p className="text-sm text-muted-foreground">{filtered ? "Try a wider date range or another status." : "Create the first booking with New reservation."}</p>
         </div>

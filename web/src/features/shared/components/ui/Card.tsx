@@ -27,7 +27,7 @@ export default function Card({
       aria-label={label}
       whileHover={lift ? { y: -4, transition: { duration: 0.45, ease: E_OUT } } : undefined}
       style={area ? { gridArea: area } : undefined}
-      className={`relative min-w-0 rounded-[20px] bg-card p-[18px] shadow-[var(--fy-shadow)] sm:p-5 ${className}`}
+      className={`relative min-w-0 rounded-[20px] bg-card p-4.5 shadow-(--fy-shadow) sm:p-5 ${className}`}
     >
       {children}
     </Comp>

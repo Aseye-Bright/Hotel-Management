@@ -71,9 +71,9 @@ export default function StatCard({
     text
   );
   return (
-    <Card as="article" area={area} lift className={`flex min-h-[150px] flex-col xl:min-h-[164px] ${hero ? "fy-hero" : ""}`}>
+    <Card as="article" area={area} lift className={`flex min-h-37.5 flex-col xl:min-h-41 ${hero ? "fy-hero" : ""}`}>
       {/* Phones: the title always gets two lines of room and sits in the middle of them, so the figure below never moves. */}
-      <h2 className="flex min-h-[38px] items-center text-[14.5px] font-medium tracking-[-0.015em] sm:block sm:min-h-0 sm:text-[16.5px]">{title}</h2>
+      <h2 className="flex min-h-9.5 items-center text-[14.5px] font-medium tracking-[-0.015em] sm:block sm:min-h-0 sm:text-[16.5px]">{title}</h2>
       <p className={`mt-1 flex h-10 items-center whitespace-nowrap font-semibold leading-none tracking-[-0.04em] sm:mb-2 sm:mt-auto sm:block sm:h-auto sm:pt-3 ${size}`}>
         <span>
           {canCompact ? (
@@ -91,7 +91,7 @@ export default function StatCard({
       <p className={`mt-1.5 flex flex-wrap items-start gap-x-2 gap-y-1 text-[11.5px] sm:mt-0 sm:items-center sm:text-[13px] ${hero ? "text-[#b9e6cb]" : "text-muted-foreground"}`}>
         {hasTrend ? (
           <span
-            className={`inline-flex items-center gap-px rounded-[5px] px-1 text-[10.5px] leading-4 shadow-[inset_0_0_0_1px_currentColor] ${down && !hero ? "text-[var(--fy-rose)]" : ""}`}
+            className={`inline-flex items-center gap-px rounded-[5px] px-1 text-[10.5px] leading-4 shadow-[inset_0_0_0_1px_currentColor] ${down && !hero ? "text-fy-rose" : ""}`}
           >
             {Math.abs(trend as number).toFixed(1)}
             {trendUnit}

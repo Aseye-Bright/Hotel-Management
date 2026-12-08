@@ -68,7 +68,7 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
       variants={cardV}
       style={{ gridArea: area }}
       aria-labelledby={`${id}-h`}
-      className="relative flex min-w-0 flex-col rounded-[20px] bg-card p-[18px] shadow-[var(--fy-shadow)] sm:p-5"
+      className="relative flex min-w-0 flex-col rounded-[20px] bg-card p-4.5 shadow-(--fy-shadow) sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <CardTitle id={`${id}-h`}>Performance</CardTitle>
@@ -76,9 +76,9 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
       </div>
       <p className="sr-only">Bars show {metric} for each period. Hatched bars are periods with nothing recorded.</p>
       {series.length === 0 ? (
-        <p className="mt-8 text-[14px] text-[var(--fy-faint)]">No stays recorded in this period.</p>
+        <p className="mt-8 text-[14px] text-fy-faint">No stays recorded in this period.</p>
       ) : (
-        <ol className={`mt-9 grid min-h-[190px] flex-1 gap-2 xl:min-h-[170px] ${dense ? "gap-[3px]" : "sm:gap-3"}`} style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
+        <ol className={`mt-9 grid min-h-47.5 flex-1 gap-2 xl:min-h-42.5 ${dense ? "gap-0.75" : "sm:gap-3"}`} style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}>
           {series.map((pt, i) => {
             const v = values[i];
             const h = max > 0 ? Math.max(6, (v / max) * 100) : 6;
@@ -102,11 +102,11 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
                     animate={{ y: "0%" }}
                     transition={{ duration: 1, ease: E_P4, delay: 0.55 + Math.min(i, 14) * 0.05 }}
                     className={`absolute rounded-[inherit] transition-[filter] hover:brightness-110 ${barBox} ${
-                      v <= 0 ? "fy-hatch" : idx === i ? "bg-[var(--fy-strong)]" : "bg-[var(--fy-700)]"
+                      v <= 0 ? "fy-hatch" : idx === i ? "bg-fy-strong" : "bg-fy-700"
                     }`}
                   />
                 </button>
-                <span aria-hidden="true" className={`h-4 whitespace-nowrap text-center text-xs ${idx === i ? "font-semibold text-foreground" : "text-[var(--fy-faint)]"}`}>
+                <span aria-hidden="true" className={`h-4 whitespace-nowrap text-center text-xs ${idx === i ? "font-semibold text-foreground" : "text-fy-faint"}`}>
                   {i % step === 0 ? pt.axis : ""}
                 </span>
               </li>
@@ -121,7 +121,7 @@ export default function RevenueChart({ series, area }: { series: ChartPoint[]; a
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ x: pos.x, y: pos.y, opacity: ready ? 1 : 0, scale: ready ? 1 : 0.8 }}
           transition={{ x: { duration: 0.45, ease: E_OUT }, y: { duration: 0.45, ease: E_OUT }, opacity: { duration: 0.3 }, scale: { type: "spring", bounce: 0, duration: 0.45 } }}
-          className="fy-stem pointer-events-none absolute left-0 top-0 z-[2] whitespace-nowrap rounded-[7px] bg-card px-2 py-[3px] text-[11px] font-semibold shadow-[0_0_0_1px_var(--border),0_6px_16px_-8px_rgb(19_26_21/0.35)]"
+          className="fy-stem pointer-events-none absolute left-0 top-0 z-2 whitespace-nowrap rounded-[7px] bg-card px-2 py-0.75 text-[11px] font-semibold shadow-[0_0_0_1px_var(--border),0_6px_16px_-8px_rgb(19_26_21/0.35)]"
         >
           {p.label} &middot; {text(values[idx] ?? 0)}
         </motion.div>

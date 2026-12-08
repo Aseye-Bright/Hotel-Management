@@ -26,10 +26,10 @@ export default function StaffRowActions({ member }: { member: StaffMember }) {
       <button type="button" onClick={() => setDialog("role")} className={pill}>
         Change role
       </button>
-      <button type="button" onClick={() => setDialog("deactivate")} className={`${pill} text-[var(--fy-rose)]`}>
+      <button type="button" onClick={() => setDialog("deactivate")} className={`${pill} text-fy-rose`}>
         Deactivate
       </button>
-      <p role="status" className={`w-full text-[13px] md:text-right ${resent?.ok ? "text-[var(--fy-600)]" : "text-[var(--fy-rose)]"}`}>
+      <p role="status" className={`w-full text-[13px] md:text-right ${resent?.ok ? "text-fy-600" : "text-fy-rose"}`}>
         {resent?.message}
       </p>
       {dialog === "role" ? <ChangeRoleDialog member={member} onClose={close} /> : null}

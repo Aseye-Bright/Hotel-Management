@@ -25,7 +25,7 @@ export default function CancelDialog({ id, label, onClose }: { id: string; label
           <Button type="button" variant="ghost" onClick={onClose}>
             Keep it
           </Button>
-          <Button type="submit" loading={pending} className="!bg-[var(--fy-rose)] !bg-none">
+          <Button type="submit" loading={pending} className="bg-fy-rose! bg-none!">
             Cancel reservation
           </Button>
         </div>

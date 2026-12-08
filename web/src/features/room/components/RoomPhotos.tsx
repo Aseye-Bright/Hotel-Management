@@ -92,7 +92,7 @@ export default function RoomPhotos({ roomId }: { roomId: string }) {
     <section aria-label="Photos" className="grid gap-2.5">
       <div className="flex items-baseline justify-between">
         <h3 className="text-[13.5px] font-medium text-muted-foreground">Photos</h3>
-        <span className="text-[12.5px] text-[var(--fy-faint)]">
+        <span className="text-[12.5px] text-fy-faint">
           {count}/{MAX_IMAGES}
         </span>
       </div>
@@ -108,7 +108,7 @@ export default function RoomPhotos({ roomId }: { roomId: string }) {
               <li key={id} className="relative aspect-square overflow-hidden rounded-xl bg-muted">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.url} alt="" className="h-full w-full object-cover" loading="lazy" />
-                {img.cover ? <span className="absolute left-1.5 top-1.5 rounded-full bg-[var(--fy-600)] px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span> : null}
+                {img.cover ? <span className="absolute left-1.5 top-1.5 rounded-full bg-fy-600 px-2 py-0.5 text-[11px] font-semibold text-white">Cover</span> : null}
                 <div className="absolute inset-x-1.5 bottom-1.5 flex justify-between gap-1">
                   {img.cover ? (
                     <span />
@@ -117,7 +117,7 @@ export default function RoomPhotos({ roomId }: { roomId: string }) {
                       <Star className="h-4 w-4" />
                     </button>
                   )}
-                  <button type="button" disabled={working} onClick={() => remove(id)} aria-label={confirm === id ? "Confirm delete photo" : "Delete photo"} className={`${iconBtn} ${confirm === id ? "!bg-[var(--fy-rose)] !text-white" : ""}`}>
+                  <button type="button" disabled={working} onClick={() => remove(id)} aria-label={confirm === id ? "Confirm delete photo" : "Delete photo"} className={`${iconBtn} ${confirm === id ? "bg-fy-rose! text-white!" : ""}`}>
                     {confirm === id ? "Delete?" : <Trash2 className="h-4 w-4" />}
                   </button>
                 </div>
@@ -137,7 +137,7 @@ export default function RoomPhotos({ roomId }: { roomId: string }) {
         onClick={() => input.current?.click()}
         className="fy-ghost fy-focus inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
+        <ImagePlus className="h-4.5 w-4.5" aria-hidden="true" />
         {count >= MAX_IMAGES ? "Photo limit reached" : "Add photos"}
       </button>
       {status ? (
@@ -145,10 +145,10 @@ export default function RoomPhotos({ roomId }: { roomId: string }) {
           {status}
         </p>
       ) : (
-        <p className="text-[12.5px] text-[var(--fy-faint)]">JPG, PNG or WebP, up to {MAX_MB} MB each. Photos save as soon as they upload.</p>
+        <p className="text-[12.5px] text-fy-faint">JPG, PNG or WebP, up to {MAX_MB} MB each. Photos save as soon as they upload.</p>
       )}
       {error ? (
-        <p role="alert" className="text-[13px] text-[var(--fy-rose)]">
+        <p role="alert" className="text-[13px] text-fy-rose">
           {error}
         </p>
       ) : null}

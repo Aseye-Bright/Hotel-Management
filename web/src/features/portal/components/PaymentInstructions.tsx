@@ -24,7 +24,7 @@ export default function PaymentInstructions({ info }: { info: Instructions }) {
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="text-muted-foreground">{k}</dt>
-            <dd className="min-w-0 break-words text-right font-semibold">{v}</dd>
+            <dd className="min-w-0 wrap-break-word text-right font-semibold">{v}</dd>
           </div>
         ))}
       </dl>

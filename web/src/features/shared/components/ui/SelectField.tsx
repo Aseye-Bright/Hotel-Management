@@ -29,7 +29,7 @@ export default function SelectField({ label, error, options, ...rest }: SelectFi
         ))}
       </select>
       {error ? (
-        <p id={`${id}-err`} className="text-[13px] text-[var(--fy-rose)]">
+        <p id={`${id}-err`} className="text-[13px] text-fy-rose">
           {error}
         </p>
       ) : null}

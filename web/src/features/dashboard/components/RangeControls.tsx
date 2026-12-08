@@ -29,12 +29,12 @@ function ExportDialog({ range, from, to, onClose }: { range: RangeId; from: stri
       <div className="grid gap-4">
         <p className="text-[15px] text-muted-foreground">You are about to download the dashboard overview as a CSV file for this period.</p>
         <div className="grid gap-1 rounded-2xl bg-muted px-4 py-3.5">
-          <span className="text-[12.5px] font-medium uppercase tracking-[0.06em] text-[var(--fy-faint)]">Last {label}</span>
+          <span className="text-[12.5px] font-medium uppercase tracking-[0.06em] text-fy-faint">Last {label}</span>
           <span className="text-[17px] font-semibold tracking-[-0.02em]">
             {day(from)} <span className="font-normal text-muted-foreground">to</span> {day(to)}
           </span>
         </div>
-        <p className="text-[13px] text-[var(--fy-faint)]">Your device may ask you to confirm the download once more.</p>
+        <p className="text-[13px] text-fy-faint">Your device may ask you to confirm the download once more.</p>
         <div className="grid grid-cols-2 gap-2.5">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
@@ -61,7 +61,7 @@ export default function RangeControls({ range, from, to }: { range: RangeId; fro
       {/* Phones: our own two-column grid, so the range and Export CSV are exactly 50/50 whatever the parent does.
           sm and up: `contents` makes this wrapper disappear, so the layout is the same as before. */}
       <div className="grid w-full grid-cols-2 gap-2 sm:contents">
-        <div className={`min-w-0 sm:hidden [&>*]:w-full [&_button]:w-full ${fade}`}>
+        <div className={`min-w-0 sm:hidden *:w-full [&_button]:w-full ${fade}`}>
           <Dropdown label="Date range" heading="Date range" icon={CalendarDays} value={range} onChange={go} options={RANGES.map((r) => ({ value: r.id, label: r.label }))} />
         </div>
         {/* Tablet and up: the same tabs as before. */}

@@ -26,7 +26,7 @@ export default function DeleteRoomDialog({ room, onClose }: { room: Room; onClos
           <Button type="button" variant="ghost" onClick={onClose}>
             Keep room
           </Button>
-          <Button type="submit" loading={pending} className="!bg-[var(--fy-rose)] !bg-none">
+          <Button type="submit" loading={pending} className="bg-fy-rose! bg-none!">
             Delete room
           </Button>
         </div>

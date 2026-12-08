@@ -16,7 +16,7 @@ export default async function AccountPageView() {
         <h1 className="text-[clamp(26px,4vw,34px)] font-semibold tracking-[-0.03em]">Account</h1>
         <p className="mt-1 text-[14px] text-muted-foreground">
           Your sign-in details.{" "}
-          <Link href={`${PORTAL_PATH}/profile`} className="fy-focus rounded-md font-medium text-[var(--fy-text)] underline">
+          <Link href={`${PORTAL_PATH}/profile`} className="fy-focus rounded-md font-medium text-fy-text underline">
             Edit your guest profile
           </Link>
         </p>

@@ -86,7 +86,7 @@ export default function TopSearch() {
   const ring = "has-[input:focus-visible]:shadow-[0_0_0_3px_var(--card),0_0_0_5px_var(--fy-600)]";
 
   return (
-    <form role="search" onSubmit={submit} className="flex min-w-0 flex-1 sm:max-w-[520px]">
+    <form role="search" onSubmit={submit} className="flex min-w-0 flex-1 sm:max-w-130">
       {/* Tablet and up (and pages without a "search by" switch): the original box. */}
       <div className={`${collapsible ? "hidden sm:flex" : "flex"} h-11 min-w-0 flex-1 items-center gap-1 rounded-full bg-card p-1 ${ring} sm:h-12`}>
         {byOptions ? (
@@ -117,7 +117,7 @@ export default function TopSearch() {
             maxLength={cfg.maxLength}
             onChange={(e) => setQ(e.target.value)}
             placeholder={placeholder}
-            className="h-full w-full rounded-full border-0 bg-transparent pl-10 pr-9 text-[15px] text-foreground outline-none placeholder:text-[var(--fy-faint)] [&::-webkit-search-cancel-button]:hidden"
+            className="h-full w-full rounded-full border-0 bg-transparent pl-10 pr-9 text-[15px] text-foreground outline-none placeholder:text-fy-faint [&::-webkit-search-cancel-button]:hidden"
           />
           {q ? (
             <button
@@ -156,7 +156,7 @@ export default function TopSearch() {
                   if (e.key === "Escape") setOpen(false);
                 }}
                 placeholder={placeholder}
-                className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-[15px] text-foreground outline-none placeholder:text-[var(--fy-faint)] [&::-webkit-search-cancel-button]:hidden"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent px-2 text-[15px] text-foreground outline-none placeholder:text-fy-faint [&::-webkit-search-cancel-button]:hidden"
               />
               <button type="button" aria-label="Close search" onClick={() => setOpen(false)} className="fy-focus grid h-9 w-9 flex-none place-items-center rounded-full text-muted-foreground hover:bg-muted">
                 <X className="h-4 w-4" />
@@ -193,8 +193,8 @@ export default function TopSearch() {
               ) : (
                 <span aria-hidden="true" className="flex-1" />
               )}
-              <button type="button" aria-label="Open search" onClick={() => setOpen(true)} className="fy-focus grid h-9 w-9 flex-none place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-[var(--fy-soft)]">
-                <Search className="h-[18px] w-[18px]" />
+              <button type="button" aria-label="Open search" onClick={() => setOpen(true)} className="fy-focus grid h-9 w-9 flex-none place-items-center rounded-full bg-muted text-foreground transition-colors hover:bg-fy-soft">
+                <Search className="h-4.5 w-4.5" />
               </button>
             </>
           )}

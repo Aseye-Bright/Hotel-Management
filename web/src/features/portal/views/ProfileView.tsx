@@ -26,7 +26,7 @@ export default async function ProfileView() {
         {user.email ? <p className="mt-1 text-[14px] text-muted-foreground">{user.email}</p> : null}
       </div>
 
-      {!isComplete(p) ? <p className="rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 text-[14px] font-medium text-[var(--fy-amber)]">Complete your profile to book a room.</p> : null}
+      {!isComplete(p) ? <p className="rounded-2xl bg-fy-amber-bg px-4 py-3 text-[14px] font-medium text-fy-amber">Complete your profile to book a room.</p> : null}
 
       <Card>
         <ProfileForm

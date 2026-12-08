@@ -25,19 +25,19 @@ export default function AttentionCard({ attention, area, wide }: { attention: At
       <div className="flex items-center justify-between gap-3">
         <CardTitle>Needs attention</CardTitle>
         {total === 0 ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--fy-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--fy-text)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-fy-soft px-2.5 py-1 text-[12.5px] font-semibold text-fy-text">
             <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
             All clear
           </span>
         ) : (
-          <span className="rounded-full bg-[var(--fy-amber-bg)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--fy-amber)]">{total}</span>
+          <span className="rounded-full bg-fy-amber-bg px-2.5 py-1 text-[12.5px] font-semibold text-fy-amber">{total}</span>
         )}
       </div>
       <ul className={`mt-4 grid gap-2.5 ${wide ? "sm:grid-cols-2" : ""}`}>
         {rows.map((r) => (
           <li key={r.key} className="flex items-center justify-between gap-3 rounded-[14px] bg-muted px-3.5 py-3">
-            <span className={`text-[14px] ${r.n > 0 ? "font-medium" : "text-[var(--fy-faint)]"}`}>{r.label}</span>
-            <span className={`min-w-7 rounded-md px-2 py-0.5 text-center text-[12px] font-semibold ${r.n > 0 ? TONE[r.tone] : "text-[var(--fy-faint)]"}`}>{r.n}</span>
+            <span className={`text-[14px] ${r.n > 0 ? "font-medium" : "text-fy-faint"}`}>{r.label}</span>
+            <span className={`min-w-7 rounded-md px-2 py-0.5 text-center text-[12px] font-semibold ${r.n > 0 ? TONE[r.tone] : "text-fy-faint"}`}>{r.n}</span>
           </li>
         ))}
       </ul>

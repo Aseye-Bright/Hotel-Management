@@ -21,13 +21,13 @@ export default function PasswordCard({ hasPassword }: { hasPassword: boolean }) 
         <div className="mt-3 grid gap-5">
           <p className="text-[14.5px] text-muted-foreground">This account has no password yet. Ask for a code, then use it to set one.</p>
           <form action={sendCode} className="grid gap-2">
-            <div className="sm:max-w-[240px]">
+            <div className="sm:max-w-60">
               <Button type="submit" variant="ghost" loading={sending}>
                 Email me a code
               </Button>
             </div>
             {sent?.message ? (
-              <p role="status" className={`text-[13.5px] ${sent.ok ? "text-[var(--fy-600)]" : "text-[var(--fy-rose)]"}`}>
+              <p role="status" className={`text-[13.5px] ${sent.ok ? "text-fy-600" : "text-fy-rose"}`}>
                 {sent.message}
               </p>
             ) : null}
@@ -39,7 +39,7 @@ export default function PasswordCard({ hasPassword }: { hasPassword: boolean }) 
               <TextField label="New password" name="password" type="password" autoComplete="new-password" required error={err.password} />
               <TextField label="Confirm password" name="confirm" type="password" autoComplete="new-password" required error={err.confirm} />
             </div>
-            <div className="sm:max-w-[240px]">
+            <div className="sm:max-w-60">
               <Button type="submit" loading={pending}>
                 Save password
               </Button>

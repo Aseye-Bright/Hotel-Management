@@ -36,7 +36,7 @@ export default function RoomGauge({ board, area }: { board: RoomBoard; area: str
   return (
     <Card area={area} className="flex flex-col" label="Rooms right now">
       <CardTitle>Rooms right now</CardTitle>
-      <div className="relative mx-auto mt-3 grid w-full max-w-[290px] flex-1 place-items-end">
+      <div className="relative mx-auto mt-3 grid w-full max-w-72.5 flex-1 place-items-end">
         <svg viewBox="0 0 260 142" className="h-auto w-full overflow-visible" aria-hidden="true">
           <defs>
             <pattern id={pid} patternUnits="userSpaceOnUse" width="8" height="8">
@@ -61,7 +61,7 @@ export default function RoomGauge({ board, area }: { board: RoomBoard; area: str
           ))}
         </svg>
         <p className="absolute inset-x-0 bottom-0 grid justify-items-center">
-          <span className="text-[44px] font-semibold leading-none tracking-[-0.05em] xl:text-[48px]">{Math.round(pct)}%</span>
+          <span className="text-[44px] font-semibold leading-none tracking-tighter xl:text-[48px]">{Math.round(pct)}%</span>
           <span className="mt-1 text-[13px] text-muted-foreground">
             {occupied} of {total} rooms occupied
           </span>
@@ -69,11 +69,11 @@ export default function RoomGauge({ board, area }: { board: RoomBoard; area: str
       </div>
       <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
         <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-4 w-4 rounded-full bg-[var(--fy-700)]" />
+          <span aria-hidden="true" className="h-4 w-4 rounded-full bg-fy-700" />
           Occupied {occupied}
         </li>
         <li className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="h-4 w-4 rounded-full bg-[var(--fy-strong)]" />
+          <span aria-hidden="true" className="h-4 w-4 rounded-full bg-fy-strong" />
           Cleaning {cleaning}
         </li>
         <li className="inline-flex items-center gap-2">

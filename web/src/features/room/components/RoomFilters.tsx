@@ -29,7 +29,7 @@ export default function RoomFilters({ filters }: { filters: Filters }) {
     <div className={`mb-4 transition-opacity ${pending ? "opacity-70" : ""}`}>
       {/* Phones: the same Dropdown the dashboard uses, two equal halves of one row. */}
       <div className="grid grid-cols-2 gap-2 md:hidden">
-        <div className="min-w-0 [&>*]:w-full [&_button]:w-full">
+        <div className="min-w-0 *:w-full [&_button]:w-full">
           <Dropdown
             label="Room type"
             heading="Room type"
@@ -39,7 +39,7 @@ export default function RoomFilters({ filters }: { filters: Filters }) {
             options={[{ value: ALL, label: "All types" }, ...typeOpts.map((o) => ({ value: o.id, label: o.label }))]}
           />
         </div>
-        <div className="min-w-0 [&>*]:w-full [&_button]:w-full">
+        <div className="min-w-0 *:w-full [&_button]:w-full">
           <Dropdown
             label="Room status"
             heading="Room status"

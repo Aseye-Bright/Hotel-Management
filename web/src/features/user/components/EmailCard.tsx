@@ -26,7 +26,7 @@ export default function EmailCard({ hasPassword, email }: { hasPassword: boolean
             <TextField label="New email" name="newEmail" type="email" autoComplete="email" required defaultValue={state?.values?.newEmail ?? ""} error={err.newEmail} />
             <TextField label="Your password" name="currentPassword" type="password" autoComplete="current-password" required error={err.currentPassword} />
           </div>
-          <div className="sm:max-w-[240px]">
+          <div className="sm:max-w-60">
             <Button type="submit" loading={pending}>
               Change email
             </Button>

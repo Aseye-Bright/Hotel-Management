@@ -10,7 +10,7 @@ export default function DashboardSkeleton() {
       </div>
       <div className="hm-grid hm-admin">
         {AREAS.map((a) => (
-          <div key={a} style={{ gridArea: a }} className="min-h-[150px] animate-pulse rounded-[20px] bg-card shadow-[var(--fy-shadow)]" />
+          <div key={a} style={{ gridArea: a }} className="min-h-37.5 animate-pulse rounded-[20px] bg-card shadow-(--fy-shadow)" />
         ))}
       </div>
     </div>

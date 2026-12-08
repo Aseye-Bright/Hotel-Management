@@ -28,7 +28,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className={`fy-focus fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-card text-foreground shadow-[var(--fy-pop)] transition-[opacity,transform] duration-200 ${
+      className={`fy-focus fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-card text-foreground shadow-(--fy-pop) transition-[opacity,transform] duration-200 ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

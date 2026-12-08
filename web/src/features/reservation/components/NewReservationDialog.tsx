@@ -87,7 +87,7 @@ export default function NewReservationDialog({ onClose }: { onClose: () => void 
             {rooms.length === 0 ? (
               <p className="rounded-xl bg-muted px-3.5 py-3 text-[14px] text-muted-foreground">No rooms are free for those dates. Try other dates or fewer guests.</p>
             ) : (
-              <div className="grid max-h-[220px] gap-1.5 overflow-y-auto pr-1">
+              <div className="grid max-h-55 gap-1.5 overflow-y-auto pr-1">
                 {rooms.map((r) => (
                   <button key={r.id} type="button" aria-pressed={roomId === r.id} onClick={() => setRoomId(r.id ?? "")} className={pick(roomId === r.id)}>
                     <span>
@@ -113,7 +113,7 @@ export default function NewReservationDialog({ onClose }: { onClose: () => void 
                 <label htmlFor="res-guest-q" className="sr-only">
                   Search guests by name or phone
                 </label>
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-[17px] w-[17px] -translate-y-1/2" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.25 w-4.25 -translate-y-1/2" aria-hidden="true" />
                 <input
                   id="res-guest-q"
                   type="search"
@@ -135,7 +135,7 @@ export default function NewReservationDialog({ onClose }: { onClose: () => void 
                 {searching ? "Searching…" : "Search"}
               </button>
             </div>
-            {guestErr ? <p className="text-[13px] text-[var(--fy-rose)]">{guestErr}</p> : null}
+            {guestErr ? <p className="text-[13px] text-fy-rose">{guestErr}</p> : null}
             {hits ? (
               hits.length === 0 ? (
                 <p className="rounded-xl bg-muted px-3.5 py-3 text-[14px] text-muted-foreground">
@@ -163,7 +163,7 @@ export default function NewReservationDialog({ onClose }: { onClose: () => void 
               <label htmlFor="res-notes" className="text-[13.5px] font-medium text-muted-foreground">
                 Notes (optional)
               </label>
-              <textarea id="res-notes" name="notes" rows={2} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full resize-none rounded-xl border-[1.5px] border-border bg-muted px-3.5 py-3 text-[15px] leading-[1.5] outline-none focus-visible:border-[var(--fy-600)]" />
+              <textarea id="res-notes" name="notes" rows={2} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full resize-none rounded-xl border-[1.5px] border-border bg-muted px-3.5 py-3 text-[15px] leading-normal outline-none focus-visible:border-fy-600" />
             </div>
           </fieldset>
         ) : null}

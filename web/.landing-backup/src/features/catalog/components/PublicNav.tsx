@@ -28,7 +28,7 @@ export default async function PublicNav() {
   return (
     <header className="relative z-30 flex items-center gap-2 rounded-[22px] bg-muted p-2.5 sm:gap-3 sm:rounded-[26px] sm:px-4 sm:py-3">
       <Link href="/" className="fy-focus flex items-center gap-2.5 rounded-full pr-2">
-        <Logo className="h-9 w-9 flex-none text-[var(--fy-mark)]" />
+        <Logo className="h-9 w-9 flex-none text-(--fy-mark)" />
         <span className="hidden truncate text-[17px] font-semibold tracking-[-0.02em] sm:inline">{siteConfig.name}</span>
       </Link>
 

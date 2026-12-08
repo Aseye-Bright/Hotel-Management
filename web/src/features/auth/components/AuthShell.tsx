@@ -14,7 +14,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
             <Logo className="h-8 w-8" />
             {siteConfig.name}
           </div>
-          <div className="max-w-[420px]">
+          <div className="max-w-105">
             <h2 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.04em]">
               Your stay, handled from the first click.
             </h2>
@@ -26,8 +26,8 @@ export default function AuthShell({ children }: { children: ReactNode }) {
         </aside>
 
         <section className="grid min-w-0 grid-cols-1 place-items-center px-4 py-10 sm:px-8">
-          <div className="grid w-full min-w-0 max-w-[420px] grid-cols-1 gap-6">
-            <div className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--fy-text)] lg:hidden">
+          <div className="grid w-full min-w-0 max-w-105 grid-cols-1 gap-6">
+            <div className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em] text-fy-text lg:hidden">
               <Logo className="h-8 w-8" />
               {siteConfig.name}
             </div>
@@ -35,7 +35,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="min-w-0 rounded-[22px] bg-card p-5 shadow-[var(--fy-shadow)] sm:p-8"
+              className="min-w-0 rounded-[22px] bg-card p-5 shadow-(--fy-shadow) sm:p-8"
             >
               {children}
             </motion.div>

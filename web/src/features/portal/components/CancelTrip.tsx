@@ -25,7 +25,7 @@ export default function CancelTrip({ id, hasDeposit }: { id: string; hasDeposit:
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="fy-focus rounded-full px-4 py-2 text-[14px] font-medium text-[var(--fy-rose)] transition-colors hover:bg-[var(--fy-rose-bg)]">
+      <button type="button" onClick={() => setOpen(true)} className="fy-focus rounded-full px-4 py-2 text-[14px] font-medium text-fy-rose transition-colors hover:bg-fy-rose-bg">
         Cancel reservation
       </button>
       {open ? (
@@ -36,7 +36,7 @@ export default function CancelTrip({ id, hasDeposit }: { id: string; hasDeposit:
               : "Your held dates will be released and the room goes back on sale."}
           </p>
           {error ? (
-            <p role="alert" className="text-[13.5px] text-[var(--fy-rose)]">
+            <p role="alert" className="text-[13.5px] text-fy-rose">
               {error}
             </p>
           ) : null}

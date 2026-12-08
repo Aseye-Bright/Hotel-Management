@@ -112,7 +112,7 @@ export default function StaySearch({
         </div>
       </div>
       {issue ? (
-        <p role="alert" className="mt-3 px-1 text-[13px] text-[var(--fy-rose)]">
+        <p role="alert" className="mt-3 px-1 text-[13px] text-fy-rose">
           {issue}
         </p>
       ) : null}

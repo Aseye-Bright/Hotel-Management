@@ -30,7 +30,7 @@ export default function AuditDetails({ data }: Props) {
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-muted-foreground">{label(k)}</dt>
-          <dd className="min-w-0 break-words font-medium">{show(v)}</dd>
+          <dd className="min-w-0 wrap-break-word font-medium">{show(v)}</dd>
         </div>
       ))}
     </dl>

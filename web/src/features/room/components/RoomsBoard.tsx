@@ -46,15 +46,15 @@ export default function RoomsBoard({
       <RoomFilters filters={filters} />
 
       {rooms.length === 0 ? (
-        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-[var(--fy-shadow)]">
-          <BedDouble className="h-8 w-8 text-[var(--fy-hatch)]" aria-hidden="true" />
+        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-(--fy-shadow)">
+          <BedDouble className="h-8 w-8 text-(--fy-hatch)" aria-hidden="true" />
           <p className="font-medium">{filtered ? "No rooms match those filters." : "No rooms yet."}</p>
           <p className="text-sm text-muted-foreground">{filtered ? "Try a different search or clear a filter." : canManage ? "Add your first room to get started." : "An administrator can add rooms."}</p>
         </div>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 2xl:grid-cols-4">
           {rooms.map((r) => (
-            <li key={r.id} className="flex min-w-0 [&>*]:flex-1">
+            <li key={r.id} className="flex min-w-0 *:flex-1">
               <RoomCard room={r} canManage={canManage} onEdit={() => setDialog({ kind: "edit", room: r })} onDelete={() => setDialog({ kind: "delete", room: r })} />
             </li>
           ))}

@@ -14,7 +14,7 @@ export default function GuestRow({ guest, canDelete, onEdit, onDelete }: { guest
   const icon = "fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground";
   return (
     <li className="flex items-center gap-3 py-3 first:pt-0 last:pb-0 sm:gap-4">
-      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-[var(--fy-soft)] text-[14px] font-semibold text-[var(--fy-text)]">
+      <span aria-hidden="true" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-fy-soft text-[14px] font-semibold text-fy-text">
         {initials(guest)}
       </span>
       <div className="grid min-w-0 flex-1 gap-0.5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)] md:items-center md:gap-4">
@@ -39,17 +39,17 @@ export default function GuestRow({ guest, canDelete, onEdit, onDelete }: { guest
             href={`${RES_PATH}${toQuery({ guestId: guest.id })}`}
             aria-label={`View reservations for ${name || "this guest"}`}
             title="View reservations"
-            className={`${icon} hover:bg-[var(--fy-soft)] hover:text-foreground`}
+            className={`${icon} hover:bg-fy-soft hover:text-foreground`}
           >
-            <CalendarDays className="h-[17px] w-[17px]" aria-hidden="true" />
+            <CalendarDays className="h-4.25 w-4.25" aria-hidden="true" />
           </Link>
         ) : null}
-        <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} className={`${icon} hover:bg-[var(--fy-soft)] hover:text-foreground`}>
-          <Pencil className="h-[17px] w-[17px]" />
+        <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} className={`${icon} hover:bg-fy-soft hover:text-foreground`}>
+          <Pencil className="h-4.25 w-4.25" />
         </button>
         {canDelete ? (
-          <button type="button" onClick={onDelete} aria-label={`Delete ${name}`} className={`${icon} hover:bg-[var(--fy-rose-bg)] hover:text-[var(--fy-rose)]`}>
-            <Trash2 className="h-[17px] w-[17px]" />
+          <button type="button" onClick={onDelete} aria-label={`Delete ${name}`} className={`${icon} hover:bg-fy-rose-bg hover:text-fy-rose`}>
+            <Trash2 className="h-4.25 w-4.25" />
           </button>
         ) : null}
       </div>

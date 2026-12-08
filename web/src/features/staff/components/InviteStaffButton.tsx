@@ -11,7 +11,7 @@ export default function InviteStaffButton() {
   return (
     <>
       <Button type="button" onClick={() => setOpen(true)}>
-        <UserPlus className="h-[18px] w-[18px]" aria-hidden="true" />
+        <UserPlus className="h-4.5 w-4.5" aria-hidden="true" />
         Invite staff
       </Button>
       {open ? <InviteStaffDialog onClose={close} /> : null}

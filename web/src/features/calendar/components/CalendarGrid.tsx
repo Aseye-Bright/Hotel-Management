@@ -31,7 +31,7 @@ export default function CalendarGrid({
   nextHref?: string;
 }) {
   return (
-    <Card label="Booking calendar" className="!p-3 sm:!p-5">
+    <Card label="Booking calendar" className="p-3! sm:p-5!">
       {monthTitle && prevHref && nextHref ? (
         <div className="mb-3 flex items-center justify-between gap-3 sm:hidden">
           <h2 aria-live="polite" className="text-[22px] font-semibold tracking-[-0.03em]">
@@ -48,7 +48,7 @@ export default function CalendarGrid({
         </div>
       ) : null}
 
-      <div aria-hidden="true" className="mb-1.5 grid grid-cols-7 gap-1 text-center text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--fy-faint)] sm:gap-1.5 sm:text-[12.5px] sm:font-medium sm:normal-case sm:tracking-normal sm:text-muted-foreground">
+      <div aria-hidden="true" className="mb-1.5 grid grid-cols-7 gap-1 text-center text-[11.5px] font-semibold uppercase tracking-[0.06em] text-fy-faint sm:gap-1.5 sm:text-[12.5px] sm:font-medium sm:normal-case sm:tracking-normal sm:text-muted-foreground">
         {WEEKDAYS.map((d) => (
           <span key={d}>
             <span className="sm:hidden">{d[0]}</span>
@@ -70,28 +70,28 @@ export default function CalendarGrid({
             <>
               {/* Phones: number circle, today filled. */}
               <span aria-hidden="true" className="sm:hidden">
-                <span className={`grid h-7 w-7 place-items-center rounded-full text-[13px] font-semibold ${isToday ? "bg-[var(--fy-700)] text-[#f2f8f4]" : ""}`}>{c.day}</span>
+                <span className={`grid h-7 w-7 place-items-center rounded-full text-[13px] font-semibold ${isToday ? "bg-fy-700 text-[#f2f8f4]" : ""}`}>{c.day}</span>
               </span>
               {/* sm and up: original number. */}
               <span className="hidden text-[13.5px] font-semibold sm:block">{c.day}</span>
 
               {/* Phones: dots (green arrivals, amber departures). */}
-              <span aria-hidden="true" className="flex min-h-[7px] gap-1 sm:hidden">
-                {c.arrivals > 0 ? <span className="h-[7px] w-[7px] rounded-full bg-[var(--fy-600)]" /> : null}
-                {c.departures > 0 ? <span className="h-[7px] w-[7px] rounded-full bg-[var(--fy-amber)]" /> : null}
+              <span aria-hidden="true" className="flex min-h-1.75 gap-1 sm:hidden">
+                {c.arrivals > 0 ? <span className="h-1.75 w-1.75 rounded-full bg-fy-600" /> : null}
+                {c.departures > 0 ? <span className="h-1.75 w-1.75 rounded-full bg-fy-amber" /> : null}
               </span>
               {/* sm and up: original +n / -n. */}
               <span aria-hidden="true" className="hidden flex-wrap gap-x-1.5 text-[12.5px] font-semibold sm:flex">
-                {c.arrivals > 0 ? <span className="text-[var(--fy-text)]">+{c.arrivals}</span> : null}
-                {c.departures > 0 ? <span className="text-[var(--fy-amber)]">-{c.departures}</span> : null}
+                {c.arrivals > 0 ? <span className="text-fy-text">+{c.arrivals}</span> : null}
+                {c.departures > 0 ? <span className="text-fy-amber">-{c.departures}</span> : null}
               </span>
 
               <span aria-hidden="true" className="mt-auto grid w-full gap-1">
                 <span className="hidden text-[11px] text-muted-foreground sm:block">
                   {c.occupied}/{rooms}
                 </span>
-                <span className="block h-[3px] overflow-hidden rounded-full bg-border sm:h-1.5">
-                  <span className="block h-full rounded-full bg-[var(--fy-mark)]" style={{ width: `${pct}%` }} />
+                <span className="block h-0.75 overflow-hidden rounded-full bg-border sm:h-1.5">
+                  <span className="block h-full rounded-full bg-(--fy-mark)" style={{ width: `${pct}%` }} />
                 </span>
               </span>
             </>
@@ -102,7 +102,7 @@ export default function CalendarGrid({
                 <Link
                   href={`${RES_PATH}${toQuery({ from: c.date, to: c.date })}`}
                   aria-label={`${label}. View reservations`}
-                  className={`${cls} fy-focus transition-colors ${isToday ? "" : "hover:bg-[var(--fy-soft)]"}`}
+                  className={`${cls} fy-focus transition-colors ${isToday ? "" : "hover:bg-fy-soft"}`}
                 >
                   {body}
                 </Link>
@@ -118,13 +118,13 @@ export default function CalendarGrid({
       </ol>
 
       {/* Phones: legend with dots. */}
-      <ul className="mt-4 flex flex-wrap gap-x-[18px] gap-y-1.5 text-[13px] text-muted-foreground sm:hidden">
-        <li className="inline-flex items-center gap-[7px]">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--fy-600)]" />
+      <ul className="mt-4 flex flex-wrap gap-x-4.5 gap-y-1.5 text-[13px] text-muted-foreground sm:hidden">
+        <li className="inline-flex items-center gap-1.75">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-fy-600" />
           Arrivals
         </li>
-        <li className="inline-flex items-center gap-[7px]">
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--fy-amber)]" />
+        <li className="inline-flex items-center gap-1.75">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-fy-amber" />
           Departures
         </li>
         <li>The bar shows rooms occupied. Tap a day to see its reservations.</li>
@@ -133,10 +133,10 @@ export default function CalendarGrid({
       {/* sm and up: original legend. */}
       <p className="mt-4 hidden flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted-foreground sm:flex">
         <span>
-          <b className="font-semibold text-[var(--fy-text)]">+3</b> arrivals
+          <b className="font-semibold text-fy-text">+3</b> arrivals
         </span>
         <span>
-          <b className="font-semibold text-[var(--fy-amber)]">-2</b> departures
+          <b className="font-semibold text-fy-amber">-2</b> departures
         </span>
         <span>The bar shows how many rooms are occupied.</span>
         <span>Click a day to see its reservations.</span>

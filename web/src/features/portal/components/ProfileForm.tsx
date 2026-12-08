@@ -68,7 +68,7 @@ export default function ProfileForm({
       </div>
 
       {state?.message ? (
-        <p role={state.ok ? "status" : "alert"} className={`text-[13.5px] ${state.ok ? "text-[var(--fy-text)]" : "text-[var(--fy-rose)]"}`}>
+        <p role={state.ok ? "status" : "alert"} className={`text-[13.5px] ${state.ok ? "text-fy-text" : "text-fy-rose"}`}>
           {state.message}
         </p>
       ) : null}

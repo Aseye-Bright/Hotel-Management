@@ -61,9 +61,9 @@ export default function GoogleButton({ next }: { next?: string }) {
   return (
     <div className="grid grid-cols-1 gap-3">
       <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" onReady={() => setReady(true)} />
-      <div ref={holder} className="flex min-h-[44px] min-w-0 justify-center overflow-hidden" />
+      <div ref={holder} className="flex min-h-11 min-w-0 justify-center overflow-hidden" />
       {error ? <FormAlert tone="error">{error}</FormAlert> : null}
-      <div className="flex items-center gap-3 text-[12.5px] text-[var(--fy-faint)]">
+      <div className="flex items-center gap-3 text-[12.5px] text-fy-faint">
         <span className="h-px flex-1 bg-border" />
         or
         <span className="h-px flex-1 bg-border" />

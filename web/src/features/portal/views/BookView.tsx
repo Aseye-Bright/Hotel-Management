@@ -54,7 +54,7 @@ export default async function BookView({ params, searchParams }: { params: Promi
 
       {available === false ? (
         <Card className="flex flex-col gap-3">
-          <p className="text-[15px] font-semibold text-[var(--fy-amber)]">Sorry, this room is no longer available for those dates.</p>
+          <p className="text-[15px] font-semibold text-fy-amber">Sorry, this room is no longer available for those dates.</p>
           <Link href={`${ROOMS_PATH}${stayQuery(filters)}`} className="fy-primary fy-focus inline-flex h-12 w-fit items-center rounded-full px-6 text-[15px] font-medium">
             See rooms that are free
           </Link>
@@ -62,12 +62,12 @@ export default async function BookView({ params, searchParams }: { params: Promi
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
           <Card className="flex flex-col gap-4">
-            <div className="aspect-[16/10] overflow-hidden rounded-[16px] bg-muted">
+            <div className="aspect-16/10 overflow-hidden rounded-2xl bg-muted">
               {photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={photo} alt={`Room ${room.roomNumber ?? ""}`} className="h-full w-full object-cover" />
               ) : (
-                <span className="grid h-full w-full place-items-center text-[var(--fy-hatch)]">
+                <span className="grid h-full w-full place-items-center text-(--fy-hatch)">
                   <BedDouble className="h-12 w-12" strokeWidth={1.5} aria-hidden="true" />
                 </span>
               )}

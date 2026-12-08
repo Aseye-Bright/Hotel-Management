@@ -83,7 +83,7 @@ export default function TabBar({ role }: { role: Role }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[39] cursor-default bg-[rgb(13_24_17/0.32)] backdrop-blur-[2px]"
+            className="fixed inset-0 z-39 cursor-default bg-[rgb(13_24_17/0.32)] backdrop-blur-[2px]"
           />
         ) : null}
       </AnimatePresence>
@@ -100,7 +100,7 @@ export default function TabBar({ role }: { role: Role }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98, transition: { duration: 0.16 } }}
             transition={{ type: "spring", bounce: 0, duration: 0.45 }}
-            className="fixed inset-x-4 bottom-[calc(92px+env(safe-area-inset-bottom))] z-[41] mx-auto max-h-[70dvh] max-w-[360px] origin-bottom-right overflow-y-auto rounded-[22px] bg-card p-2.5 shadow-[var(--fy-pop)]"
+            className="fixed inset-x-4 bottom-[calc(92px+env(safe-area-inset-bottom))] z-41 mx-auto max-h-[70dvh] max-w-90 origin-bottom-right overflow-y-auto rounded-[22px] bg-card p-2.5 shadow-(--fy-pop)"
           >
             <div className="flex items-center justify-between px-2.5 pb-1 pt-1">
               <p className="text-[15px] font-semibold">More</p>
@@ -113,12 +113,12 @@ export default function TabBar({ role }: { role: Role }) {
                 aria-label="Close"
                 className="fy-focus grid h-9 w-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               >
-                <X className="h-[18px] w-[18px]" />
+                <X className="h-4.5 w-4.5" />
               </button>
             </div>
             {moreGroups.map((g) => (
               <nav key={g.id} aria-labelledby={`hm-more-${g.id}`} className="mt-1">
-                <p id={`hm-more-${g.id}`} className="px-3 pb-1.5 pt-2 text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--fy-faint)]">
+                <p id={`hm-more-${g.id}`} className="px-3 pb-1.5 pt-2 text-[11px] font-medium uppercase tracking-[0.06em] text-fy-faint">
                   {g.label}
                 </p>
                 <ul className="grid gap-0.5">
@@ -133,16 +133,16 @@ export default function TabBar({ role }: { role: Role }) {
                             data-sheet-item
                             aria-current={on ? "page" : undefined}
                             onClick={close}
-                            className={`fy-focus-in flex h-12 w-full items-center gap-3 rounded-[14px] px-3 text-left text-[15px] transition-colors ${on ? "bg-[var(--fy-soft)] font-semibold text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                            className={`fy-focus-in flex h-12 w-full items-center gap-3 rounded-[14px] px-3 text-left text-[15px] transition-colors ${on ? "bg-fy-soft font-semibold text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
                           >
-                            <Icon className={`h-5 w-5 flex-none ${on ? "text-[var(--fy-mark)]" : ""}`} strokeWidth={1.8} />
+                            <Icon className={`h-5 w-5 flex-none ${on ? "text-(--fy-mark)" : ""}`} strokeWidth={1.8} />
                             {n.label}
                           </Link>
                         ) : (
                           <span aria-disabled="true" className="flex h-12 w-full cursor-default items-center gap-3 rounded-[14px] px-3 text-[15px] text-muted-foreground opacity-55">
                             <Icon className="h-5 w-5 flex-none" strokeWidth={1.8} />
                             {n.label}
-                            <span className="ml-auto rounded-md bg-[var(--fy-soft)] px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--fy-text)]">Soon</span>
+                            <span className="ml-auto rounded-md bg-fy-soft px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-fy-text">Soon</span>
                           </span>
                         )}
                       </li>
@@ -156,7 +156,7 @@ export default function TabBar({ role }: { role: Role }) {
       </AnimatePresence>
       <nav aria-label="Primary" className="fixed inset-x-0 bottom-3 z-40 flex justify-center px-4 pb-[env(safe-area-inset-bottom)]">
         <ul
-          className="grid w-full max-w-[360px] gap-1 rounded-full bg-card p-1.5 shadow-[0_0_0_1px_var(--border),0_18px_40px_-14px_rgb(19_26_21/0.35)]"
+          className="grid w-full max-w-90 gap-1 rounded-full bg-card p-1.5 shadow-[0_0_0_1px_var(--border),0_18px_40px_-14px_rgb(19_26_21/0.35)]"
           style={{ gridTemplateColumns: `repeat(${Math.max(cols, 1)}, minmax(0, 1fr))` }}
         >
           {main.map((n) => {

@@ -11,7 +11,7 @@ export default function Chip({ children, onClick, icon: Icon }: { children: Reac
       onClick={onClick}
       className="fy-chip fy-focus inline-flex h-9 flex-none items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors"
     >
-      <Icon className="h-[15px] w-[15px]" strokeWidth={2} />
+      <Icon className="h-3.75 w-3.75" strokeWidth={2} />
       {children}
     </button>
   );

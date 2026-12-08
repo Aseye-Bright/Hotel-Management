@@ -31,7 +31,7 @@ export default function AuditFilters({ filters }: { filters: Filters }) {
         value={filters.action ?? ""}
         onChange={(v) => go({ action: (v as AuditAction) || undefined })}
         groups={ACTION_OPTIONS}
-        className="min-w-0 flex-1 sm:max-w-[240px]"
+        className="min-w-0 flex-1 sm:max-w-60"
       />
       {clearable ? (
         <button type="button" onClick={() => go({ action: undefined, q: undefined, by: undefined })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-card hover:text-foreground">

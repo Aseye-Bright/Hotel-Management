@@ -12,7 +12,7 @@ export default function RoomEditButton({ room }: { room: Room }) {
   return (
     <>
       <Button type="button" className="sm:w-auto" onClick={() => setOpen(true)}>
-        <Pencil className="h-[18px] w-[18px]" aria-hidden="true" />
+        <Pencil className="h-4.5 w-4.5" aria-hidden="true" />
         Edit room
       </Button>
       {open ? <RoomFormDialog room={room} onClose={close} /> : null}

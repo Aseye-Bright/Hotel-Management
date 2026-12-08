@@ -43,7 +43,7 @@ export default function ReservationActions({ id, status, label, compact = false 
         )}
       </div>
       {error ? (
-        <p role="alert" className="max-w-[260px] text-right text-[12.5px] text-[var(--fy-rose)]">
+        <p role="alert" className="max-w-65 text-right text-[12.5px] text-fy-rose">
           {error}
         </p>
       ) : null}

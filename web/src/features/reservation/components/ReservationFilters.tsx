@@ -66,15 +66,15 @@ function DatesMenu({
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((o) => !o)}
-        className={`fy-focus inline-flex items-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors ${compact ? "h-12 w-12 justify-center" : "h-[50px] px-5"} ${
-          active ? "bg-[var(--fy-soft)] text-foreground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "fy-ghost"
+        className={`fy-focus inline-flex items-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors ${compact ? "h-12 w-12 justify-center" : "h-12.5 px-5"} ${
+          active ? "bg-fy-softeground shadow-[inset_0_0_0_2px_var(--fy-600)]" : "fy-ghost"
         }`}
       >
-        <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+        <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
         {compact ? <span className="sr-only">{summary(from, to)}</span> : summary(from, to)}
       </button>
       {open ? (
-        <div id={panelId} role="group" aria-label="Filter by dates" className="absolute right-0 top-[calc(100%+8px)] z-30 grid w-[min(92vw,300px)] gap-3 rounded-[20px] bg-card p-4 shadow-[var(--fy-shadow)]">
+        <div id={panelId} role="group" aria-label="Filter by dates" className="absolute right-0 top-[calc(100%+8px)] z-30 grid w-[min(92vw,300px)] gap-3 rounded-[20px] bg-card p-4 shadow-(--fy-shadow)">
           <label className="grid gap-1.5 text-[13.5px] font-medium text-muted-foreground">
             From
             <input ref={first} type="date" value={from ?? ""} max={to || undefined} onChange={(e) => onChange({ from: e.target.value || undefined })} className={dateCls} />
@@ -126,7 +126,7 @@ export default function ReservationFilters({ filters }: { filters: ResFilters })
 
       {scoped ? (
         <div className="flex">
-          <button type="button" onClick={() => go({ guestId: undefined, roomId: undefined })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--fy-soft)] px-3.5 text-sm font-medium">
+          <button type="button" onClick={() => go({ guestId: undefined, roomId: undefined })} className="fy-focus inline-flex h-9 items-center gap-1.5 rounded-full bg-fy-soft px-3.5 text-sm font-medium">
             {filters.guestId ? "One guest only" : "One room only"}
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

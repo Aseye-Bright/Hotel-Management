@@ -76,7 +76,7 @@ function Pop({
         <div
           role="dialog"
           aria-label={label}
-          className={`absolute top-full z-30 mt-2 w-[min(340px,calc(100vw_-_3rem))] rounded-[18px] bg-card p-4 text-card-foreground shadow-[var(--fy-pop)] ${
+          className={`absolute top-full z-30 mt-2 w-[min(340px,calc(100vw-3rem))] rounded-[18px] bg-card p-4 text-card-foreground shadow-(--fy-pop) ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -227,7 +227,7 @@ export default function RoomsFilterBar({ filters, issue }: { filters: PublicFilt
 
   return (
     <div className={`relative z-20 transition-opacity ${pending ? "opacity-70" : ""}`}>
-      <div className={`grid grid-cols-2 gap-2.5 rounded-[20px] bg-card p-3 shadow-[var(--fy-shadow)] sm:p-3.5 md:gap-3 ${cols}`}>
+      <div className={`grid grid-cols-2 gap-2.5 rounded-[20px] bg-card p-3 shadow-(--fy-shadow) sm:p-3.5 md:gap-3 ${cols}`}>
         <Pop label="Dates" icon={CalendarDays} text={datesText} set={datesSet} className="min-w-0">
           {(close) => <DatesPanel filters={filters} go={go} close={close} />}
         </Pop>
@@ -264,7 +264,7 @@ export default function RoomsFilterBar({ filters, issue }: { filters: PublicFilt
         ) : null}
       </div>
       {issue ? (
-        <p role="alert" className="mt-2 px-3 text-[13px] text-[var(--fy-rose)]">
+        <p role="alert" className="mt-2 px-3 text-[13px] text-fy-rose">
           {issue}
         </p>
       ) : null}

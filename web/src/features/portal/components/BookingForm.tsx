@@ -50,7 +50,7 @@ export default function BookingForm({
       </div>
 
       {state && !state.ok && state.message ? (
-        <p role="alert" className="text-[13.5px] text-[var(--fy-rose)]">
+        <p role="alert" className="text-[13.5px] text-fy-rose">
           {state.message}
         </p>
       ) : null}

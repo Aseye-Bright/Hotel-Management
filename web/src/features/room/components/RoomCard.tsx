@@ -31,13 +31,13 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
   };
 
   return (
-    <Card as="article" lift className="flex flex-col !p-3 sm:!p-3.5">
+    <Card as="article" lift className="flex flex-col p-3! sm:p-3.5!">
       <Link href={href} aria-label={`View room ${room.roomNumber ?? ""}`} className="fy-focus relative block h-36 overflow-hidden rounded-[14px] bg-muted">
         {room.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={room.thumbnailUrl} alt={`Room ${room.roomNumber ?? ""}`} className="h-full w-full object-cover" loading="lazy" />
         ) : (
-          <span className="grid h-full w-full place-items-center text-[var(--fy-hatch)]">
+          <span className="grid h-full w-full place-items-center text-(--fy-hatch)">
             <BedDouble className="h-9 w-9" strokeWidth={1.5} aria-hidden="true" />
           </span>
         )}
@@ -61,7 +61,7 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
         </div>
         <p className="flex-none text-right text-[15px] font-semibold">
           {formatMoney(room.pricePerNight)}
-          <span className="block text-[11.5px] font-medium text-[var(--fy-faint)]">per night</span>
+          <span className="block text-[11.5px] font-medium text-fy-faint">per night</span>
         </p>
       </div>
 
@@ -87,24 +87,24 @@ export default function RoomCard({ room, canManage, onEdit, onDelete }: { room: 
             href={`${RES_PATH}${toQuery({ roomId: room.id })}`}
             aria-label={`View reservations for room ${room.roomNumber}`}
             title="View reservations"
-            className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-[var(--fy-soft)] hover:text-foreground"
+            className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-fy-soft hover:text-foreground"
           >
-            <CalendarDays className="h-[17px] w-[17px]" aria-hidden="true" />
+            <CalendarDays className="h-4.25 w-4.25" aria-hidden="true" />
           </Link>
         ) : null}
         {canManage ? (
           <>
-            <button type="button" onClick={onEdit} aria-label={`Edit room ${room.roomNumber}`} className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-[var(--fy-soft)] hover:text-foreground">
-              <Pencil className="h-[17px] w-[17px]" />
+            <button type="button" onClick={onEdit} aria-label={`Edit room ${room.roomNumber}`} className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-fy-soft hover:text-foreground">
+              <Pencil className="h-4.25 w-4.25" />
             </button>
-            <button type="button" onClick={onDelete} aria-label={`Delete room ${room.roomNumber}`} className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-[var(--fy-rose-bg)] hover:text-[var(--fy-rose)]">
-              <Trash2 className="h-[17px] w-[17px]" />
+            <button type="button" onClick={onDelete} aria-label={`Delete room ${room.roomNumber}`} className="fy-focus grid h-10 w-10 flex-none place-items-center rounded-full bg-muted text-muted-foreground hover:bg-fy-rose-bg hover:text-fy-rose">
+              <Trash2 className="h-4.25 w-4.25" />
             </button>
           </>
         ) : null}
       </div>
       {error ? (
-        <p role="alert" className="mt-2 px-1 text-[12.5px] text-[var(--fy-rose)]">
+        <p role="alert" className="mt-2 px-1 text-[12.5px] text-fy-rose">
           {error}
         </p>
       ) : null}

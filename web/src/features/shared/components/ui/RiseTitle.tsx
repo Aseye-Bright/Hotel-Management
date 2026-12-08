@@ -12,7 +12,7 @@ export default function RiseTitle({ text, id }: { text: string; id: string }) {
       {words.map((w, wi) => (
         <span key={wi}>
           {wi > 0 ? " " : null}
-          <span aria-hidden="true" className="-mb-[0.08em] inline-block overflow-hidden pb-[0.08em] align-top">
+          <span aria-hidden="true" className="mb-[-0.08em] inline-block overflow-hidden pb-[0.08em] align-top">
             {[...w].map((c, ci) => {
               const i = n++;
               return (

@@ -57,7 +57,7 @@ export default async function RoomPublicView({ params, searchParams }: { params:
           <div className="px-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-[clamp(26px,4vw,34px)] font-semibold tracking-[-0.03em]">Room {room.roomNumber}</h1>
-              {room.type ? <span className="rounded-full bg-[var(--fy-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--fy-text)]">{TYPE_LABEL[room.type]}</span> : null}
+              {room.type ? <span className="rounded-full bg-fy-soft px-2.5 py-1 text-[12px] font-semibold text-fy-text">{TYPE_LABEL[room.type]}</span> : null}
             </div>
             <p className="mt-1.5 inline-flex items-center gap-1.5 text-[14px] text-muted-foreground">
               <Users className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +78,7 @@ export default async function RoomPublicView({ params, searchParams }: { params:
 
             {dated ? (
               free ? (
-                <div className="rounded-2xl bg-[var(--fy-soft)] p-3.5 text-[var(--fy-text)]">
+                <div className="rounded-2xl bg-fy-soft p-3.5 text-fy-text">
                   <p className="text-[13.5px] font-semibold">Available {stayLabel(checkIn as string, checkOut as string)}</p>
                   <p className="mt-1.5 flex items-center justify-between text-[13.5px]">
                     <span>
@@ -88,7 +88,7 @@ export default async function RoomPublicView({ params, searchParams }: { params:
                   </p>
                 </div>
               ) : (
-                <div className="rounded-2xl bg-[var(--fy-amber-bg)] p-3.5 text-[var(--fy-amber)]">
+                <div className="rounded-2xl bg-fy-amber-bg p-3.5 text-fy-amber">
                   <p className="text-[13.5px] font-semibold">Not available for those dates.</p>
                   <Link href={`${ROOMS_PATH}${stayQuery(filters)}`} className="fy-focus mt-1 inline-block rounded-md text-[13.5px] font-medium underline">
                     See rooms that are free
@@ -100,7 +100,7 @@ export default async function RoomPublicView({ params, searchParams }: { params:
             )}
 
             {tooMany ? (
-              <p role="status" className="rounded-2xl bg-[var(--fy-amber-bg)] p-3.5 text-[13.5px] font-medium text-[var(--fy-amber)]">
+              <p role="status" className="rounded-2xl bg-fy-amber-bg p-3.5 text-[13.5px] font-medium text-fy-amber">
                 This room sleeps up to {room.capacity} guests.
               </p>
             ) : null}

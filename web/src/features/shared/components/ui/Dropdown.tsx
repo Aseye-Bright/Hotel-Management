@@ -259,7 +259,7 @@ export default function Dropdown({
               exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }}
               transition={{ type: "spring", bounce: 0, duration: 0.35 }}
               style={{ left: pos.left, top: pos.top, bottom: pos.bottom, minWidth: pos.minWidth, maxHeight: pos.maxHeight }}
-              className={`fy-scroll fixed inset-auto m-0 w-max max-w-[320px] overflow-y-auto rounded-[14px] border-0 bg-card p-1.5 text-foreground shadow-[var(--fy-pop)] ${
+              className={`fy-scroll fixed inset-auto m-0 w-max max-w-[320px] overflow-y-auto rounded-[14px] border-0 bg-card p-1.5 text-foreground shadow-(--fy-pop) ${
                 up ? "origin-bottom-left" : "origin-top-left"
               }`}
             >
@@ -285,14 +285,14 @@ export default function Dropdown({
                         aria-selected={on}
                         onPointerMove={() => setActive(i)}
                         onClick={() => pick(i)}
-                        className={`flex cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-sm ${i === active ? "bg-[var(--fy-soft)]" : ""} ${
-                          on ? "font-semibold text-[var(--fy-text)]" : "text-foreground"
+                        className={`flex cursor-pointer items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-sm ${i === active ? "bg-fy-soft" : ""} ${
+                          on ? "font-semibold text-fy-text" : "text-foreground"
                         }`}
                       >
                         {o.dot ? <span aria-hidden="true" className="h-2.5 w-2.5 flex-none rounded-full" style={{ background: o.dot }} /> : null}
                         <span className="min-w-0 flex-1">{o.label}</span>
-                        {o.hint ? <span className="flex-none text-xs font-normal text-[var(--fy-faint)]">{o.hint}</span> : null}
-                        <span className="grid w-4 flex-none place-items-center">{on ? <Check className="h-4 w-4 text-[var(--fy-mark)]" aria-hidden="true" /> : null}</span>
+                        {o.hint ? <span className="flex-none text-xs font-normal text-fy-faint">{o.hint}</span> : null}
+                        <span className="grid w-4 flex-none place-items-center">{on ? <Check className="h-4 w-4 text-(--fy-mark)" aria-hidden="true" /> : null}</span>
                       </div>
                     );
                   })}
@@ -304,7 +304,7 @@ export default function Dropdown({
       </div>
       {name ? <input type="hidden" name={name} value={value} /> : null}
       {error ? (
-        <p id={`${uid}-err`} className="text-[13px] text-[var(--fy-rose)]">
+        <p id={`${uid}-err`} className="text-[13px] text-fy-rose">
           {error}
         </p>
       ) : null}

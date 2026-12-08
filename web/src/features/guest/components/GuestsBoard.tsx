@@ -45,8 +45,8 @@ export default function GuestsBoard({
       <GuestFilters filters={filters} />
 
       {guests.length === 0 ? (
-        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-[var(--fy-shadow)]">
-          <Users className="h-8 w-8 text-[var(--fy-hatch)]" aria-hidden="true" />
+        <div className="grid place-items-center gap-2 rounded-[20px] bg-card px-6 py-14 text-center shadow-(--fy-shadow)">
+          <Users className="h-8 w-8 text-(--fy-hatch)" aria-hidden="true" />
           <p className="font-medium">{filtered ? "No guests match that search." : "No guests yet."}</p>
           <p className="text-sm text-muted-foreground">{filtered ? "Check the spelling or search by another field." : "Add a guest when someone books or walks in."}</p>
         </div>

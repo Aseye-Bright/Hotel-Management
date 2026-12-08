@@ -13,13 +13,13 @@ export default function PublicRoomCard({ room, stay }: { room: PublicRoom; stay:
   const dated = nights > 0 && room.totalPrice !== undefined;
 
   return (
-    <Card as="article" lift className="flex flex-col !p-3 sm:!p-3.5">
+    <Card as="article" lift className="flex flex-col p-3! sm:p-3.5!">
       <Link href={href} aria-label={`View room ${room.roomNumber ?? ""}`} className="fy-focus relative block h-44 overflow-hidden rounded-[14px] bg-muted">
         {room.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={room.thumbnailUrl} alt={`Room ${room.roomNumber ?? ""}`} className="h-full w-full object-cover" loading="lazy" />
         ) : (
-          <span className="grid h-full w-full place-items-center text-[var(--fy-hatch)]">
+          <span className="grid h-full w-full place-items-center text-(--fy-hatch)">
             <BedDouble className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
           </span>
         )}
@@ -42,14 +42,14 @@ export default function PublicRoomCard({ room, stay }: { room: PublicRoom; stay:
         </div>
         <p className="flex-none text-right text-[15px] font-semibold">
           {formatMoney(room.pricePerNight)}
-          <span className="block text-[11.5px] font-medium text-[var(--fy-faint)]">per night</span>
+          <span className="block text-[11.5px] font-medium text-fy-faint">per night</span>
         </p>
       </div>
 
       {room.description ? <p className="mt-2 line-clamp-2 px-1 text-[13px] text-muted-foreground">{room.description}</p> : null}
 
       {dated ? (
-        <p className="mt-3 rounded-xl bg-[var(--fy-soft)] px-3 py-2 text-[13px] font-medium text-[var(--fy-text)]">
+        <p className="mt-3 rounded-xl bg-fy-soft px-3 py-2 text-[13px] font-medium text-fy-text">
           {formatMoney(room.totalPrice)} for {nights} {nights === 1 ? "night" : "nights"}
         </p>
       ) : null}

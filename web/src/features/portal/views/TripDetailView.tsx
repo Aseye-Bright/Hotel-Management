@@ -60,13 +60,13 @@ export default async function TripDetailView({ params }: { params: Promise<{ id:
       </div>
 
       {awaiting ? (
-        <p className="rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 text-[14px] font-medium text-[var(--fy-amber)]">
+        <p className="rounded-2xl bg-fy-amber-bg px-4 py-3 text-[14px] font-medium text-fy-amber">
           {r.holdExpiresAt ? `Your dates are held until ${fmtDateTime(r.holdExpiresAt)}. Pay the deposit before then or the room is released.` : "Your dates are held while you pay the deposit."}
         </p>
       ) : null}
 
       {awaiting && submitted ? (
-        <p role="status" className="rounded-2xl bg-[var(--fy-soft)] px-4 py-3 text-[14px] font-medium text-[var(--fy-text)]">
+        <p role="status" className="rounded-2xl bg-fy-soft px-4 py-3 text-[14px] font-medium text-fy-text">
           We have your payment details. The front desk is checking them and will confirm your booking shortly.
         </p>
       ) : null}

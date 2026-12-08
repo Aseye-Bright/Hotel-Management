@@ -84,7 +84,7 @@ export default function RoomFormDialog({ room, onClose }: { room?: Room; onClose
           <label htmlFor={`${uid}-desc`} className="text-[13.5px] font-medium text-muted-foreground">
             Description (optional)
           </label>
-          <textarea id={`${uid}-desc`} name="description" rows={3} maxLength={500} defaultValue={v?.description ?? room?.description ?? ""} className={`${inputCls} resize-none py-3 leading-[1.5]`} />
+          <textarea id={`${uid}-desc`} name="description" rows={3} maxLength={500} defaultValue={v?.description ?? room?.description ?? ""} className={`${inputCls} resize-none py-3 leading-normal`} />
         </div>
 
         {room?.id ? <RoomPhotos roomId={room.id} /> : <PhotoQueue files={queued} onChange={setQueued} disabled={busy} />}

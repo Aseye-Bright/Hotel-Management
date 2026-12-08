@@ -16,7 +16,7 @@ export default function ViewHead({ title, sub, id, children, spread = false }: {
         </motion.p>
       </div>
       {children ? (
-        <motion.div variants={fileV} className={`flex w-full flex-wrap gap-3 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none ${spread ? "sm:grow lg:grow-0" : ""}`}>
+        <motion.div variants={fileV} className={`flex w-full flex-wrap gap-3 sm:w-auto *:flex-1 sm:*:flex-none ${spread ? "sm:grow lg:grow-0" : ""}`}>
           {children}
         </motion.div>
       ) : null}

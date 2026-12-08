@@ -13,7 +13,7 @@ export default function FormAlert({
     <div
       role={isError ? "alert" : "status"}
       className={`flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-[13.5px] leading-5 ${
-        isError ? "bg-[var(--fy-rose-bg)] text-[var(--fy-rose)]" : "bg-[var(--fy-soft)] text-[var(--fy-text)]"
+        isError ? "bg-fy-rose-bg text-fy-rose" : "bg-fy-soft text-fy-text"
       }`}
     >
       {isError ? (

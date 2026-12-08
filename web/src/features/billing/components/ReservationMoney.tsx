@@ -23,7 +23,7 @@ export default async function ReservationMoney({ reservationId }: { reservationI
         <Card label="Deposit payments">
           <CardTitle>Deposit payments</CardTitle>
           {!payments.ok ? (
-            <p className="mt-4 text-sm text-[var(--fy-rose)]">{payments.message}</p>
+            <p className="mt-4 text-sm text-fy-rose">{payments.message}</p>
           ) : (payments.data.content ?? []).length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">No payments submitted for this booking.</p>
           ) : (
@@ -45,7 +45,7 @@ export default async function ReservationMoney({ reservationId }: { reservationI
         <Card label="Invoice">
           <CardTitle>Invoice</CardTitle>
           {!invoices.ok ? (
-            <p className="mt-4 text-sm text-[var(--fy-rose)]">{invoices.message}</p>
+            <p className="mt-4 text-sm text-fy-rose">{invoices.message}</p>
           ) : (invoices.data.content ?? []).length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">No invoice for this booking yet.</p>
           ) : (

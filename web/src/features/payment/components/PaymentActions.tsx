@@ -41,7 +41,7 @@ function ActionDialog({ p, kind, onClose }: { p: Payment; kind: PayAction; onClo
           <Button type="button" variant="ghost" onClick={onClose}>
             Back
           </Button>
-          <Button type="submit" loading={pending} className={kind === "reject" ? "!bg-[var(--fy-rose)] !bg-none" : ""}>
+          <Button type="submit" loading={pending} className={kind === "reject" ? "bg-fy-rose! bg-none!" : ""}>
             {c.submit}
           </Button>
         </div>

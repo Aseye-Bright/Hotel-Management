@@ -42,12 +42,12 @@ export default function TextField({ label, error, labelAside, type = "text", ...
             aria-label={shown ? "Hide password" : "Show password"}
             className="fy-focus absolute right-1.5 top-1.5 grid h-9 w-9 place-items-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground"
           >
-            {shown ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
+            {shown ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
           </button>
         ) : null}
       </div>
       {error ? (
-        <p id={`${id}-err`} className="text-[13px] text-[var(--fy-rose)]">
+        <p id={`${id}-err`} className="text-[13px] text-fy-rose">
           {error}
         </p>
       ) : null}

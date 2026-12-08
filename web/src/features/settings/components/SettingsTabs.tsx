@@ -36,8 +36,8 @@ export default function SettingsTabs({ settings, account }: { settings: Settings
   };
 
   return (
-    <div className="grid items-start gap-3 md:grid-cols-[220px_minmax(0,1fr)] md:gap-4 xl:max-w-[1080px] xl:grid-cols-[260px_minmax(0,1fr)]">
-      <Card className="!p-2 sm:!p-2.5 md:self-start" label="Settings sections">
+    <div className="grid items-start gap-3 md:grid-cols-[220px_minmax(0,1fr)] md:gap-4 xl:max-w-270 xl:grid-cols-[260px_minmax(0,1fr)]">
+      <Card className="p-2! sm:p-2.5! md:self-start" label="Settings sections">
         <div role="tablist" aria-label="Settings sections" onKeyDown={onKey} className="grid grid-cols-3 gap-1 md:flex md:flex-col">
           {TABS.map((t, i) => {
             const on = t.id === tab;
@@ -60,7 +60,7 @@ export default function SettingsTabs({ settings, account }: { settings: Settings
                 }`}
               >
                 {on ? <motion.span layoutId="hm-set-pill" className="fy-primary absolute inset-0 rounded-full" transition={{ type: "spring", bounce: 0, duration: 0.45 }} /> : null}
-                <Icon className="relative hidden h-[18px] w-[18px] flex-none sm:block" strokeWidth={1.9} aria-hidden="true" />
+                <Icon className="relative hidden h-4.5 w-4.5 flex-none sm:block" strokeWidth={1.9} aria-hidden="true" />
                 <span className="relative truncate">{t.label}</span>
               </button>
             );

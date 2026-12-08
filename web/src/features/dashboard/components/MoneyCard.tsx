@@ -28,7 +28,7 @@ export default function MoneyCard({ money, area }: { money: MoneyStats; area: st
           animate={{ scaleX: 1 }}
           transition={{ duration: 1, ease: E_P4, delay: 0.6 }}
           style={{ width: `${share}%` }}
-          className="block h-full origin-left rounded-full bg-[var(--fy-700)]"
+          className="block h-full origin-left rounded-full bg-fy-700"
         />
       </div>
       <dl className="mt-5 grid gap-3">
