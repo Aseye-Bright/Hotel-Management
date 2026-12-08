@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Dropdown from "@/features/shared/components/ui/Dropdown";
 
 type Props = { intro: string; topics: string[]; sent: string; invalid: string };
 
@@ -34,12 +35,10 @@ export default function EnquiryForm({ intro, topics, sent, invalid }: Props) {
         <input className="m-field" id="ct-email" name="email" type="email" autoComplete="email" required />
       </div>
       <div className="ct-field ct-field--wide">
-        <label className="m-text-3" htmlFor="ct-topic">It is about</label>
-        <select className="m-field" id="ct-topic" name="topic">
-          {topics.map((topic) => (
-            <option key={topic}>{topic}</option>
-          ))}
-        </select>
+        <span className="m-text-3">It is about</span>
+        <div className="ct-dd">
+          <Dropdown label="It is about" name="topic" variant="inline" defaultValue={topics[0] ?? ""} options={topics.map((t) => ({ value: t, label: t }))} />
+        </div>
       </div>
       <div className="ct-field ct-field--wide">
         <label className="m-text-3" htmlFor="ct-message">Message</label>

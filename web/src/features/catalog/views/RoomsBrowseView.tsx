@@ -5,7 +5,7 @@ import ViewHead from "@/features/shared/components/ui/ViewHead";
 import type { Search } from "@/features/shared/lib/search";
 import { fetchPublicRooms } from "../api/queries";
 import PublicRoomCard from "../components/PublicRoomCard";
-import StaySearch from "../components/StaySearch";
+import RoomsFilterBar from "../components/RoomsFilterBar";
 import { ROOMS_PATH } from "../lib/constants";
 import { parseFilters, stayLabel, toQuery } from "../lib/filters";
 
@@ -18,7 +18,7 @@ export default async function RoomsBrowseView({ searchParams }: { searchParams: 
     filters.type || filters.guests || filters.minPrice !== undefined || filters.maxPrice !== undefined || filters.checkInDate || issue,
   );
 
-  const search = <StaySearch values={filters} variant="wide" issue={issue} clearHref={active ? ROOMS_PATH : undefined} />;
+  const search = <RoomsFilterBar filters={filters} issue={issue} />;
 
   if (!res.ok) {
     return (

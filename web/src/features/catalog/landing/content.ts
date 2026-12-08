@@ -18,28 +18,26 @@ export const OPENING = {
   title: "Arrive tired. Leave rested.",
   cta: "Book a room",
   services: [
-    { title: "Rooms", text: "Six room types, from a quiet standard room to the presidential suite. Pick your dates and see exactly what is free.", link: "Browse rooms \u2192", href: ROOMS_PATH },
+    { title: "Rooms", text: "Three room types, from a quiet single room to a full suite. Pick your dates and see exactly what is free.", link: "Browse rooms \u2192", href: ROOMS_PATH },
     { title: "Dining", text: "Breakfast until 11:00, dinner in the restaurant and drinks on the rooftop, all under one roof.", link: "See facilities \u2192", href: "#collection" },
     { title: "Events", text: "Weddings, conferences and group stays, planned with you by our events team.", link: "Plan an event \u2192", href: "#plans" },
   ],
 };
 
 export const ROOMS_SECTION = {
-  title: "Six rooms, one standard of rest",
-  text: "Every guest sleeps differently. Six room types, each with crisp linen, quiet air conditioning and fast Wi-Fi, in the size that suits your stay.",
-  note: "Six rooms",
+  title: "Three rooms, one standard of rest",
+  text: "Every guest sleeps differently. Three room types, each with crisp linen, quiet air conditioning and fast Wi-Fi, in the size that suits your stay.",
+  note: "Three rooms",
   endTitle: "Not sure which room fits?",
   endText: "Tell the front desk who is travelling and for how long, and they will point you to the right one.",
   endCta: "Ask the front desk",
 };
 
+// One card per real room type (SINGLE, DOUBLE, SUITE). Each link opens /rooms with that type already picked.
 export const ROOMS = [
-  { title: "Standard", text: "A calm double room for one or two, with a work desk, a rain shower and blackout curtains. The simplest good night's sleep in the house.", link: "View standard rooms \u2192", squiggle: "M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10", img: IMAGES.roomStandard },
-  { title: "Deluxe", text: "More floor and more window: a king bed, a reading corner and a bath with a view of the garden.", link: "View deluxe rooms \u2192", squiggle: "M4 30c18 2 34-2 44-12S64 4 74 4", img: IMAGES.roomDeluxe },
-  { title: "Executive", text: "Built for work trips. A large desk, a coffee machine, late checkout and access to the executive lounge.", link: "View executive rooms \u2192", squiggle: "M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12", img: IMAGES.roomExecutive },
-  { title: "Family", text: "Two connected rooms or one large one, with beds for the children and space to spread out after a long day.", link: "View family rooms \u2192", squiggle: "M6 4c6 8-2 14 6 20s20 6 30 2 18-6 30-2", img: IMAGES.roomFamily },
-  { title: "Suite", text: "A separate living room, a king bedroom and a deep bath. Room service arrives on a proper table.", link: "View suites \u2192", squiggle: "M2 18c14-12 26-12 34 0s22 12 38-6", img: IMAGES.roomSuite },
-  { title: "Presidential", text: "The best corner of the top floor: two bedrooms, a dining table for eight, a private terrace and a host on call.", link: "View the presidential suite \u2192", squiggle: "M4 28c10-20 20-24 30-12s14 14 22 2 10-10 16-8", img: IMAGES.roomPresidential },
+  { title: "Single", text: "A calm room for one, with a work desk, a rain shower and blackout curtains. The simplest good night's sleep in the house.", link: "View single rooms \u2192", href: `${ROOMS_PATH}?type=SINGLE`, squiggle: "M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10", img: IMAGES.roomSingle },
+  { title: "Double", text: "More floor and a king bed for two, with a reading corner and a bath with a view of the garden.", link: "View double rooms \u2192", href: `${ROOMS_PATH}?type=DOUBLE`, squiggle: "M4 30c18 2 34-2 44-12S64 4 74 4", img: IMAGES.roomDouble },
+  { title: "Suite", text: "A separate living room, a king bedroom and a deep bath. Room service arrives on a proper table.", link: "View suites \u2192", href: `${ROOMS_PATH}?type=SUITE`, squiggle: "M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12", img: IMAGES.roomSuite },
 ];
 
 export const FACILITIES_SECTION = {

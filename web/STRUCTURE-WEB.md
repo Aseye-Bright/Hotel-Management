@@ -168,6 +168,7 @@ web/
 │   │   │   │   ├── PublicGallery.tsx
 │   │   │   │   ├── PublicNav.tsx
 │   │   │   │   ├── PublicRoomCard.tsx
+│   │   │   │   ├── RoomsFilterBar.tsx
 │   │   │   │   └── StaySearch.tsx
 │   │   │   ├── landing
 │   │   │   │   ├── content.ts

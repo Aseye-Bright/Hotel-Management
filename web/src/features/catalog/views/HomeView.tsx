@@ -109,7 +109,7 @@ export default function HomeView() {
                 <h3 className="m-text-2 rm-room__title">{room.title}</h3>
                 <svg className="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d={room.squiggle} /></svg>
                 <p className="m-text rm-room__text">{room.text}</p>
-                <A className="m-link m-text rm-room__link" href={ROOMS_PATH}>{room.link}</A>
+                <A className="m-link m-text rm-room__link" href={room.href}>{room.link}</A>
                 <span className="rm-room__strip" aria-hidden="true" />
                 <div className="rm-room__media"><Img img={room.img} /></div>
               </article>
